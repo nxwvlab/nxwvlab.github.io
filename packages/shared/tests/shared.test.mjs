@@ -111,8 +111,8 @@ test('validators reject SSRF/private URLs and accept valid submissions & webhook
 
 test('feed serializers escape XML safely and emit valid RSS/Atom/JSON Feed', () => {
   const opts = {
-    siteUrl: 'https://dreamean.github.io/nextwave',
-    feedUrl: 'https://dreamean.github.io/nextwave/data/rss.xml',
+    siteUrl: 'https://nxwvlab.github.io',
+    feedUrl: 'https://nxwvlab.github.io/data/rss.xml',
     title: 'nextwave <verified> & open',
     description: 'Verifiable occupational AI ledger',
     updatedAt: '2026-12-18T00:00:00Z'
@@ -120,7 +120,7 @@ test('feed serializers escape XML safely and emit valid RSS/Atom/JSON Feed', () 
   const items = [
     {
       id: 'id-1',
-      url: 'https://dreamean.github.io/nextwave/?occupation=test&a=1',
+      url: 'https://nxwvlab.github.io/?occupation=test&a=1',
       title: 'R&D Engineer <T4>',
       summary: 'Summary with "quotes" & tags',
       publishedAt: '2026-12-18T00:00:00Z',

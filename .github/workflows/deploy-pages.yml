@@ -27,7 +27,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Build shared package & GitHub Pages bundle
         env:
-          VITE_BASE_PATH: /nextwave/
+          VITE_BASE_PATH: /
           VITE_API_BASE_URL: ${{ vars.NEXTWAVE_API_BASE_URL || '' }}
         run: pnpm run build:pages
       - name: Upload Pages artifact

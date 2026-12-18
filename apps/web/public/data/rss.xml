@@ -2,608 +2,608 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>nextwave — AI Occupational Shift &amp; Provenance Feed</title>
-    <link>https://dreamean.github.io/nextwave</link>
-    <atom:link href="https://dreamean.github.io/nextwave/data/rss.xml" rel="self" type="application/rss+xml" />
+    <link>https://nxwvlab.github.io</link>
+    <atom:link href="https://nxwvlab.github.io/data/rss.xml" rel="self" type="application/rss+xml" />
     <description>Verifiable bilingual observatory tracking AI job automation, restructuring, and irreplaceable human craft across China and global datasets.</description>
-    <lastBuildDate>Fri, 18 Dec 2026 06:28:22 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 06:58:58 GMT</lastBuildDate>
     <generator>nextwave open observatory</generator>
     <item>
       <guid isPermaLink="false">nextwave:changelog:sync-2026.12.18</guid>
       <title>[2026.12.18] 全量上游开源数据集同步与多源交叉核验（2555 个职业） / Upstream open-dataset sync &amp; cross-source reconciliation (2555 occupations)</title>
-      <link>https://github.com/dreamean/nextwave</link>
+      <link>https://github.com/nxwvlab/nxwvlab.github.io</link>
       <description>已从 Optima-Chat/china-jobs、karpathy/jobs、microsoft/working-with-ai、openai/GPTs-are-GPTs 拉取并校验 SHA-256 指纹：收录 2547 个有出处职业（其中 779 个具备多数据源交叉区间），并显式保留 8 个新兴待核验岗位供社区提交证据。
 
 Fetched and SHA-256 verified Optima-Chat/china-jobs, karpathy/jobs, microsoft/working-with-ai, openai/GPTs-are-GPTs: 2547 cited occupations (779 multi-source reconciled) plus 8 explicitly unscored emerging roles open for community submissions.</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>changelog</category>
       <category>dataset_sync</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:us-27-3091-interpreters-and-translators:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:us-27-3091-interpreters-and-translators:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.1/10] 口译员与笔译员 (Interpreters and translators)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=us-27-3091-interpreters-and-translators</link>
+      <link>https://nxwvlab.github.io/?occupation=us-27-3091-interpreters-and-translators</link>
       <description>高度替代 / Core Displaced · 内容出版、艺术与设计 (Media, Publishing &amp; Design) · US 27-3091. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/media-and-communication/interpreters-and-translators.htm); microsoft/working-with-ai (NeurIPS): 0.4922 (https://github.com/microsoft/working-with-ai/blob/main/ai_applicability_scores.csv); openai/GPTs-are-GPTs (OpenAI &amp; UPenn): 0.84 (https://github.com/openai/GPTs-are-GPTs/blob/main/data/occ_level.csv)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>US</category>
       <category>core-displaced</category>
       <category>media-design-creative</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:us-17-3010-drafters:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:us-17-3010-drafters:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 工程与建筑制图员 (Drafters)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=us-17-3010-drafters</link>
+      <link>https://nxwvlab.github.io/?occupation=us-17-3010-drafters</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · US 17-3010. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/architecture-and-engineering/drafters.htm)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>US</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-02:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-02:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 计算机硬件工程技术人员 (CN-2022 2-02-10-02 · 计算机硬件工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-10-02</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-10-02</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-10-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-03:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-03:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 计算机软件工程技术人员 (CN-2022 2-02-10-03 · 计算机软件工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-10-03</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-10-03</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-10-03. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-04:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-04:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 计算机网络工程技术人员 (CN-2022 2-02-10-04 · 计算机网络工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-10-04</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-10-04</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-10-04. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-05:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-05:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 信息系统分析工程技术人员 (CN-2022 2-02-10-05 · 信息系统分析工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-10-05</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-10-05</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-10-05. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-30-09:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-30-09:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 数据分析处理工程技术人员 (CN-2022 2-02-30-09 · 数据分析处理工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-30-09</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-30-09</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-30-09. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-01:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-01:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 人工智能工程技术人员 (CN-2022 2-02-38-01 · 人工智能工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-38-01</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-38-01</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-38-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-03:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-03:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 大数据工程技术人员 (CN-2022 2-02-38-03 · 大数据工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-38-03</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-38-03</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-38-03. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-08:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-08:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 区块链工程技术人员 (CN-2022 2-02-38-08 · 区块链工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-38-08</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-38-08</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-38-08. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-06-10-01:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-06-10-01:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 精算专业人员 (CN-2022 2-06-10-01 · 精算专业人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-06-10-01</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-06-10-01</link>
       <description>高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business &amp; Admin) · CN 2-06-10-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>finance-business-admin</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-10-02-04:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-10-02-04:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 数字出版编辑 (CN-2022 2-10-02-04 · 数字出版编辑)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-10-02-04</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-10-02-04</link>
       <description>高度替代 / Core Displaced · 内容出版、艺术与设计 (Media, Publishing &amp; Design) · CN 2-10-02-04. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>media-design-creative</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-10-03-00:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-10-03-00:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 校对员 (CN-2022 2-10-03-00 · 校对员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-10-03-00</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-10-03-00</link>
       <description>高度替代 / Core Displaced · 内容出版、艺术与设计 (Media, Publishing &amp; Design) · CN 2-10-03-00. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>media-design-creative</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-10-05-00:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-10-05-00:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 翻译 (CN-2022 2-10-05-00 · 翻译)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-10-05-00</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-10-05-00</link>
       <description>高度替代 / Core Displaced · 内容出版、艺术与设计 (Media, Publishing &amp; Design) · CN 2-10-05-00. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>media-design-creative</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-4-04-05-01:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-4-04-05-01:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 计算机程序设计员 (CN-2022 4-04-05-01 · 计算机程序设计员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-4-04-05-01</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-4-04-05-01</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 4-04-05-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-4-04-05-02:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-4-04-05-02:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 计算机软件测试员 (CN-2022 4-04-05-02 · 计算机软件测试员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-4-04-05-02</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-4-04-05-02</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 4-04-05-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-4-04-05-06:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-4-04-05-06:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] 区块链应用操作员 (CN-2022 4-04-05-06 · 区块链应用操作员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-4-04-05-06</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-4-04-05-06</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 4-04-05-06. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:us-database-administrators-database-administrators:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:us-database-administrators-database-administrators:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] Database administrators and architects (Database administrators and architects)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=us-database-administrators-database-administrators</link>
+      <link>https://nxwvlab.github.io/?occupation=us-database-administrators-database-administrators</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · US database-administrators. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>US</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:us-financial-analysts-financial-analysts:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:us-financial-analysts-financial-analysts:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] Financial analysts (Financial analysts)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=us-financial-analysts-financial-analysts</link>
+      <link>https://nxwvlab.github.io/?occupation=us-financial-analysts-financial-analysts</link>
       <description>高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business &amp; Admin) · US financial-analysts. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/business-and-financial/financial-analysts.htm)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>US</category>
       <category>core-displaced</category>
       <category>finance-business-admin</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:us-financial-clerks-financial-clerks:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:us-financial-clerks-financial-clerks:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] Financial clerks (Financial clerks)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=us-financial-clerks-financial-clerks</link>
+      <link>https://nxwvlab.github.io/?occupation=us-financial-clerks-financial-clerks</link>
       <description>高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business &amp; Admin) · US financial-clerks. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/office-and-administrative-support/financial-clerks.htm)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>US</category>
       <category>core-displaced</category>
       <category>finance-business-admin</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:us-mathematicians-and-statisticians-mathematicians-and-statisticians:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:us-mathematicians-and-statisticians-mathematicians-and-statisticians:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] Mathematicians and statisticians (Mathematicians and statisticians)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=us-mathematicians-and-statisticians-mathematicians-and-statisticians</link>
+      <link>https://nxwvlab.github.io/?occupation=us-mathematicians-and-statisticians-mathematicians-and-statisticians</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · US mathematicians-and-statisticians. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/math/mathematicians-and-statisticians.htm)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>US</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:us-software-developers-software-developers:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:us-software-developers-software-developers:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] Software developers, quality assurance analysts, and testers (Software developers, quality assurance analysts, and testers)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=us-software-developers-software-developers</link>
+      <link>https://nxwvlab.github.io/?occupation=us-software-developers-software-developers</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · US software-developers. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>US</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:us-web-developers-web-developers:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:us-web-developers-web-developers:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 9.0/10] Web developers and digital designers (Web developers and digital designers)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=us-web-developers-web-developers</link>
+      <link>https://nxwvlab.github.io/?occupation=us-web-developers-web-developers</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · US web-developers. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>US</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:us-27-3043-writers-and-authors:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:us-27-3043-writers-and-authors:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.6/10] 作家与撰稿人 (Writers and authors)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=us-27-3043-writers-and-authors</link>
+      <link>https://nxwvlab.github.io/?occupation=us-27-3043-writers-and-authors</link>
       <description>高度替代 / Core Displaced · 内容出版、艺术与设计 (Media, Publishing &amp; Design) · US 27-3043. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/media-and-communication/writers-and-authors.htm); microsoft/working-with-ai (NeurIPS): 0.4543 (https://github.com/microsoft/working-with-ai/blob/main/ai_applicability_scores.csv); openai/GPTs-are-GPTs (OpenAI &amp; UPenn): 0.774 (https://github.com/openai/GPTs-are-GPTs/blob/main/data/occ_level.csv)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>US</category>
       <category>core-displaced</category>
       <category>media-design-creative</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:us-43-4051-customer-service-representatives:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:us-43-4051-customer-service-representatives:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.1/10] 客户服务代表 (Customer service representatives)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=us-43-4051-customer-service-representatives</link>
+      <link>https://nxwvlab.github.io/?occupation=us-43-4051-customer-service-representatives</link>
       <description>高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business &amp; Admin) · US 43-4051. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/office-and-administrative-support/customer-service-representatives.htm); microsoft/working-with-ai (NeurIPS): 0.4078 (https://github.com/microsoft/working-with-ai/blob/main/ai_applicability_scores.csv); openai/GPTs-are-GPTs (OpenAI &amp; UPenn): 0.705 (https://github.com/openai/GPTs-are-GPTs/blob/main/data/occ_level.csv)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>US</category>
       <category>core-displaced</category>
       <category>finance-business-admin</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:us-15-1230-computer-support-specialists:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:us-15-1230-computer-support-specialists:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] Computer support specialists (Computer support specialists)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=us-15-1230-computer-support-specialists</link>
+      <link>https://nxwvlab.github.io/?occupation=us-15-1230-computer-support-specialists</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · US 15-1230. karpathy/jobs (US BLS OOH): 8 (https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>US</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-02-03:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-02-03:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 摄影测量与遥感工程技术人员 (CN-2022 2-02-02-03 · 摄影测量与遥感工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-02-03</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-02-03</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-02-03. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-02-04:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-02-04:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 地图制图工程技术人员 (CN-2022 2-02-02-04 · 地图制图工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-02-04</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-02-04</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-02-04. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-02-07:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-02-07:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 地理信息系统工程技术人员 (CN-2022 2-02-02-07 · 地理信息系统工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-02-07</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-02-07</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-02-07. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-07-01:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-07-01:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 机械设计工程技术人员 (CN-2022 2-02-07-01 · 机械设计工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-07-01</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-07-01</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-07-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-07-06:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-07-06:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 模具设计工程技术人员 (CN-2022 2-02-07-06 · 模具设计工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-07-06</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-07-06</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-07-06. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-07-07:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-07-07:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 自动控制工程技术人员 (CN-2022 2-02-07-07 · 自动控制工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-07-07</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-07-07</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-07-07. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-09-02:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-09-02:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 电子元器件工程技术人员 (CN-2022 2-02-09-02 · 电子元器件工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-09-02</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-09-02</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-09-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-01:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-01:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 通信工程技术人员 (CN-2022 2-02-10-01 · 通信工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-10-01</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-10-01</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-10-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-06:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-06:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 嵌入式系统设计工程技术人员 (CN-2022 2-02-10-06 · 嵌入式系统设计工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-10-06</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-10-06</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-10-06. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-07:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-07:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 信息安全工程技术人员 (CN-2022 2-02-10-07 · 信息安全工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-10-07</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-10-07</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-10-07. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-08:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-10-08:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 信息系统运行维护工程技术人员 (CN-2022 2-02-10-08 · 信息系统运行维护工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-10-08</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-10-08</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-10-08. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-18-01:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-18-01:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 建筑和市政设计工程技术人员 (CN-2022 2-02-18-01 · 建筑和市政设计工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-18-01</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-18-01</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-18-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-27-01:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-27-01:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 环境监测工程技术人员 (CN-2022 2-02-27-01 · 环境监测工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-27-01</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-27-01</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-27-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-29-01:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-29-01:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 标准化工程技术人员 (CN-2022 2-02-29-01 · 标准化工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-29-01</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-29-01</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-29-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-30-10:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-30-10:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 工程造价工程技术人员 (CN-2022 2-02-30-10 · 工程造价工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-30-10</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-30-10</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-30-10. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-34-01:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-34-01:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 产品设计工程技术人员 (CN-2022 2-02-34-01 · 产品设计工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-34-01</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-34-01</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-34-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-34-02:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-34-02:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 工业设计工程技术人员 (CN-2022 2-02-34-02 · 工业设计工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-34-02</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-34-02</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-34-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-37-02:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-37-02:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 城乡规划工程技术人员 (CN-2022 2-02-37-02 · 城乡规划工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-37-02</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-37-02</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-37-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-02:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-02:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 物联网工程技术人员 (CN-2022 2-02-38-02 · 物联网工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-38-02</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-38-02</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-38-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-04:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-04:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 云计算工程技术人员 (CN-2022 2-02-38-04 · 云计算工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-38-04</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-38-04</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-02-38-04. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-05:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-05:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 智能制造工程技术人员 (CN-2022 2-02-38-05 · 智能制造工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-38-05</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-38-05</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-38-05. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-06:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-06:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 工业互联网工程技术人员 (CN-2022 2-02-38-06 · 工业互联网工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-38-06</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-38-06</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-38-06. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-07:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-07:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 虚拟现实工程技术人员 (CN-2022 2-02-38-07 · 虚拟现实工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-38-07</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-38-07</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-38-07. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-12:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-12:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 数据安全工程技术人员 (CN-2022 2-02-38-12 · 数据安全工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-38-12</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-38-12</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-38-12. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-13:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-02-38-13:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 密码工程技术人员 (CN-2022 2-02-38-13 · 密码工程技术人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-02-38-13</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-02-38-13</link>
       <description>高度替代 / Core Displaced · 科学研究与工程技术 (Science &amp; Engineering) · CN 2-02-38-13. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>science-engineering</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-06-02-00:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-06-02-00:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 统计专业人员 (CN-2022 2-06-02-00 · 统计专业人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-06-02-00</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-06-02-00</link>
       <description>高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business &amp; Admin) · CN 2-06-02-00. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>finance-business-admin</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-06-03-00:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-06-03-00:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 会计专业人员 (CN-2022 2-06-03-00 · 会计专业人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-06-03-00</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-06-03-00</link>
       <description>高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business &amp; Admin) · CN 2-06-03-00. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>finance-business-admin</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-06-04-00:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-06-04-00:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 审计专业人员 (CN-2022 2-06-04-00 · 审计专业人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-06-04-00</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-06-04-00</link>
       <description>高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business &amp; Admin) · CN 2-06-04-00. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>finance-business-admin</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-06-07-13:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-06-07-13:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 数字化管理师 (CN-2022 2-06-07-13 · 数字化管理师)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-06-07-13</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-06-07-13</link>
       <description>高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data &amp; AI) · CN 2-06-07-13. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>software-data-ai</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-06-08-03:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-06-08-03:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 职业信息分析专业人员 (CN-2022 2-06-08-03 · 职业信息分析专业人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-06-08-03</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-06-08-03</link>
       <description>高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business &amp; Admin) · CN 2-06-08-03. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>finance-business-admin</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-06-09-04:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-06-09-04:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 信贷审核专业人员 (CN-2022 2-06-09-04 · 信贷审核专业人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-06-09-04</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-06-09-04</link>
       <description>高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business &amp; Admin) · CN 2-06-09-04. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>finance-business-admin</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-06-11-02:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-06-11-02:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 证券交易专业人员 (CN-2022 2-06-11-02 · 证券交易专业人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-06-11-02</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-06-11-02</link>
       <description>高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business &amp; Admin) · CN 2-06-11-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>finance-business-admin</category>
     </item>
     <item>
-      <guid isPermaLink="false">nextwave:occ:cn-2-06-12-04:2026-12-18T06:28:22.818Z</guid>
+      <guid isPermaLink="false">nextwave:occ:cn-2-06-12-04:2026-12-18T06:58:58.073Z</guid>
       <title>[T5 · 8.0/10] 知识产权信息分析专业人员 (CN-2022 2-06-12-04 · 知识产权信息分析专业人员)</title>
-      <link>https://dreamean.github.io/nextwave/?occupation=cn-2-06-12-04</link>
+      <link>https://nxwvlab.github.io/?occupation=cn-2-06-12-04</link>
       <description>高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business &amp; Admin) · CN 2-06-12-04. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)</description>
-      <pubDate>Fri, 18 Dec 2026 06:28:22 GMT</pubDate>
+      <pubDate>Fri, 18 Dec 2026 06:58:58 GMT</pubDate>
       <category>CN</category>
       <category>core-displaced</category>
       <category>finance-business-admin</category>

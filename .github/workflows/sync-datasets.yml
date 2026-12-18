@@ -24,8 +24,8 @@ jobs:
       - run: pnpm --filter @nextwave/shared build
       - name: Fetch, SHA-256 verify, and rebuild datasets & static feeds
         env:
-          NEXTWAVE_SITE_URL: ${{ vars.NEXTWAVE_SITE_URL || 'https://dreamean.github.io/nextwave' }}
-          NEXTWAVE_API_URL: ${{ vars.NEXTWAVE_API_BASE_URL || 'https://nextwave.dreamean.workers.dev' }}
+          NEXTWAVE_SITE_URL: ${{ vars.NEXTWAVE_SITE_URL || 'https://nxwvlab.github.io' }}
+          NEXTWAVE_API_URL: ${{ vars.NEXTWAVE_API_BASE_URL || 'https://nextwave.nxwvlab.workers.dev' }}
         run: |
           pnpm run sync:data
           pnpm run seed:sql

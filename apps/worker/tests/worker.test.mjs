@@ -118,7 +118,7 @@ function createInMemoryHarness(fetchOverride) {
       summaryZh: '测试摘要',
       summaryEn: 'Test summary',
       affectedSlugs: ['us-15-1252-software-developers'],
-      sourceUrl: 'https://github.com/dreamean/nextwave'
+      sourceUrl: 'https://github.com/nxwvlab/nxwvlab.github.io'
     }
   ];
 

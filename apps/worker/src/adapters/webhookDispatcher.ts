@@ -37,7 +37,7 @@ export class WebhookDispatcher implements IWebhookDispatcher {
         redirect: 'manual',
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
-          'User-Agent': 'nextwave-webhook/1.0 (+https://github.com/dreamean/nextwave)',
+          'User-Agent': 'nextwave-webhook/1.0 (+https://github.com/nxwvlab/nxwvlab.github.io)',
           'X-Nextwave-Event': payload.event,
           'X-Nextwave-Subscription-Id': subscription.id,
           'X-Nextwave-Signature-256': `sha256=${signature}`

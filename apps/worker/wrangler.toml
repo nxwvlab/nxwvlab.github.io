@@ -10,8 +10,8 @@ binding = "ASSETS"
 not_found_handling = "single-page-application"
 
 [vars]
-SITE_URL = "https://nextwave.dreamean.workers.dev"
-GITHUB_REPO = "dreamean/nextwave"
+SITE_URL = "https://nxwvlab.github.io"
+GITHUB_REPO = "nxwvlab/nxwvlab.github.io"
 
 # Free-tier Cloudflare D1 database (populate database_id after running `wrangler d1 create nextwave-db`)
 [[d1_databases]]

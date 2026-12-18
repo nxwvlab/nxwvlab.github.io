@@ -4,20 +4,20 @@ Dataset Version: 2026.12.18
 Total Occupations: 2555 (2547 verified, 779 multi-source, 8 intentionally unverified emerging roles)
 
 ## Live Worker API Endpoints
-- OpenAPI 3.1 Spec: https://nextwave.dreamean.workers.dev/api/v1/openapi.json
-- List & Filter Occupations: https://nextwave.dreamean.workers.dev/api/v1/occupations?region=ALL&tier=ALL&limit=50
-- Dataset Stats & SHA-256 Registry: https://nextwave.dreamean.workers.dev/api/v1/stats
-- Filtered RSS 2.0 Feed: https://nextwave.dreamean.workers.dev/api/v1/feeds/rss.xml
-- Filtered Atom 1.0 Feed: https://nextwave.dreamean.workers.dev/api/v1/feeds/atom.xml
-- Filtered JSON Feed 1.1: https://nextwave.dreamean.workers.dev/api/v1/feeds/feed.json
-- Full Snapshot (JSON): https://nextwave.dreamean.workers.dev/api/v1/snapshots/latest?format=json
-- Full Snapshot (CSV): https://nextwave.dreamean.workers.dev/api/v1/snapshots/latest?format=csv
+- OpenAPI 3.1 Spec: https://nextwave.nxwvlab.workers.dev/api/v1/openapi.json
+- List & Filter Occupations: https://nextwave.nxwvlab.workers.dev/api/v1/occupations?region=ALL&tier=ALL&limit=50
+- Dataset Stats & SHA-256 Registry: https://nextwave.nxwvlab.workers.dev/api/v1/stats
+- Filtered RSS 2.0 Feed: https://nextwave.nxwvlab.workers.dev/api/v1/feeds/rss.xml
+- Filtered Atom 1.0 Feed: https://nextwave.nxwvlab.workers.dev/api/v1/feeds/atom.xml
+- Filtered JSON Feed 1.1: https://nextwave.nxwvlab.workers.dev/api/v1/feeds/feed.json
+- Full Snapshot (JSON): https://nextwave.nxwvlab.workers.dev/api/v1/snapshots/latest?format=json
+- Full Snapshot (CSV): https://nextwave.nxwvlab.workers.dev/api/v1/snapshots/latest?format=csv
 
 ## Static GitHub Pages Archive
-- JSON Snapshot: https://dreamean.github.io/nextwave/data/occupations.json
-- CSV Snapshot: https://dreamean.github.io/nextwave/data/occupations.csv
-- Summary & Provenance: https://dreamean.github.io/nextwave/data/summary.json
-- Static RSS / Atom / JSON Feed: https://dreamean.github.io/nextwave/data/rss.xml | https://dreamean.github.io/nextwave/data/atom.xml | https://dreamean.github.io/nextwave/data/feed.json
+- JSON Snapshot: https://nxwvlab.github.io/data/occupations.json
+- CSV Snapshot: https://nxwvlab.github.io/data/occupations.csv
+- Summary & Provenance: https://nxwvlab.github.io/data/summary.json
+- Static RSS / Atom / JSON Feed: https://nxwvlab.github.io/data/rss.xml | https://nxwvlab.github.io/data/atom.xml | https://nxwvlab.github.io/data/feed.json
 
 ## Verification Policy
 - Every numeric score links to a public upstream URL, raw value, scale, and SHA-256 source checksum.

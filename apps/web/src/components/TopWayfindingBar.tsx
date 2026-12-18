@@ -84,20 +84,13 @@ export function TopWayfindingBar({
             onClick={() => onSelectTab('explorer')}
             className="flex items-center gap-2 rounded py-1 text-left focus-visible:outline-white"
           >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 22 22"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0"
-            >
-              <rect x="1" y="1" width="20" height="20" rx="3" stroke="#7ea2ce" strokeWidth="1.5" />
-              <line x1="5" y1="7" x2="17" y2="7" stroke="#e2e8f0" strokeWidth="1.5" />
-              <line x1="5" y1="11" x2="13" y2="11" stroke="#38bdf8" strokeWidth="1.75" />
-              <line x1="5" y1="15" x2="10" y2="15" stroke="#f87171" strokeWidth="1.75" />
-              <circle cx="16.5" cy="14.5" r="1.75" fill="#e2e8f0" />
-            </svg>
+            <img
+              src={`${import.meta.env.BASE_URL}logo.svg`}
+              width={26}
+              height={26}
+              alt="nextwave logo"
+              className="h-[26px] w-[26px] shrink-0 rounded-[6px]"
+            />
             <span className="text-[17px] font-bold tracking-tight lowercase text-white">
               nextwave
             </span>

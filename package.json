@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dreamean/nextwave.git"
+    "url": "https://github.com/nxwvlab/nxwvlab.github.io.git"
   },
   "packageManager": "pnpm@10.34.5",
   "scripts": {
@@ -15,7 +15,7 @@
     "dev:web": "pnpm --filter @nextwave/web dev",
     "dev:worker": "pnpm --filter @nextwave/worker dev",
     "build": "pnpm --filter @nextwave/shared build && pnpm --filter @nextwave/web build && pnpm --filter @nextwave/worker typecheck",
-    "build:pages": "pnpm --filter @nextwave/shared build && VITE_BASE_PATH=/nextwave/ pnpm --filter @nextwave/web build",
+    "build:pages": "pnpm --filter @nextwave/shared build && VITE_BASE_PATH=/ pnpm --filter @nextwave/web build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm --filter @nextwave/shared test && pnpm --filter @nextwave/worker test"
   },

@@ -83,7 +83,7 @@ async function main() {
       summaryZh: `已从 ${sources.map((s) => s.name).join('、')} 拉取并校验 SHA-256 指纹：收录 ${verifiedCount} 个有出处职业（其中 ${multiSourceCount} 个具备多数据源交叉区间），并显式保留 ${unverifiedCount} 个新兴待核验岗位供社区提交证据。`,
       summaryEn: `Fetched and SHA-256 verified ${sources.map((s) => s.name).join(', ')}: ${verifiedCount} cited occupations (${multiSourceCount} multi-source reconciled) plus ${unverifiedCount} explicitly unscored emerging roles open for community submissions.`,
       affectedSlugs: occupations.slice(0, 8).map((o) => o.slug),
-      sourceUrl: 'https://github.com/dreamean/nextwave'
+      sourceUrl: 'https://github.com/nxwvlab/nxwvlab.github.io'
     }
   ];
 

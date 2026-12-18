@@ -6,12 +6,12 @@
     "description": "Public, verifiable bilingual API tracking occupational AI displacement, human irreplaceability, multi-source provenance citations, open community submissions, and reverse subscriptions (RSS/Atom/JSON Feed/Webhooks).",
     "license": {
       "name": "MIT",
-      "url": "https://github.com/dreamean/nextwave/blob/main/LICENSE"
+      "url": "https://github.com/nxwvlab/nxwvlab.github.io/blob/main/LICENSE"
     }
   },
   "servers": [
     {
-      "url": "https://nextwave.dreamean.workers.dev",
+      "url": "https://nextwave.nxwvlab.workers.dev",
       "description": "nextwave API endpoint"
     }
   ],

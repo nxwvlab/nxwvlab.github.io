@@ -7,8 +7,8 @@
 import { BARRIER_TAGS, EXPOSURE_TIERS, SECTORS } from './taxonomy.js';
 import type { DatasetSummary } from './types.js';
 
-export const DEFAULT_SITE_URL = 'https://dreamean.github.io/nextwave';
-export const DEFAULT_API_URL = 'https://nextwave.dreamean.workers.dev';
+export const DEFAULT_SITE_URL = 'https://nxwvlab.github.io';
+export const DEFAULT_API_URL = 'https://nextwave.nxwvlab.workers.dev';
 
 export function buildOpenApiSpec(baseUrl: string, datasetVersion: string): Record<string, unknown> {
   const cleanBase = baseUrl.replace(/\/$/, '');
@@ -21,7 +21,7 @@ export function buildOpenApiSpec(baseUrl: string, datasetVersion: string): Recor
         'Public, verifiable bilingual API tracking occupational AI displacement, human irreplaceability, multi-source provenance citations, open community submissions, and reverse subscriptions (RSS/Atom/JSON Feed/Webhooks).',
       license: {
         name: 'MIT',
-        url: 'https://github.com/dreamean/nextwave/blob/main/LICENSE'
+        url: 'https://github.com/nxwvlab/nxwvlab.github.io/blob/main/LICENSE'
       }
     },
     servers: [{ url: cleanBase, description: 'nextwave API endpoint' }],

@@ -1,4 +1,10 @@
+<p align="left">
+  <img src="brand/logo.svg" width="56" height="56" alt="nxwvlab nextwave logo" />
+</p>
+
 # nextwave
+
+> Live root site: **https://nxwvlab.github.io/** · Organization: **https://github.com/nxwvlab**
 
 **nextwave** is an open, bilingual (`zh-CN` / `en`), continuously updated observatory mapping which occupations are largely automated by AI, which are undergoing augmentation/restructuring, which remain low-exposure, which are effectively irreplaceable, and which lack verified data yet — backed strictly by publicly verifiable, SHA-256-checksummed upstream sources.
 
@@ -101,7 +107,7 @@ pnpm --filter @nextwave/worker exec wrangler deploy
 
 ### 2. GitHub Pages Mirror + Automated Weekly Sync
 
-1. Push to `https://github.com/dreamean/nextwave`.
+1. Push to `https://github.com/nxwvlab/nxwvlab.github.io` (serves directly at `https://nxwvlab.github.io/` with zero subpath).
 2. Enable **Settings → Pages → Source: GitHub Actions**.
 3. Optional repository variables/secrets:
    - Variable `NEXTWAVE_API_BASE_URL`: your deployed Worker origin (so GitHub Pages seamlessly upgrades to live D1 submissions & Webhooks!).

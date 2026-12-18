@@ -38,7 +38,7 @@ Unlike static one-off visualization snapshots or opaque "AI job risk calculators
 
 - Bilingual primary workflow (Simplified Chinese `zh-CN` and English `en`), merging China's National Occupational Classification (`国家职业分类大典 2022`) with US BLS / O*NET and empirical AI usage studies.
 - Dual deployment topology: works seamlessly with live Cloudflare Workers + D1 + R2 backend AND degrades gracefully on static GitHub Pages (serving verified static JSON datasets, prebuilt RSS/Atom/JSON feeds, OpenAPI spec, and GitHub Issue/PR pre-filled submission links when no live API base is attached).
-- Repository target: `https://github.com/dreamean/nextwave`.
+- Repository target: `https://github.com/nxwvlab/nxwvlab.github.io` (root domain `https://nxwvlab.github.io/`).
 
 ## Capabilities and Constraints
 

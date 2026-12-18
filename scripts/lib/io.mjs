@@ -15,7 +15,7 @@ export function sha256Hex(content) {
 }
 
 export async function fetchVerifiedText(url) {
-  const ua = 'nextwave-dataset-sync/1.0 (+https://github.com/dreamean/nextwave)';
+  const ua = 'nextwave-dataset-sync/1.0 (+https://github.com/nxwvlab/nxwvlab.github.io)';
   const hasProxyEnv = Boolean(
     process.env.HTTPS_PROXY || process.env.https_proxy || process.env.ALL_PROXY || process.env.all_proxy
   );

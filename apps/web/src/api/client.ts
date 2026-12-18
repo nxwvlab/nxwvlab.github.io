@@ -310,7 +310,7 @@ export function buildGithubIssueSubmissionUrl(input: Partial<CommunitySubmission
     labels: 'evidence-submission',
     body
   });
-  return `https://github.com/dreamean/nextwave/issues/new?${sp.toString()}`;
+  return `https://github.com/nxwvlab/nxwvlab.github.io/issues/new?${sp.toString()}`;
 }
 
 export const defaultNextwaveClient: INextwaveClient = new NextwaveClient();
