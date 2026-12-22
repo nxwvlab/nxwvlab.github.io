@@ -1,6 +1,6 @@
 # nextwave — Open Verifiable AI Occupational Observatory
 
-Dataset Version: 2026.12.18
+Dataset Version: 2026.12.21
 Total Occupations: 2555 (2547 verified, 779 multi-source, 8 intentionally unverified emerging roles)
 
 ## Live Worker API Endpoints
