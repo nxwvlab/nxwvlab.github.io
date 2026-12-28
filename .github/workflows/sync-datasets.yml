@@ -1,14 +1,17 @@
-name: Weekly Upstream Dataset Sync & Provenance PR
+name: Upstream Dataset Sync & Provenance
 
 on:
   schedule:
-    # Every Monday at 03:00 UTC (free-tier GitHub Actions)
-    - cron: '0 3 * * 1'
+    # Every 6 hours: fetch latest upstream data, verify, rebuild, deploy via push to main
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
-  pull-requests: write
+
+concurrency:
+  group: dataset-sync
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -24,20 +27,47 @@ jobs:
       - run: pnpm --filter @nextwave/shared build
       - name: Fetch, SHA-256 verify, and rebuild datasets & static feeds
         env:
-          NEXTWAVE_SITE_URL: ${{ vars.NEXTWAVE_SITE_URL || 'https://nxwvlab.github.io' }}
-          NEXTWAVE_API_URL: ${{ vars.NEXTWAVE_API_BASE_URL || 'https://nextwave.nxwvlab.workers.dev' }}
+          NEXTWAVE_SITE_URL: ${{ vars.NEXTWAVE_SITE_URL || 'https://dreamean.github.io/nextwave' }}
+          NEXTWAVE_API_URL: ${{ vars.NEXTWAVE_API_BASE_URL || 'https://nextwave.dreamean.workers.dev' }}
         run: |
           pnpm run sync:data
           pnpm run seed:sql
       - run: pnpm run test
-      - name: Open PR if upstream datasets changed
-        uses: peter-evans/create-pull-request@v7
-        with:
-          commit-message: 'data: sync verified upstream datasets & provenance hashes'
-          title: 'data: weekly verifiable upstream dataset sync'
-          body: |
-            Automated weekly upstream dataset sync for `nextwave`.
-            - Verified SHA-256 digests recorded in `data/generated/summary.json`.
-            - Static RSS/Atom/JSON Feeds, CSV export, OpenAPI 3.1, and D1 seed chunks updated.
-          branch: bot/weekly-dataset-sync
-          delete-branch: true
+      - name: Skip commit when only timestamps changed
+        # Upstream sources change rarely; a sync run mostly bumps updatedAt /
+        # generatedAt / version fields. Compare occupations with those fields
+        # stripped, and discard the run when nothing substantive changed, so
+        # main does not collect a timestamp-only commit every 6 hours.
+        run: |
+          git show HEAD:data/generated/occupations.json > /tmp/occupations-head.json
+          if python3 - <<'PY'
+          import json, sys
+          DROP = {"updatedAt", "generatedAt", "fetchedAt", "retrievedAt", "asOf", "version", "datasetVersion"}
+          def strip(v):
+              if isinstance(v, dict):
+                  return {k: strip(x) for k, x in v.items() if k not in DROP}
+              if isinstance(v, list):
+                  return [strip(x) for x in v]
+              return v
+          old = strip(json.load(open("/tmp/occupations-head.json")))
+          new = strip(json.load(open("data/generated/occupations.json")))
+          sys.exit(0 if old == new else 1)
+          PY
+          then
+            echo "Only timestamps changed; discarding sync output."
+            git checkout -- .
+            git clean -fd
+          else
+            echo "Substantive upstream changes detected."
+          fi
+      - name: Commit and push if upstream datasets changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No upstream changes; nothing to commit."
+            exit 0
+          fi
+          git commit -m "data: sync verified upstream datasets & provenance hashes"
+          git push origin HEAD:main
