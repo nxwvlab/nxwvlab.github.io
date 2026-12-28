@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "nextwave Open API",
-    "version": "2026.12.18",
+    "version": "2026.12.21",
     "description": "Public, verifiable bilingual API tracking occupational AI displacement, human irreplaceability, multi-source provenance citations, open community submissions, and reverse subscriptions (RSS/Atom/JSON Feed/Webhooks).",
     "license": {
       "name": "MIT",
