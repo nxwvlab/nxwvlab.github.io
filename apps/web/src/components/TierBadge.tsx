@@ -20,7 +20,7 @@ export function TierBadge({ tierId, score, locale, compact = false }: TierBadgeP
 
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium leading-tight whitespace-nowrap"
+      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-medium leading-tight whitespace-nowrap"
       style={{
         backgroundColor: tier.tintHex,
         color: tier.inkHex,
@@ -61,8 +61,8 @@ export function ConsensusWhisker({
   if (consensusScore === null) {
     return (
       <div className="flex items-center gap-2">
-        <div className="h-2 w-24 rounded-full border border-dashed border-[#b7c4d3] bg-[#f8fafc]" />
-        <span className="nw-mono text-[11px] text-[#64748b]">N/A</span>
+        <div className="h-2 w-24 rounded-full border border-dashed border-[#bfb193] bg-[#f6f1e6]" />
+        <span className="text-[13px] text-[#756a59]">N/A</span>
       </div>
     );
   }
@@ -79,10 +79,10 @@ export function ConsensusWhisker({
         aria-label={`Score ${consensusScore.toFixed(1)} out of 10${hasSpread ? `, range ${scoreMin.toFixed(1)} to ${scoreMax.toFixed(1)}` : ''}`}
       >
         {/* Calibrated 0..10 ruler track */}
-        <div className="absolute top-1/2 left-0 right-0 h-[2px] -translate-y-1/2 bg-[#dce3ec]" />
-        <div className="absolute top-1 bottom-1 left-0 w-px bg-[#c4cfdc]" />
-        <div className="absolute top-1 bottom-1 left-1/2 w-px bg-[#c4cfdc]" />
-        <div className="absolute top-1 bottom-1 right-0 w-px bg-[#c4cfdc]" />
+        <div className="absolute top-1/2 left-0 right-0 h-[2px] -translate-y-1/2 bg-[#e6ddc9]" />
+        <div className="absolute top-1 bottom-1 left-0 w-px bg-[#cabda0]" />
+        <div className="absolute top-1 bottom-1 left-1/2 w-px bg-[#cabda0]" />
+        <div className="absolute top-1 bottom-1 right-0 w-px bg-[#cabda0]" />
 
         {/* Multi-source range whisker */}
         {hasSpread && (
@@ -105,7 +105,7 @@ export function ConsensusWhisker({
           }}
         />
       </div>
-      <span className="nw-mono text-[11px] text-[#475569] whitespace-nowrap">
+      <span className="nw-tabular text-[13px] text-[#655c4e] whitespace-nowrap">
         {hasSpread ? `${scoreMin!.toFixed(1)}–${scoreMax!.toFixed(1)}` : consensusScore.toFixed(1)}
       </span>
     </div>

@@ -1,21 +1,12 @@
 /**
- * TopWayfindingBar (SRP: persistent railway-navy shell navigation, workspace tabs, desktop/mobile search input, and locale switch).
- * Depends on: lucide-react, i18n/messages.ts, hooks/useWorkbenchUrlState.ts.
+ * TopWayfindingBar (SRP: paper masthead — wordmark, section links, search, locale switch).
+ * Editorial style: ink on warm paper, double rule underneath, text links
+ * instead of pill buttons. Depends on: lucide-react, i18n/messages.ts.
  * Excludes: data fetching and table rendering.
  */
 
 import type { RefObject } from 'react';
-import {
-  BookOpen,
-  Code2,
-  Compass,
-  Filter,
-  Languages,
-  PlusCircle,
-  Rss,
-  Search,
-  X
-} from 'lucide-react';
+import { Filter, Search, X } from 'lucide-react';
 import type { Locale } from '@nextwave/shared';
 import type { ApiRuntimeMode } from '../api/client.js';
 import type { WorkspaceTab } from '../hooks/useWorkbenchUrlState.js';
@@ -50,30 +41,73 @@ export function TopWayfindingBar({
   activeFilterCount,
   messages
 }: TopWayfindingBarProps) {
-  const navItems: Array<{ id: WorkspaceTab; label: string; mobileLabel: string; icon: typeof Compass }> = [
-    { id: 'explorer', label: messages.nav.explorer, mobileLabel: locale === 'zh-CN' ? '图谱' : 'Explore', icon: Compass },
-    { id: 'submit', label: messages.nav.submit, mobileLabel: locale === 'zh-CN' ? '提交' : 'Submit', icon: PlusCircle },
-    { id: 'subscribe', label: messages.nav.subscribe, mobileLabel: locale === 'zh-CN' ? '订阅' : 'Feeds', icon: Rss },
-    { id: 'api', label: messages.nav.api, mobileLabel: 'API', icon: Code2 },
-    { id: 'sources', label: messages.nav.sources, mobileLabel: locale === 'zh-CN' ? '溯源' : 'Sources', icon: BookOpen }
+  const navItems: Array<{ id: WorkspaceTab; label: string; mobileLabel: string }> = [
+    { id: 'explorer', label: messages.nav.explorer, mobileLabel: locale === 'zh-CN' ? '台账' : 'Ledger' },
+    { id: 'submit', label: messages.nav.submit, mobileLabel: locale === 'zh-CN' ? '提交' : 'Submit' },
+    { id: 'subscribe', label: messages.nav.subscribe, mobileLabel: locale === 'zh-CN' ? '订阅' : 'Feeds' },
+    { id: 'api', label: messages.nav.api, mobileLabel: 'API' },
+    { id: 'sources', label: messages.nav.sources, mobileLabel: locale === 'zh-CN' ? '出处' : 'Sources' }
   ];
 
+  const searchField = (mobile: boolean) => (
+    <div className="relative">
+      <Search
+        className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#756a59]"
+        strokeWidth={1.75}
+      />
+      <input
+        ref={mobile ? undefined : searchInputRef}
+        type="search"
+        value={searchValue}
+        onChange={(e) => {
+          onSearchChange(e.target.value);
+          if (!mobile && activeTab !== 'explorer') onSelectTab('explorer');
+        }}
+        placeholder={
+          mobile
+            ? locale === 'zh-CN'
+              ? '搜索职业名称、国标码、SOC 编码…'
+              : 'Search occupation or code…'
+            : messages.nav.searchPlaceholder
+        }
+        aria-label={messages.nav.searchPlaceholder}
+        className="h-10 w-full rounded-full border border-[#d0c3a6] bg-[#fffdf7] pr-14 pl-9 text-sm text-[#26211a] placeholder-[#756a59] transition-colors focus:border-[#1c5c40] focus:outline-none"
+      />
+      {searchValue ? (
+        <button
+          type="button"
+          onClick={() => onSearchChange('')}
+          className="absolute top-1/2 right-3 -translate-y-1/2 text-[#756a59] hover:text-[#26211a]"
+          aria-label="Clear search"
+        >
+          <X className="h-4 w-4" strokeWidth={1.75} />
+        </button>
+      ) : (
+        !mobile && (
+          <kbd className="nw-mono pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border border-[#e2dac7] bg-[#f6f1e6] px-1.5 py-0.5 text-[12px] text-[#655c4e]">
+            / · ⌘K
+          </kbd>
+        )
+      )}
+    </div>
+  );
+
   return (
-    <header className="sticky top-0 z-30 border-b border-[#223b63] bg-[#0f1e36] text-white">
-      <div className="mx-auto flex h-13 max-w-[1640px] items-center justify-between gap-3 px-3 sm:px-5">
-        {/* Brand mark — strictly all-lowercase nextwave */}
-        <div className="flex items-center gap-2.5 shrink-0">
+    <header className="nw-masthead-rule sticky top-0 z-30 bg-[#faf7f0]/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        {/* Wordmark — strictly all-lowercase nextwave, set in serif like a printed atlas */}
+        <div className="flex shrink-0 items-baseline gap-3">
           {activeTab === 'explorer' && (
             <button
               type="button"
               onClick={onToggleMobileFilters}
-              className="inline-flex items-center gap-1.5 rounded border border-[#2a4572] bg-[#162a4b] px-2.5 py-1.5 text-xs font-medium text-slate-100 hover:bg-[#1e3761] lg:hidden"
+              className="inline-flex items-center gap-1.5 self-center rounded-full border border-[#d0c3a6] px-3 py-1.5 text-sm text-[#4d463b] hover:border-[#26211a] hover:text-[#26211a] lg:hidden"
               aria-label={messages.nav.filtersToggle}
             >
-              <Filter className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <Filter className="h-4 w-4" strokeWidth={1.75} />
               <span>{messages.nav.filtersToggle}</span>
               {activeFilterCount > 0 && (
-                <span className="nw-mono rounded bg-[#b92b27] px-1 text-[10px] font-semibold text-white">
+                <span className="nw-mono rounded-full bg-[#b92b27] px-1.5 text-[12px] font-semibold text-white">
                   {activeFilterCount}
                 </span>
               )}
@@ -82,91 +116,63 @@ export function TopWayfindingBar({
           <button
             type="button"
             onClick={() => onSelectTab('explorer')}
-            className="flex items-center gap-2 rounded py-1 text-left focus-visible:outline-white"
+            className="flex items-center gap-2.5 text-left"
+            aria-label="nextwave — home"
           >
             <img
               src={`${import.meta.env.BASE_URL}logo.svg`}
-              width={26}
-              height={26}
+              width={30}
+              height={30}
               alt="nextwave logo"
-              className="h-[26px] w-[26px] shrink-0 rounded-[6px]"
+              className="h-[30px] w-[30px] shrink-0 rounded-[6px]"
             />
-            <span className="text-[17px] font-bold tracking-tight lowercase text-white">
+            <span>
+            <span className="nw-serif block text-[26px] leading-none tracking-tight lowercase">
               nextwave
             </span>
-            <span className="nw-mono hidden rounded border border-[#2c4a7a] bg-[#162b4d] px-1.5 py-0.5 text-[10px] text-[#c7daf0] xl:inline-block">
-              v{datasetVersion}
+            <span className="mt-1 hidden text-[13px] leading-tight text-[#655c4e] sm:block">
+              {locale === 'zh-CN'
+                ? '职业 AI 替代溯源图谱'
+                : 'Occupational AI displacement atlas'}
+              <span className="nw-mono ml-2 text-[12px] text-[#756a59]">v{datasetVersion}</span>
+            </span>
             </span>
           </button>
         </div>
 
-        {/* Desktop search bar with physical shortcut keycap */}
-        <div className="hidden max-w-md flex-1 md:block">
-          <div className="relative">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#a6c0de]"
-              strokeWidth={1.75}
-            />
-            <input
-              ref={searchInputRef}
-              type="search"
-              value={searchValue}
-              onChange={(e) => {
-                onSearchChange(e.target.value);
-                if (activeTab !== 'explorer') onSelectTab('explorer');
-              }}
-              placeholder={messages.nav.searchPlaceholder}
-              aria-label={messages.nav.searchPlaceholder}
-              className="h-8 w-full rounded border border-[#294572] bg-[#152847] pr-16 pl-8 text-xs text-white placeholder-[#aac2df] transition-colors focus:border-[#60a5fa] focus:bg-[#1a3258] focus:outline-none"
-            />
-            {searchValue ? (
-              <button
-                type="button"
-                onClick={() => onSearchChange('')}
-                className="absolute top-1/2 right-2 -translate-y-1/2 text-[#a6c0de] hover:text-white"
-                aria-label="Clear search"
-              >
-                <X className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </button>
-            ) : (
-              <kbd className="nw-mono pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-[#345487] bg-[#0f1e36] px-1.5 py-0.5 text-[10px] text-[#bfd3ec]">
-                / · ⌘K
-              </kbd>
-            )}
-          </div>
-        </div>
+        {/* Desktop search */}
+        <div className="hidden max-w-md flex-1 md:block">{searchField(false)}</div>
 
-        {/* Workspace navigation tabs + locale toggle */}
-        <div className="flex items-center gap-1.5">
-          <nav aria-label="Primary workspace" className="hidden items-center gap-0.5 sm:flex">
+        {/* Section links + locale */}
+        <div className="flex items-center gap-5">
+          <nav aria-label="Primary" className="hidden items-center gap-5 sm:flex">
             {navItems.map((item) => {
-              const Icon = item.icon;
               const isActive = activeTab === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => onSelectTab(item.id)}
-                  className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`whitespace-nowrap pb-0.5 text-sm transition-colors ${
                     isActive
-                      ? 'bg-white text-[#0f1e36]'
-                      : 'text-[#d2e0f0] hover:bg-[#182e50] hover:text-white'
+                      ? 'font-semibold text-[#26211a] underline decoration-[#1c5c40] decoration-2 underline-offset-4'
+                      : 'text-[#4d463b] hover:text-[#26211a] hover:underline hover:underline-offset-4'
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  <span>{item.label}</span>
+                  {item.label}
                 </button>
               );
             })}
           </nav>
 
           <span
-            className="hidden items-center gap-1.5 rounded border border-[#2a4673] bg-[#152847] px-2 py-1 text-[11px] text-[#c7d8ee] 2xl:inline-flex"
+            className="hidden items-center gap-1.5 text-[13px] text-[#655c4e] 2xl:inline-flex"
             title={runtimeMode === 'worker_d1' ? messages.nav.liveMode : messages.nav.staticMode}
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                runtimeMode === 'worker_d1' ? 'bg-emerald-400' : 'bg-sky-300'
+                runtimeMode === 'worker_d1' ? 'bg-[#1c5c40]' : 'bg-[#b3a586]'
               }`}
             />
             <span>{runtimeMode === 'worker_d1' ? messages.nav.liveMode : messages.nav.staticMode}</span>
@@ -175,67 +181,42 @@ export function TopWayfindingBar({
           <button
             type="button"
             onClick={onToggleLocale}
-            className="inline-flex items-center gap-1 rounded border border-[#2c4a7a] bg-[#162b4d] px-2.5 py-1.5 text-xs font-medium text-[#e2ecf8] transition-colors hover:bg-[#1e3966]"
+            className="text-sm font-medium text-[#4d463b] underline-offset-4 hover:text-[#26211a] hover:underline"
             aria-label="Toggle language"
           >
-            <Languages className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span className="nw-mono text-[11px]">{locale === 'zh-CN' ? 'EN' : '中文'}</span>
+            {locale === 'zh-CN' ? 'English' : '中文'}
           </button>
         </div>
       </div>
 
-      {/* Mobile 5-column tab strip — fits 100% cleanly within 390px with zero character clipping */}
+      {/* Mobile section links */}
       <nav
-        aria-label="Mobile workspace"
-        className="grid grid-cols-5 gap-1 border-t border-[#1e3559] bg-[#132543] px-2 py-1.5 sm:hidden"
+        aria-label="Mobile"
+        className="flex items-center justify-between border-t border-[#e2dac7] px-4 py-2 sm:hidden"
       >
         {navItems.map((item) => {
-          const Icon = item.icon;
           const isActive = activeTab === item.id;
           return (
             <button
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`inline-flex items-center justify-center gap-1 rounded px-1 py-1 text-[11px] font-medium whitespace-nowrap ${
-                isActive ? 'bg-white text-[#0f1e36]' : 'text-[#d2e0f0]'
+              aria-current={isActive ? 'page' : undefined}
+              className={`whitespace-nowrap text-sm ${
+                isActive
+                  ? 'font-semibold text-[#26211a] underline decoration-[#1c5c40] decoration-2 underline-offset-4'
+                  : 'text-[#4d463b]'
               }`}
             >
-              <Icon className="h-3 w-3 shrink-0" strokeWidth={1.75} />
-              <span>{item.mobileLabel}</span>
+              {item.mobileLabel}
             </button>
           );
         })}
       </nav>
 
-      {/* Mobile immediate first-viewport search bar */}
+      {/* Mobile search, first thing under the masthead on the ledger tab */}
       {activeTab === 'explorer' && (
-        <div className="border-t border-[#1e3559] bg-[#162b4d] px-3 py-2 md:hidden">
-          <div className="relative">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#a6c0de]"
-              strokeWidth={1.75}
-            />
-            <input
-              type="search"
-              value={searchValue}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder={locale === 'zh-CN' ? '搜索职业名称、国标码、SOC 编码…' : 'Search occupation or code…'}
-              aria-label={messages.nav.searchPlaceholder}
-              className="h-8 w-full rounded border border-[#2d4c7d] bg-[#0f1e36] pr-8 pl-8 text-xs text-white placeholder-[#aac2df] focus:border-[#60a5fa] focus:outline-none"
-            />
-            {searchValue && (
-              <button
-                type="button"
-                onClick={() => onSearchChange('')}
-                className="absolute top-1/2 right-2 -translate-y-1/2 text-[#a6c0de]"
-                aria-label="Clear search"
-              >
-                <X className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </button>
-            )}
-          </div>
-        </div>
+        <div className="border-t border-[#e2dac7] px-4 py-2.5 md:hidden">{searchField(true)}</div>
       )}
     </header>
   );

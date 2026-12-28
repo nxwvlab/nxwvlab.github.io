@@ -7,6 +7,17 @@
 import type { Locale } from '@nextwave/shared';
 
 export interface UiMessages {
+  intro: {
+    headline: string;
+    lede: string;
+    latestPrefix: string;
+    latestOccupations: string;
+    latestSources: string;
+    latestVersion: string;
+    howToRead: string;
+    browseCta: string;
+    footerNote: string;
+  };
   nav: {
     explorer: string;
     submit: string;
@@ -167,12 +178,23 @@ export interface UiMessages {
 
 export const MESSAGES: Record<Locale, UiMessages> = {
   'zh-CN': {
+    intro: {
+      headline: '哪些职业正在被 AI 改变，哪些依然难以替代？',
+      lede: 'nextwave 是一本持续更新的职业图谱。我们把中国《国家职业分类大典》与美国 BLS、O*NET 等公开数据集放在一起，逐个职业标出 AI 替代的程度——每个分数都能点开看到出处，没有数据的职业就老实留空，等你来补。',
+      latestPrefix: '本期数据',
+      latestOccupations: '个职业',
+      latestSources: '个公开数据源交叉核对',
+      latestVersion: '数据版本',
+      howToRead: '怎么读：分数 0–10，越高表示越容易被 AI 替代；T5 是核心替代，T1 是难以替代，T0 表示暂无可靠数据。点任意一行，可以看到每个分数的原始出处。',
+      browseCta: '从下面的台账开始查你的职业',
+      footerNote: 'nextwave 是开放数据项目：所有评分均可追溯到公开出处，缺失数据绝不编造。数据通过开放 API 与 RSS 免费提供。'
+    },
     nav: {
-      explorer: '职业图谱',
+      explorer: '职业台账',
       submit: '提交证据',
-      subscribe: '反向订阅',
+      subscribe: '订阅更新',
       api: '开放 API',
-      sources: '溯源与日志',
+      sources: '出处与日志',
       searchPlaceholder: '搜索职业名称、国标码、SOC 编码… (按 / 聚焦)',
       liveMode: 'Worker + D1 实时模式',
       staticMode: '静态可验证快照',
@@ -184,19 +206,19 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       regionCn: '中国大典',
       regionUs: '美国 BLS/O*NET',
       regionGlobal: '2026 新兴',
-      tiersHeading: 'AI 替代光谱分级',
+      tiersHeading: '替代程度',
       allTiers: '全部等级',
-      provenanceHeading: '溯源过滤',
+      provenanceHeading: '数据出处',
       onlyMultiSource: '仅多数据源交叉验证',
       onlyUnverified: '仅暂无实证（待提交）',
-      sectorsHeading: '精细行业归类 (12)',
+      sectorsHeading: '行业（12 类）',
       allSectors: '全部行业',
-      barriersHeading: '任务壁垒特征',
+      barriersHeading: '难以替代的原因',
       resetAll: '重置筛选'
     },
     workbench: {
-      ledgerView: '账本列表',
-      matrixView: '行业矩阵',
+      ledgerView: '台账',
+      matrixView: '行业总览',
       sortLabel: '排序',
       sortScoreDesc: '替代分：高 → 低',
       sortScoreAsc: '替代分：低 → 高（最难替代优先）',
@@ -206,11 +228,11 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       showingPrefix: '当前匹配',
       ofWord: '/',
       occupationsUnit: '个职业',
-      liveSyncApiLabel: '实时 API',
+      liveSyncApiLabel: '当前视图的 API',
       liveSyncRssLabel: '筛选 RSS',
       copy: '复制',
       copied: '已复制',
-      subscribeSlice: 'Webhook 订阅此视图',
+      subscribeSlice: '订阅这个视图的更新',
       colCode: '编码',
       colOccupation: '职业与细分归类',
       colTierScore: '分级 / 共识分',
@@ -258,7 +280,7 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       removeCompare: '移出对比'
     },
     submit: {
-      heading: '开放社区证据提交',
+      heading: '提交证据',
       lead: '任何人都可补充新职业、更新替代实证、纠偏评分或提交企业 AI 裁员公告。所有提交必须附带可公开访问的原始出处链接。',
       typeLabel: '提交类型',
       typeNew: '新增未收录职业',
@@ -287,7 +309,7 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       queueEmpty: '当前实时队列暂无记录（静态模式下请在 GitHub Issues 查看最新社区提案）。'
     },
     subscribe: {
-      heading: '反向订阅与变更推送中心',
+      heading: '订阅更新',
       lead: '无需手动反复刷网页：按行业、区域或替代分级生成精准 RSS / Atom / JSON Feed，或注册 Webhook 在每次数据集更新与社区核验通过后自动推送。',
       feedsHeading: '精准过滤 RSS / Atom / JSON Feed',
       feedsLead: '以下订阅地址随你的筛选范围实时联动，可直接放入任意 RSS 阅读器、Follow、Inoreader 或自动化脚本。',
@@ -305,7 +327,7 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       staticWebhookNote: 'Webhook 实时注册需要连接到已部署的 Cloudflare Worker + D1 后端；RSS / Atom / JSON Feed 静态快照已在 GitHub Pages 立即可用。'
     },
     api: {
-      heading: '开放 API 与全量数据导出',
+      heading: '开放 API 与数据下载',
       lead: '免费、免鉴权、CORS 全开放的公共数据接口，支持 Cloudflare R2 全量快照与 OpenAPI 3.1 规范。',
       baseUrlLabel: '当前 API 基址',
       tryItHeading: '在线试调（真实返回）',
@@ -315,9 +337,9 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       snippetsHeading: '快速接入代码'
     },
     sources: {
-      heading: '数据出处、方法论与更新日志',
+      heading: '出处、方法与更新日志',
       lead: '每一条评分都可追溯到公开仓库、论文、原始文件 SHA-256 校验值及折算公式。',
-      policyHeading: '零臆造溯源承诺',
+      policyHeading: '我们的原则：不编造数据',
       policyBody: 'nextwave 仅接入可公开验证的原始数据集与带出处链接的社区实证。对于暂无权威公开数据的职业（如 2026 新兴岗位）或缺失字段（如国内分职业薪资、核验裁员数），界面严格以 null/待提交呈现并保留社区提交入口，绝不伪造百分比。',
       changelogHeading: '版本迭代与同步日志',
       recordsUnit: '条原始记录',
@@ -325,12 +347,23 @@ export const MESSAGES: Record<Locale, UiMessages> = {
     }
   },
   en: {
+    intro: {
+      headline: 'Which jobs is AI changing — and which remain hard to replace?',
+      lede: 'nextwave is a living atlas of occupations. We bring together China’s National Occupational Classification with US BLS and O*NET open datasets and mark, occupation by occupation, how exposed each one is to AI. Every score opens to its source; where no reliable data exists, we leave the space blank and invite you to fill it.',
+      latestPrefix: 'This edition',
+      latestOccupations: 'occupations',
+      latestSources: 'public datasets cross-checked',
+      latestVersion: 'dataset version',
+      howToRead: 'How to read it: scores run 0–10, higher means more exposed to AI. T5 is core-displaced, T1 is hard to replace, T0 means no reliable data yet. Click any row to see where each score came from.',
+      browseCta: 'Start with the ledger below — look up your occupation',
+      footerNote: 'nextwave is an open-data project: every score traces to a public source, and missing data is never invented. The data is free via open API and RSS.'
+    },
     nav: {
-      explorer: 'Explorer',
+      explorer: 'Ledger',
       submit: 'Submit Evidence',
-      subscribe: 'Subscriptions',
+      subscribe: 'Subscribe',
       api: 'Open API',
-      sources: 'Sources & Log',
+      sources: 'Sources',
       searchPlaceholder: 'Search occupation, GB/SOC code, or subcategory… (press /)',
       liveMode: 'Live Worker + D1',
       staticMode: 'Static Verified Snapshot',
@@ -342,19 +375,19 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       regionCn: 'China GB-2022',
       regionUs: 'US BLS / O*NET',
       regionGlobal: '2026 Emerging',
-      tiersHeading: 'Exposure Spectrum Tiers',
+      tiersHeading: 'Exposure level',
       allTiers: 'All Tiers',
       provenanceHeading: 'Provenance Filters',
       onlyMultiSource: 'Multi-source verified only',
       onlyUnverified: 'Unverified gaps only',
       sectorsHeading: 'Unified Sectors (12)',
       allSectors: 'All Sectors',
-      barriersHeading: 'Task Barrier Signals',
+      barriersHeading: 'Why it resists AI',
       resetAll: 'Reset filters'
     },
     workbench: {
       ledgerView: 'Ledger',
-      matrixView: 'Sector Matrix',
+      matrixView: 'By sector',
       sortLabel: 'Sort',
       sortScoreDesc: 'Score: High → Low',
       sortScoreAsc: 'Score: Low → High (Safest first)',
@@ -416,7 +449,7 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       removeCompare: 'Remove from compare'
     },
     submit: {
-      heading: 'Open Community Evidence Submission',
+      heading: 'Submit evidence',
       lead: 'Anyone can propose a missing occupation, submit empirical studies, dispute a score, or log a cited corporate AI layoff filing. A public verifiable URL is required.',
       typeLabel: 'Submission Type',
       typeNew: 'Add missing occupation',
@@ -445,7 +478,7 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       queueEmpty: 'No live D1 queue entries yet (on static hosting, check GitHub Issues for active proposals).'
     },
     subscribe: {
-      heading: 'Reverse Subscriptions & Push Feeds',
+      heading: 'Subscribe to updates',
       lead: 'Never poll manually: generate filtered RSS / Atom / JSON Feeds by sector, region, or tier, or register an HTTPS webhook notified automatically whenever verified data updates.',
       feedsHeading: 'Filtered RSS / Atom / JSON Feeds',
       feedsLead: 'Feed URLs update dynamically with your selected scope and work in any RSS reader, Follow, Inoreader, or automation workflow.',
@@ -463,7 +496,7 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       staticWebhookNote: 'Live webhook registration requires a deployed Cloudflare Worker + D1 endpoint; static RSS / Atom / JSON Feeds are already live on GitHub Pages.'
     },
     api: {
-      heading: 'Public Open API & Bulk Snapshots',
+      heading: 'Open API & downloads',
       lead: 'Free, unauthenticated, CORS-open REST API backed by Cloudflare Workers, D1, and zero-egress R2 archival snapshots.',
       baseUrlLabel: 'Active API Base',
       tryItHeading: 'Interactive Request Runner',
@@ -473,9 +506,9 @@ export const MESSAGES: Record<Locale, UiMessages> = {
       snippetsHeading: 'Quickstart Snippets'
     },
     sources: {
-      heading: 'Provenance Sources, Methodology & Changelog',
+      heading: 'Sources, method & changelog',
       lead: 'Every score traces back to an open repository, paper, raw file SHA-256 digest, and explicit normalization rule.',
-      policyHeading: 'Zero-Fabrication Provenance Policy',
+      policyHeading: 'Our rule: never invent data',
       policyBody: 'nextwave ingests only publicly verifiable datasets and cited community evidence. Unscored emerging roles and unavailable local metrics remain strictly null with an inline submission action—never fabricated.',
       changelogHeading: 'Dataset Sync & Verification Log',
       recordsUnit: 'upstream rows',

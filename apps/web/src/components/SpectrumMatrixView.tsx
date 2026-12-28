@@ -31,9 +31,9 @@ export function SpectrumMatrixView({
 }: SpectrumMatrixViewProps) {
   if (loading) {
     return (
-      <div className="grid gap-3 bg-[#f4f6f8] p-4 md:grid-cols-2">
+      <div className="grid gap-3 px-4 py-6 sm:px-6 md:grid-cols-2">
         {Array.from({ length: 6 }).map((_, idx) => (
-          <div key={idx} className="h-36 rounded border border-[#d5dde6] bg-white p-4 animate-pulse" />
+          <div key={idx} className="h-36 rounded border border-[#e2dac7] bg-[#fffdf7] p-4 animate-pulse" />
         ))}
       </div>
     );
@@ -69,47 +69,47 @@ export function SpectrumMatrixView({
   }).filter((g) => g.total > 0);
 
   return (
-    <div className="bg-[#f4f6f8] p-4">
-      <div className="divide-y divide-[#d5dde6] overflow-hidden rounded border border-[#c6d1de] bg-white">
+    <div className="px-4 pb-10 sm:px-6">
+      <div className="divide-y divide-[#e2dac7]">
         {grouped.map(({ sector, total, avg, counts, topExposed, mostProtected }) => (
-          <div key={sector.id} className="p-4 transition-colors hover:bg-[#fafcfe]">
+          <div key={sector.id} className="py-6 transition-colors">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => onDrillDown(sector.id)}
                 className="group inline-flex items-center gap-2 text-left"
               >
-                <span className="nw-mono rounded bg-[#0f1e36] px-1.5 py-0.5 text-[11px] font-semibold text-white">
+                <span className="nw-mono text-[13px] font-semibold text-[#756a59]">
                   {sector.code}
                 </span>
-                <span className="text-sm font-bold text-[#0f1e36] group-hover:text-[#1d4ed8]">
+                <span className="nw-serif text-lg text-[#26211a] group-hover:text-[#1c5c40]">
                   {locale === 'zh-CN' ? sector.label.zh : sector.label.en}
                 </span>
-                <span className="nw-mono text-xs text-[#64748b]">({total})</span>
+                <span className="nw-tabular text-[13px] text-[#756a59]">({total})</span>
                 <ArrowRight
-                  className="h-3.5 w-3.5 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1d4ed8]"
+                  className="h-3.5 w-3.5 text-[#9a8d74] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1c5c40]"
                   strokeWidth={1.75}
                 />
               </button>
 
-              <div className="flex items-center gap-3 text-xs">
-                <span className="text-[#475569]">
+              <div className="flex items-center gap-3 text-sm">
+                <span className="text-[#655c4e]">
                   {locale === 'zh-CN' ? '均分' : 'Mean'}{' '}
-                  <strong className="nw-mono text-[#0f1e36]">
+                  <strong className="nw-mono text-[#26211a]">
                     {avg !== null ? `${avg.toFixed(1)}/10` : 'N/A'}
                   </strong>
                 </span>
-                <span className="nw-mono text-[11px] text-[#b92b27]">
+                <span className="nw-mono text-[13px] text-[#b92b27]">
                   T5+T4: {counts['core-displaced'] + counts['high-restructure']}
                 </span>
-                <span className="nw-mono text-[11px] text-[#164661]">
+                <span className="nw-mono text-[13px] text-[#164661]">
                   T1+T2: {counts.irreplaceable + counts['low-exposure']}
                 </span>
               </div>
             </div>
 
             {/* Proportional 6-tier breakdown bar */}
-            <div className="mt-2.5 flex h-3 w-full overflow-hidden rounded-[2px] border border-[#d5dde6] bg-[#eef2f6]">
+            <div className="mt-2.5 flex h-3 w-full overflow-hidden rounded-[2px] border border-[#e2dac7] bg-[#f3eee1]">
               {EXPOSURE_TIERS.map((tier) => {
                 const c = counts[tier.id];
                 if (c === 0) return null;
@@ -128,7 +128,7 @@ export function SpectrumMatrixView({
             </div>
 
             {/* Representative highest-exposed vs most-irreplaceable roles in this sector */}
-            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569]">
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#655c4e]">
               {topExposed && (
                 <button
                   type="button"
@@ -138,7 +138,7 @@ export function SpectrumMatrixView({
                   <span className="font-semibold text-[#b92b27]">
                     {locale === 'zh-CN' ? '最高暴露：' : 'Highest:'}
                   </span>
-                  <span className="nw-mono rounded bg-[#eef2f6] px-1 py-0.5 text-[10px] font-medium text-[#334155]">
+                  <span className="nw-mono rounded bg-[#f3eee1] px-1 py-0.5 text-[12px] font-medium text-[#4d463b]">
                     {topExposed.region}
                   </span>
                   <span className="truncate max-w-[260px]">
@@ -159,7 +159,7 @@ export function SpectrumMatrixView({
                   <span className="font-semibold text-[#164661]">
                     {locale === 'zh-CN' ? '最难替代：' : 'Most Protected:'}
                   </span>
-                  <span className="nw-mono rounded bg-[#eef2f6] px-1 py-0.5 text-[10px] font-medium text-[#334155]">
+                  <span className="nw-mono rounded bg-[#f3eee1] px-1 py-0.5 text-[12px] font-medium text-[#4d463b]">
                     {mostProtected.region}
                   </span>
                   <span className="truncate max-w-[260px]">

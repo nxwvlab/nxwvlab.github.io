@@ -1,7 +1,9 @@
 /**
- * TaxonomyRail (SRP: collapsible left wayfinding filter column scoping region, 6 exposure tiers, provenance, 12 sectors, and task barriers).
- * Depends on: @nextwave/shared taxonomy definitions, lucide-react, i18n/messages.ts.
- * Excludes: direct network requests and table sorting.
+ * TaxonomyRail (SRP: filter column — region, exposure tiers, provenance,
+ * sectors, task barriers). Quiet list styling: rules and whitespace,
+ * active item marked with an ink bar, not filled boxes.
+ * Depends on: @nextwave/shared taxonomy, lucide-react, i18n/messages.ts.
+ * Excludes: network requests and table sorting.
  */
 
 import { RotateCcw, X } from 'lucide-react';
@@ -39,6 +41,7 @@ export function TaxonomyRail({
   mobileOpen,
   onCloseMobile
 }: TaxonomyRailProps) {
+  const zh = locale === 'zh-CN';
   const hasFilters = Boolean(
     query.q ||
       (query.region && query.region !== 'ALL') ||
@@ -56,24 +59,34 @@ export function TaxonomyRail({
     { id: 'GLOBAL', label: messages.rail.regionGlobal, count: summary?.regionCounts.GLOBAL }
   ];
 
+  const heading = 'text-sm font-semibold text-[#26211a]';
+  const clearLink = 'text-[13px] text-[#1c5c40] hover:underline hover:underline-offset-4';
+  const rowBase =
+    'flex w-full items-baseline justify-between gap-2 border-l-2 py-1.5 pr-1 pl-3 text-left text-sm transition-colors';
+  const rowActive = 'border-[#1c5c40] font-semibold text-[#26211a]';
+  const rowIdle = 'border-transparent text-[#4d463b] hover:border-[#d0c3a6] hover:text-[#26211a]';
+  const countCls = 'nw-tabular shrink-0 text-[13px] text-[#756a59]';
+
   const railContent = (
-    <div className="flex h-full flex-col gap-5 overflow-y-auto p-4 text-xs">
-      {/* Region Scope */}
+    <div className="flex h-full flex-col gap-7 overflow-y-auto px-5 py-6">
+      <p className="text-sm leading-relaxed text-[#655c4e]">
+        {zh
+          ? '按范围、替代程度和行业缩小台账；所有筛选都会同步到网址，方便分享。'
+          : 'Narrow the ledger by scope, exposure, and sector. Filters sync to the URL, so a view can be shared.'}
+      </p>
+
+      {/* Region */}
       <section>
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="font-semibold text-[#0f1e36]">{messages.rail.regionLabel}</h2>
+        <div className="mb-2 flex items-baseline justify-between">
+          <h2 className={heading}>{messages.rail.regionLabel}</h2>
           {hasFilters && (
-            <button
-              type="button"
-              onClick={onReset}
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1d4ed8] hover:underline"
-            >
-              <RotateCcw className="h-3 w-3" strokeWidth={1.75} />
+            <button type="button" onClick={onReset} className={`inline-flex items-center gap-1 ${clearLink}`}>
+              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
               {messages.rail.resetAll}
             </button>
           )}
         </div>
-        <div className="grid grid-cols-2 gap-1.5">
+        <div>
           {regions.map((item) => {
             const active = (query.region ?? 'ALL') === item.id;
             return (
@@ -81,21 +94,12 @@ export function TaxonomyRail({
                 key={item.id}
                 type="button"
                 onClick={() => onPatchQuery({ region: item.id })}
-                className={`flex items-center justify-between rounded border px-2 py-1.5 text-left transition-colors ${
-                  active
-                    ? 'border-[#0f1e36] bg-[#0f1e36] font-medium text-white'
-                    : 'border-[#c9d4e0] bg-white text-[#1e293b] hover:border-[#9eb0c4] hover:bg-[#f8fafc]'
-                }`}
+                aria-pressed={active}
+                className={`${rowBase} ${active ? rowActive : rowIdle}`}
               >
                 <span className="truncate">{item.label}</span>
                 {item.count !== undefined && (
-                  <span
-                    className={`nw-mono ml-1 text-[10px] ${
-                      active ? 'text-[#d4e1f1]' : 'text-[#475569]'
-                    }`}
-                  >
-                    {item.count}
-                  </span>
+                  <span className={countCls}>{item.count.toLocaleString()}</span>
                 )}
               </button>
             );
@@ -103,21 +107,17 @@ export function TaxonomyRail({
         </div>
       </section>
 
-      {/* Exposure Tiers */}
+      {/* Exposure tiers */}
       <section>
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="font-semibold text-[#0f1e36]">{messages.rail.tiersHeading}</h2>
+        <div className="mb-2 flex items-baseline justify-between">
+          <h2 className={heading}>{messages.rail.tiersHeading}</h2>
           {query.tier && query.tier !== 'ALL' && (
-            <button
-              type="button"
-              onClick={() => onPatchQuery({ tier: 'ALL' })}
-              className="text-[11px] text-[#1d4ed8] hover:underline"
-            >
+            <button type="button" onClick={() => onPatchQuery({ tier: 'ALL' })} className={clearLink}>
               {messages.rail.allTiers}
             </button>
           )}
         </div>
-        <div className="space-y-1">
+        <div>
           {EXPOSURE_TIERS.map((tier) => {
             const active = query.tier === tier.id;
             const count = summary?.tierCounts[tier.id] ?? 0;
@@ -126,80 +126,68 @@ export function TaxonomyRail({
                 key={tier.id}
                 type="button"
                 onClick={() => onPatchQuery({ tier: active ? 'ALL' : tier.id })}
-                className={`flex w-full items-center justify-between rounded border px-2 py-1.5 transition-colors ${
-                  active
-                    ? 'border-[#0f1e36] bg-white font-semibold text-[#0f1e36]'
-                    : 'border-transparent bg-transparent text-[#1e293b] hover:border-[#c9d4e0] hover:bg-white'
-                }`}
+                aria-pressed={active}
+                className={`${rowBase} ${active ? rowActive : rowIdle}`}
+                style={active ? { borderLeftColor: tier.inkHex } : undefined}
               >
-                <span className="flex items-center gap-2 min-w-0">
+                <span className="flex min-w-0 items-baseline gap-2">
                   <span
                     aria-hidden="true"
-                    className={`h-3 w-3 shrink-0 rounded-[2px] nw-pattern-${tier.pattern}`}
+                    className={`relative top-[1px] h-3 w-3 shrink-0 self-center rounded-[2px] nw-pattern-${tier.pattern}`}
                     style={{ backgroundColor: tier.inkHex }}
                   />
-                  <span className="nw-mono text-[11px] font-semibold" style={{ color: tier.inkHex }}>
+                  <span className="nw-mono text-[13px] font-semibold" style={{ color: tier.inkHex }}>
                     {tier.code}
                   </span>
-                  <span className="truncate">
-                    {locale === 'zh-CN' ? tier.label.zh : tier.label.en}
-                  </span>
+                  <span className="truncate">{zh ? tier.label.zh : tier.label.en}</span>
                 </span>
-                <span className="nw-mono ml-2 text-[11px] font-medium text-[#334155]">{count}</span>
+                <span className={countCls}>{count.toLocaleString()}</span>
               </button>
             );
           })}
         </div>
       </section>
 
-      {/* Provenance switches */}
-      <section className="space-y-1.5 border-y border-[#cdd7e3] py-3">
-        <h2 className="font-semibold text-[#0f1e36]">{messages.rail.provenanceHeading}</h2>
-        <label className="flex cursor-pointer items-center justify-between gap-2 rounded py-0.5 text-[#1e293b]">
-          <span className="flex items-center gap-2">
+      {/* Provenance */}
+      <section className="border-y border-[#e2dac7] py-4">
+        <h2 className={`${heading} mb-2`}>{messages.rail.provenanceHeading}</h2>
+        <label className="flex cursor-pointer items-baseline justify-between gap-2 py-1.5 text-sm text-[#4d463b]">
+          <span className="flex items-baseline gap-2.5">
             <input
               type="checkbox"
               checked={Boolean(query.onlyMultiSource)}
               onChange={(e) => onPatchQuery({ onlyMultiSource: e.target.checked })}
-              className="h-3.5 w-3.5 rounded border-[#9eb0c4] accent-[#0f1e36]"
+              className="relative top-[2px] h-4 w-4 shrink-0 accent-[#1c5c40]"
             />
             <span>{messages.rail.onlyMultiSource}</span>
           </span>
-          <span className="nw-mono text-[11px] font-medium text-[#475569]">
-            {summary?.multiSourceCount ?? 0}
-          </span>
+          <span className={countCls}>{(summary?.multiSourceCount ?? 0).toLocaleString()}</span>
         </label>
-        <label className="flex cursor-pointer items-center justify-between gap-2 rounded py-0.5 text-[#1e293b]">
-          <span className="flex items-center gap-2">
+        <label className="flex cursor-pointer items-baseline justify-between gap-2 py-1.5 text-sm text-[#4d463b]">
+          <span className="flex items-baseline gap-2.5">
             <input
               type="checkbox"
               checked={Boolean(query.onlyUnverified)}
               onChange={(e) => onPatchQuery({ onlyUnverified: e.target.checked })}
-              className="h-3.5 w-3.5 rounded border-[#9eb0c4] accent-[#0f1e36]"
+              className="relative top-[2px] h-4 w-4 shrink-0 accent-[#1c5c40]"
             />
             <span>{messages.rail.onlyUnverified}</span>
           </span>
-          <span className="nw-mono text-[11px] font-medium text-[#475569]">
-            {summary?.unverifiedCount ?? 0}
-          </span>
+          <span className={countCls}>{(summary?.unverifiedCount ?? 0).toLocaleString()}</span>
         </label>
       </section>
 
-      {/* 12 Unified Sectors — WCAG AA >= 4.5:1 on #eef2f6 */}
+      {/* Sectors */}
       <section>
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="font-semibold text-[#0f1e36]">{messages.rail.sectorsHeading}</h2>
+        <div className="mb-2 flex items-baseline justify-between">
+          <h2 className={heading}>{messages.rail.sectorsHeading}</h2>
           {query.sector && query.sector !== 'ALL' && (
-            <button
-              type="button"
-              onClick={() => onPatchQuery({ sector: 'ALL' })}
-              className="text-[11px] text-[#1d4ed8] hover:underline"
-            >
+            <button type="button" onClick={() => onPatchQuery({ sector: 'ALL' })} className={clearLink}>
               {messages.rail.allSectors}
             </button>
           )}
         </div>
-        <div className="space-y-0.5">
+        <div>
           {SECTORS.map((sec) => {
             const active = query.sector === sec.id;
             const count = summary?.sectorCounts[sec.id] ?? 0;
@@ -208,37 +196,24 @@ export function TaxonomyRail({
                 key={sec.id}
                 type="button"
                 onClick={() => onPatchQuery({ sector: active ? 'ALL' : sec.id })}
-                className={`flex w-full items-center justify-between rounded px-2 py-1.5 text-left transition-colors ${
-                  active
-                    ? 'bg-[#0f1e36] font-medium text-white'
-                    : 'text-[#1e293b] hover:bg-white'
-                }`}
+                aria-pressed={active}
+                className={`${rowBase} ${active ? rowActive : rowIdle}`}
               >
-                <span className="flex items-center gap-1.5 min-w-0">
-                  <span
-                    className={`nw-mono text-[10px] font-medium ${active ? 'text-[#c2d4eb]' : 'text-[#475569]'}`}
-                  >
-                    {sec.code}
-                  </span>
-                  <span className="truncate">
-                    {locale === 'zh-CN' ? sec.label.zh : sec.label.en}
-                  </span>
+                <span className="flex min-w-0 items-baseline gap-2">
+                  <span className="nw-mono text-[12px] text-[#756a59]">{sec.code}</span>
+                  <span className="truncate">{zh ? sec.label.zh : sec.label.en}</span>
                 </span>
-                <span
-                  className={`nw-mono ml-2 text-[11px] font-medium ${active ? 'text-[#d4e1f1]' : 'text-[#475569]'}`}
-                >
-                  {count}
-                </span>
+                <span className={countCls}>{count.toLocaleString()}</span>
               </button>
             );
           })}
         </div>
       </section>
 
-      {/* Task Barriers */}
+      {/* Barriers — plain toggle words, not chips */}
       <section>
-        <h2 className="mb-2 font-semibold text-[#0f1e36]">{messages.rail.barriersHeading}</h2>
-        <div className="flex flex-wrap gap-1.5">
+        <h2 className={`${heading} mb-2`}>{messages.rail.barriersHeading}</h2>
+        <p className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
           {BARRIER_TAGS.map((tag) => {
             const active = query.barrier === tag.id;
             return (
@@ -246,17 +221,18 @@ export function TaxonomyRail({
                 key={tag.id}
                 type="button"
                 onClick={() => onPatchQuery({ barrier: active ? 'ALL' : tag.id })}
-                className={`rounded border px-2 py-1 text-[11px] font-medium transition-colors ${
+                aria-pressed={active}
+                className={
                   active
-                    ? 'border-[#0f1e36] bg-[#0f1e36] text-white'
-                    : 'border-[#c9d4e0] bg-white text-[#1e293b] hover:border-[#94a3b8]'
-                }`}
+                    ? 'font-semibold text-[#26211a] underline decoration-[#1c5c40] decoration-2 underline-offset-4'
+                    : 'text-[#4d463b] hover:text-[#26211a] hover:underline hover:underline-offset-4'
+                }
               >
-                {locale === 'zh-CN' ? tag.label.zh : tag.label.en}
+                {zh ? tag.label.zh : tag.label.en}
               </button>
             );
           })}
-        </div>
+        </p>
       </section>
     </div>
   );
@@ -265,26 +241,26 @@ export function TaxonomyRail({
     <>
       {!desktopCollapsed && (
         <aside
-          aria-label="Taxonomy filters"
-          className="hidden w-[280px] shrink-0 border-r border-[#d5dde6] bg-[#eef2f6] lg:block"
+          aria-label={zh ? '筛选' : 'Filters'}
+          className="hidden w-[280px] shrink-0 border-r border-[#e2dac7] lg:block"
         >
-          <div className="sticky top-[53px] max-h-[calc(100vh-53px)] overflow-y-auto">{railContent}</div>
+          <div className="sticky top-[76px] max-h-[calc(100vh-76px)] overflow-y-auto">{railContent}</div>
         </aside>
       )}
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true">
-          <div className="fixed inset-0 bg-[#0f1e36]/40 backdrop-blur-[2px]" onClick={onCloseMobile} />
-          <div className="relative z-10 flex w-[300px] max-w-[85vw] flex-col bg-[#eef2f6] shadow-xl">
-            <div className="flex items-center justify-between border-b border-[#d5dde6] bg-[#0f1e36] px-4 py-3 text-white">
-              <span className="text-xs font-semibold">{messages.nav.filtersToggle}</span>
+          <div className="fixed inset-0 bg-[#26211a]/40" onClick={onCloseMobile} />
+          <div className="nw-drawer-panel relative z-10 flex w-[320px] max-w-[88vw] flex-col bg-[#faf7f0] shadow-xl">
+            <div className="flex items-center justify-between border-b border-[#e2dac7] px-5 py-3.5">
+              <span className="nw-serif text-lg">{messages.nav.filtersToggle}</span>
               <button
                 type="button"
                 onClick={onCloseMobile}
-                className="rounded p-1 text-slate-200 hover:bg-[#1b3257]"
+                className="rounded-full p-1.5 text-[#4d463b] hover:bg-[#f3eee1] hover:text-[#26211a]"
                 aria-label="Close filters"
               >
-                <X className="h-4 w-4" strokeWidth={1.75} />
+                <X className="h-5 w-5" strokeWidth={1.75} />
               </button>
             </div>
             <div className="flex-1 overflow-y-auto">{railContent}</div>

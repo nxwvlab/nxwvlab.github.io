@@ -1,10 +1,11 @@
 /**
- * SpectrumDistributionBar (SRP: desktop rail toggle, clear h1 heading, proportional 6-tier strata strip, Ledger/Matrix toggle, and Sort control).
+ * SpectrumDistributionBar (SRP: distribution summary in plain words, proportional
+ * tier bar with legend, ledger/matrix toggle, sort control, rail toggle).
  * Depends on: @nextwave/shared taxonomy, lucide-react, i18n/messages.ts.
  * Excludes: table row rendering and HTTP calls.
  */
 
-import { LayoutGrid, PanelLeftClose, PanelLeftOpen, Table2 } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import {
   EXPOSURE_TIERS,
   type DatasetSummary,
@@ -45,92 +46,84 @@ export function SpectrumDistributionBar({
   messages
 }: SpectrumDistributionBarProps) {
   const totalAll = summary?.totalOccupations ?? 1;
+  const zh = locale === 'zh-CN';
 
   return (
-    <div className="border-b border-[#d5dde6] bg-white px-4 py-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        {/* Desktop rail collapse toggle + clear h1 hierarchy + strictly numeric mono counts */}
-        <div className="flex flex-wrap items-center gap-2.5">
+    <section aria-label={messages.rail.tiersHeading} className="px-4 pt-8 pb-6 sm:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div className="flex items-start gap-3">
           <button
             type="button"
             onClick={onToggleRailCollapsed}
             title={
               railCollapsed
-                ? locale === 'zh-CN'
-                  ? '展开左侧分类栏'
-                  : 'Expand taxonomy rail'
-                : locale === 'zh-CN'
-                  ? '收起左侧分类栏'
-                  : 'Collapse taxonomy rail'
+                ? zh
+                  ? '展开左侧筛选栏'
+                  : 'Show filters'
+                : zh
+                  ? '收起左侧筛选栏'
+                  : 'Hide filters'
             }
-            aria-label={railCollapsed ? 'Expand taxonomy rail' : 'Collapse taxonomy rail'}
-            className="hidden h-7 w-7 items-center justify-center rounded border border-[#c6d1de] bg-[#f8fafc] text-[#334155] transition-colors hover:border-[#0f1e36] hover:text-[#0f1e36] lg:inline-flex"
+            aria-label={railCollapsed ? 'Show filters' : 'Hide filters'}
+            className="mt-1 hidden h-8 w-8 items-center justify-center rounded-full border border-[#d0c3a6] text-[#4d463b] transition-colors hover:border-[#26211a] hover:text-[#26211a] lg:inline-flex"
           >
             {railCollapsed ? (
-              <PanelLeftOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <PanelLeftOpen className="h-4 w-4" strokeWidth={1.75} />
             ) : (
-              <PanelLeftClose className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <PanelLeftClose className="h-4 w-4" strokeWidth={1.75} />
             )}
           </button>
-
-          <div className="flex flex-wrap items-baseline gap-2.5">
-            <h1 className="text-lg font-bold tracking-tight text-[#0f1e36]">
-              {locale === 'zh-CN' ? '职业 AI 替代光谱账本' : 'Occupational AI Displacement Ledger'}
-            </h1>
-            <span className="text-xs text-[#475569]">
+          <div>
+            <h2 className="nw-serif text-xl text-[#26211a]">
+              {zh ? '全部职业的替代程度分布' : 'How exposure is spread across all occupations'}
+            </h2>
+            <p className="mt-1 text-sm text-[#655c4e]">
               {messages.workbench.showingPrefix}{' '}
-              <strong className="nw-mono font-semibold text-[#0f1e36]">
+              <strong className="nw-tabular font-semibold text-[#26211a]">
                 {totalMatched.toLocaleString()}
               </strong>{' '}
               {messages.workbench.ofWord}{' '}
-              <span className="nw-mono">{totalAll.toLocaleString()}</span>{' '}
+              <span className="nw-tabular">{totalAll.toLocaleString()}</span>{' '}
               {messages.workbench.occupationsUnit}
-            </span>
+              {zh ? '。点任意一段颜色，只看这一档。' : '. Click a segment to see only that tier.'}
+            </p>
           </div>
         </div>
 
-        {/* View switcher + Sort dropdown */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div
-            role="group"
-            aria-label="View mode"
-            className="inline-flex rounded border border-[#c6d1de] bg-[#f4f6f8] p-0.5 text-xs"
-          >
-            <button
-              type="button"
-              onClick={() => onChangeDisplayMode('ledger')}
-              className={`inline-flex items-center gap-1.5 rounded-[3px] px-2.5 py-1 font-medium transition-colors ${
-                displayMode === 'ledger'
-                  ? 'bg-[#0f1e36] text-white'
-                  : 'text-[#334155] hover:text-[#0f1e36]'
-              }`}
-            >
-              <Table2 className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>{messages.workbench.ledgerView}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeDisplayMode('matrix')}
-              className={`inline-flex items-center gap-1.5 rounded-[3px] px-2.5 py-1 font-medium transition-colors ${
-                displayMode === 'matrix'
-                  ? 'bg-[#0f1e36] text-white'
-                  : 'text-[#334155] hover:text-[#0f1e36]'
-              }`}
-            >
-              <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>{messages.workbench.matrixView}</span>
-            </button>
+        {/* View switch + sort, quiet text controls */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div role="group" aria-label="View mode" className="inline-flex items-center gap-4 text-sm">
+            {(
+              [
+                { id: 'ledger', label: messages.workbench.ledgerView },
+                { id: 'matrix', label: messages.workbench.matrixView }
+              ] as const
+            ).map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                onClick={() => onChangeDisplayMode(v.id)}
+                aria-pressed={displayMode === v.id}
+                className={
+                  displayMode === v.id
+                    ? 'font-semibold text-[#26211a] underline decoration-[#1c5c40] decoration-2 underline-offset-4'
+                    : 'text-[#655c4e] hover:text-[#26211a] hover:underline hover:underline-offset-4'
+                }
+              >
+                {v.label}
+              </button>
+            ))}
           </div>
 
           {displayMode === 'ledger' && (
-            <label className="inline-flex items-center gap-1.5 text-xs text-[#475569]">
+            <label className="inline-flex items-center gap-2 text-sm text-[#655c4e]">
               <span className="hidden sm:inline">{messages.workbench.sortLabel}</span>
               <select
                 value={sortBy ?? 'score_desc'}
                 onChange={(e) =>
                   onChangeSort(e.target.value as NonNullable<OccupationQueryParams['sortBy']>)
                 }
-                className="h-8 rounded border border-[#c6d1de] bg-white px-2 text-xs font-medium text-[#0f172a] focus:border-[#1d4ed8] focus:outline-none"
+                className="h-9 rounded-md border border-[#d0c3a6] bg-[#fffdf7] px-2 text-sm text-[#26211a] focus:border-[#1c5c40] focus:outline-none"
               >
                 <option value="score_desc">{messages.workbench.sortScoreDesc}</option>
                 <option value="score_asc">{messages.workbench.sortScoreAsc}</option>
@@ -143,11 +136,11 @@ export function SpectrumDistributionBar({
         </div>
       </div>
 
-      {/* Interactive proportional strata strip across all 6 tiers */}
+      {/* Proportional tier bar — pattern + code + label, never color alone */}
       {summary && (
-        <div className="mt-3">
+        <div className="mt-5">
           <div
-            className="flex h-3 w-full overflow-hidden rounded-[3px] border border-[#c6d1de] bg-[#eef2f6]"
+            className="flex h-6 w-full overflow-hidden rounded-sm"
             role="group"
             aria-label={messages.rail.tiersHeading}
           >
@@ -164,48 +157,51 @@ export function SpectrumDistributionBar({
                   style={{
                     width: `${pct}%`,
                     backgroundColor: tier.inkHex,
-                    opacity: isDimmed ? 0.28 : 1
+                    opacity: isDimmed ? 0.25 : 1
                   }}
-                  className={`h-full border-r border-white/60 transition-opacity last:border-r-0 hover:opacity-100 nw-pattern-${tier.pattern}`}
-                  title={`${tier.code} ${locale === 'zh-CN' ? tier.label.zh : tier.label.en}: ${count} (${((count / totalAll) * 100).toFixed(1)}%)`}
+                  className={`h-full border-r-2 border-[#faf7f0] transition-opacity last:border-r-0 hover:opacity-100 nw-pattern-${tier.pattern}`}
+                  title={`${tier.code} ${zh ? tier.label.zh : tier.label.en}: ${count} (${((count / totalAll) * 100).toFixed(1)}%)`}
+                  aria-label={`${tier.code} ${zh ? tier.label.zh : tier.label.en}: ${count}`}
+                  aria-pressed={isSelected}
                 />
               );
             })}
           </div>
 
-          {/* Show inline text legend only when the left rail is collapsed or on < lg viewports (avoids duplicating rail list) */}
-          <div
-            className={`mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#475569] ${
-              railCollapsed ? '' : 'lg:hidden'
-            }`}
-          >
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-[#4d463b]">
             {EXPOSURE_TIERS.map((tier) => {
               const count = summary.tierCounts[tier.id] ?? 0;
               const isSelected = activeTier === tier.id;
               return (
-                <button
-                  key={tier.id}
-                  type="button"
-                  onClick={() => onToggleTier(isSelected ? 'ALL' : tier.id)}
-                  className={`inline-flex items-center gap-1.5 rounded px-1 py-0.5 transition-colors hover:bg-[#eef2f6] ${
-                    isSelected ? 'bg-[#eaf0f5] font-semibold text-[#0f1e36]' : ''
-                  }`}
-                >
-                  <span
-                    className={`h-2 w-2 rounded-[1px] nw-pattern-${tier.pattern}`}
-                    style={{ backgroundColor: tier.inkHex }}
-                  />
-                  <span className="nw-mono font-semibold" style={{ color: tier.inkHex }}>
-                    {tier.code}
-                  </span>
-                  <span>{locale === 'zh-CN' ? tier.label.zh : tier.label.en}</span>
-                  <span className="nw-mono text-[#475569]">{count}</span>
-                </button>
+                <li key={tier.id}>
+                  <button
+                    type="button"
+                    onClick={() => onToggleTier(isSelected ? 'ALL' : tier.id)}
+                    aria-pressed={isSelected}
+                    className={`inline-flex items-baseline gap-1.5 rounded px-1 py-0.5 hover:underline hover:underline-offset-4 ${
+                      isSelected ? 'font-semibold text-[#26211a] underline decoration-2 underline-offset-4' : ''
+                    }`}
+                    style={isSelected ? { textDecorationColor: tier.inkHex } : undefined}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`relative top-[1px] inline-block h-2.5 w-2.5 rounded-[2px] nw-pattern-${tier.pattern}`}
+                      style={{ backgroundColor: tier.inkHex }}
+                    />
+                    <span className="nw-mono font-semibold" style={{ color: tier.inkHex }}>
+                      {tier.code}
+                    </span>
+                    <span>{zh ? tier.label.zh : tier.label.en}</span>
+                    <span className="nw-tabular text-[#655c4e]">
+                      {count.toLocaleString()} · {((count / totalAll) * 100).toFixed(1)}%
+                    </span>
+                  </button>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       )}
-    </div>
+    </section>
   );
 }

@@ -1,5 +1,32 @@
 @import "tailwindcss";
 
+/*
+ * nextwave — editorial design tokens.
+ * Warm paper ground, warm ink, one restrained green accent.
+ * Semantic tier colors live in @nextwave/shared and are data-only.
+ * Type scale is deliberately contrasted (44/32/24/18/16/15/13),
+ * not the uniform 11–12px of a machine-assembled dashboard.
+ */
+
+@theme {
+  --text-xs: 0.8125rem; /* 13px — captions, table meta */
+  --text-xs--line-height: 1.55;
+  --text-sm: 0.9375rem; /* 15px — secondary body, controls */
+  --text-sm--line-height: 1.6;
+  --text-base: 1rem; /* 16px — body */
+  --text-base--line-height: 1.65;
+  --text-lg: 1.125rem; /* 18px — ledes, section titles */
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.375rem; /* 22px */
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.75rem; /* 28px — page headlines */
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 2.25rem; /* 36px */
+  --text-3xl--line-height: 1.22;
+  --text-4xl: 2.75rem; /* 44px — front-page headline */
+  --text-4xl--line-height: 1.15;
+}
+
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
   src: url("./assets/fonts/atkinson-hyperlegible-next.woff2") format("woff2");
@@ -17,29 +44,24 @@
 }
 
 :root {
-  --nw-ground: #f4f6f8;
-  --nw-surface: #ffffff;
-  --nw-surface-subtle: #eaf0f5;
-  --nw-shell: #0f1e36;
-  --nw-shell-hover: #182e50;
-  --nw-shell-border: #223b63;
-  --nw-border: #d5dde6;
-  --nw-border-strong: #b7c4d3;
-  --nw-ink: #0f172a;
-  --nw-ink-muted: #475569;
-  --nw-ink-subtle: #526071;
-  --nw-accent: #1d4ed8;
-  --nw-accent-soft: #e8effc;
-  --nw-col-focus: #edf3f9;
+  --nw-ground: #faf7f0; /* warm paper */
+  --nw-surface: #fffdf7;
+  --nw-surface-subtle: #f3eee1;
+  --nw-ink: #26211a; /* warm near-black */
+  --nw-ink-secondary: #4d463b;
+  --nw-ink-muted: #655c4e;
+  --nw-border: #e2dac7; /* warm hairline */
+  --nw-border-strong: #bfb193;
+  --nw-accent: #1c5c40; /* deep editorial green, used sparingly */
+  --nw-accent-soft: #e6efe7;
+  --nw-col-focus: #f5eedd;
 
-  --nw-tier-5: #b92b27;
-  --nw-tier-4: #b35309;
-  --nw-tier-3: #7d6608;
-  --nw-tier-2: #186a60;
-  --nw-tier-1: #164661;
-  --nw-tier-0: #475569;
-
-  --nw-font-sans: "Atkinson Hyperlegible Next", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --nw-font-sans: "Atkinson Hyperlegible Next", "PingFang SC", "Noto Sans SC",
+    "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* System serif for headlines: no extra webfont download, real editorial voice.
+     Songti/Noto Serif SC give Chinese headlines the same printed feel. */
+  --nw-font-serif: Georgia, "Times New Roman", "Songti SC", "STSong",
+    "Noto Serif SC", "Source Han Serif SC", serif;
   --nw-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -49,16 +71,23 @@
     background-color: var(--nw-ground);
     color: var(--nw-ink);
     font-family: var(--nw-font-sans);
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     caret-color: var(--nw-accent);
   }
 
+  /* Chinese reads better slightly looser; never letter-space CJK. */
+  :lang(zh-CN) body,
+  body:lang(zh-CN) {
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
   ::selection {
-    background-color: #dbeafe;
-    color: #0f1e36;
+    background-color: #e9dfc4;
+    color: #26211a;
   }
 
   a {
@@ -72,7 +101,7 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #b7c4d3 transparent;
+    scrollbar-color: #cfc2a6 transparent;
   }
 
   *::-webkit-scrollbar {
@@ -85,17 +114,24 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background-color: #c2cedb;
+    background-color: #d8cdb2;
     border-radius: 4px;
     border: 2px solid transparent;
     background-clip: content-box;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background-color: #8fa3b8;
+    background-color: #b3a586;
   }
 }
 
+/* Headlines and the wordmark speak in serif, like a printed atlas. */
+.nw-serif {
+  font-family: var(--nw-font-serif);
+  font-weight: 700;
+}
+
+/* Mono is reserved for codes, hashes, and figures that must align. */
 .nw-mono {
   font-family: var(--nw-font-mono);
   font-variant-numeric: tabular-nums;
@@ -105,11 +141,16 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Authored progressive-focus drawer motion (exponential ease-out) */
+/* Newspaper double rule under the masthead. */
+.nw-masthead-rule {
+  border-bottom: 3px double var(--nw-ink);
+}
+
+/* Drawer motion: short ease-out, nothing decorative. */
 @keyframes nw-drawer-in {
   from {
-    transform: translateX(28px);
-    opacity: 0.92;
+    transform: translateX(24px);
+    opacity: 0.94;
   }
   to {
     transform: translateX(0);
@@ -127,14 +168,16 @@
 }
 
 .nw-drawer-panel {
-  animation: nw-drawer-in 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: nw-drawer-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .nw-drawer-scrim {
-  animation: nw-scrim-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: nw-drawer-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-name: nw-scrim-in;
 }
 
-/* Non-color-only geometric pattern helpers for tier swatches (colorblind accessibility) */
+/* Non-color-only geometric patterns for tier swatches (color-vision safety).
+   Tier meaning is always carried by code + label + score as well. */
 .nw-pattern-solid {
   background-image: none;
 }

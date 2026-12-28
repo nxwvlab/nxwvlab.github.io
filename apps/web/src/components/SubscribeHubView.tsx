@@ -144,26 +144,26 @@ export function verifySignature(rawBody, sigHeader, secret) {
       : 'Running in static snapshot mode: URLs below serve the full archive feeds. Connecting a Cloudflare Worker enables per-filter dynamic feeds.';
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-6 px-4 py-6 sm:px-6">
-      <div className="border-b border-[#d5dde6] pb-4">
-        <h1 className="text-xl font-bold text-[#0f1e36]">{messages.subscribe.heading}</h1>
-        <p className="mt-1 max-w-[74ch] text-xs leading-relaxed text-[#475569]">
+    <div className="mx-auto max-w-[1100px] space-y-12 px-4 pt-12 pb-4 sm:px-6">
+      <div className="border-b border-[#e2dac7] pb-4">
+        <h1 className="nw-serif text-3xl text-[#26211a]">{messages.subscribe.heading}</h1>
+        <p className="mt-3 max-w-[74ch] text-base leading-relaxed text-[#4d463b]">
           {messages.subscribe.lead}
         </p>
       </div>
 
       {/* Unified hairline timetable sheet for scope + pull feeds + push webhooks */}
-      <div className="overflow-hidden rounded border border-[#c6d1de] bg-white text-xs">
+      <div className="border-t-2 border-[#26211a] pt-6 text-sm">
         {/* Shared Subscription Scope Filter */}
-        <section className="border-b border-[#d5dde6] bg-[#f8fafc] p-5">
-          <h2 className="font-bold text-[#0f1e36]">{messages.subscribe.filterScopeLabel}</h2>
+        <section className="border-b border-[#e2dac7] bg-[#f6f1e6] p-5">
+          <h2 className="nw-serif text-xl text-[#26211a]">{messages.subscribe.filterScopeLabel}</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             <label className="block">
-              <span className="mb-1 block font-medium text-[#475569]">{messages.rail.regionLabel}</span>
+              <span className="mb-1 block font-medium text-[#655c4e]">{messages.rail.regionLabel}</span>
               <select
                 value={region}
                 onChange={(e) => setRegion(e.target.value as RegionScope | 'ALL')}
-                className="h-9 w-full rounded border border-[#c6d1de] bg-white px-2.5 text-xs text-[#0f172a]"
+                className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a]"
               >
                 <option value="ALL">{messages.rail.allRegions}</option>
                 <option value="CN">{messages.rail.regionCn}</option>
@@ -172,11 +172,11 @@ export function verifySignature(rawBody, sigHeader, secret) {
               </select>
             </label>
             <label className="block">
-              <span className="mb-1 block font-medium text-[#475569]">{messages.rail.sectorsHeading}</span>
+              <span className="mb-1 block font-medium text-[#655c4e]">{messages.rail.sectorsHeading}</span>
               <select
                 value={sectorId}
                 onChange={(e) => setSectorId(e.target.value as SectorId | 'ALL')}
-                className="h-9 w-full rounded border border-[#c6d1de] bg-white px-2.5 text-xs text-[#0f172a]"
+                className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a]"
               >
                 <option value="ALL">{messages.rail.allSectors}</option>
                 {SECTORS.map((s) => (
@@ -187,11 +187,11 @@ export function verifySignature(rawBody, sigHeader, secret) {
               </select>
             </label>
             <label className="block">
-              <span className="mb-1 block font-medium text-[#475569]">{messages.rail.tiersHeading}</span>
+              <span className="mb-1 block font-medium text-[#655c4e]">{messages.rail.tiersHeading}</span>
               <select
                 value={tier}
                 onChange={(e) => setTier(e.target.value as ExposureTierId | 'ALL')}
-                className="h-9 w-full rounded border border-[#c6d1de] bg-white px-2.5 text-xs text-[#0f172a]"
+                className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a]"
               >
                 <option value="ALL">{messages.rail.allTiers}</option>
                 {EXPOSURE_TIERS.map((t) => (
@@ -204,25 +204,25 @@ export function verifySignature(rawBody, sigHeader, secret) {
           </div>
         </section>
 
-        <div className="grid divide-y divide-[#d5dde6] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+        <div className="grid divide-y divide-[#e2dac7] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
           {/* Pull Subscriptions: Flat hairline-divided RSS / Atom / JSON Feed list */}
           <section className="p-5">
             <div className="flex items-center gap-2">
               <Rss className="h-4 w-4 text-[#b35309]" strokeWidth={1.75} />
-              <h2 className="text-sm font-bold text-[#0f1e36]">{messages.subscribe.feedsHeading}</h2>
+              <h2 className="nw-serif text-xl text-[#26211a]">{messages.subscribe.feedsHeading}</h2>
             </div>
-            <p className="mt-1.5 leading-relaxed text-[#475569]">{feedsLeadText}</p>
+            <p className="mt-1.5 leading-relaxed text-[#655c4e]">{feedsLeadText}</p>
 
-            <div className="mt-4 divide-y divide-[#e2e8f0] border-t border-[#d5dde6]">
+            <div className="mt-4 divide-y divide-[#e8e0cd] border-t border-[#e2dac7]">
               {feedLinks.map((feed) => (
                 <div key={feed.id} className="py-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-[#0f1e36]">{feed.label}</span>
+                    <span className="font-semibold text-[#26211a]">{feed.label}</span>
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => handleCopy(feed.id, feed.url)}
-                        className="inline-flex items-center gap-1 rounded border border-[#c6d1de] bg-[#f8fafc] px-2 py-0.5 text-[11px] font-medium text-[#0f1e36] hover:bg-[#eef2f6]"
+                        className="inline-flex items-center gap-1 rounded border border-[#d0c3a6] bg-[#f6f1e6] px-2 py-0.5 text-[13px] font-medium text-[#26211a] hover:bg-[#f3eee1]"
                       >
                         {copiedId === feed.id ? (
                           <Check className="h-3 w-3 text-[#186a60]" strokeWidth={2} />
@@ -238,13 +238,13 @@ export function verifySignature(rawBody, sigHeader, secret) {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`Open ${feed.label}`}
-                        className="inline-flex items-center gap-1 rounded border border-[#c6d1de] bg-[#f8fafc] px-2 py-0.5 text-[11px] font-medium text-[#1d4ed8] hover:bg-[#eef2f6]"
+                        className="inline-flex items-center gap-1 rounded border border-[#d0c3a6] bg-[#f6f1e6] px-2 py-0.5 text-[13px] font-medium text-[#1c5c40] hover:bg-[#f3eee1]"
                       >
                         <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
                       </a>
                     </div>
                   </div>
-                  <code className="nw-mono mt-1.5 block break-all text-[11px] text-[#334155]">
+                  <code className="nw-mono mt-1.5 block break-all text-[13px] text-[#4d463b]">
                     {feed.url}
                   </code>
                 </div>
@@ -255,13 +255,13 @@ export function verifySignature(rawBody, sigHeader, secret) {
           {/* Push Subscriptions: Cloudflare D1 + Cron Webhooks */}
           <section className="p-5">
             <div className="flex items-center gap-2">
-              <BellRing className="h-4 w-4 text-[#1d4ed8]" strokeWidth={1.75} />
-              <h2 className="text-sm font-bold text-[#0f1e36]">{messages.subscribe.webhookHeading}</h2>
+              <BellRing className="h-4 w-4 text-[#1c5c40]" strokeWidth={1.75} />
+              <h2 className="nw-serif text-xl text-[#26211a]">{messages.subscribe.webhookHeading}</h2>
             </div>
-            <p className="mt-1.5 leading-relaxed text-[#475569]">{messages.subscribe.webhookLead}</p>
+            <p className="mt-1.5 leading-relaxed text-[#655c4e]">{messages.subscribe.webhookLead}</p>
 
             {!isLive && (
-              <p className="mt-3 border-y border-[#d5dde6] bg-[#f4f8fc] px-3 py-2 text-[#1e3a5f]">
+              <p className="mt-3 border-y border-[#e2dac7] bg-[#f4f8fc] px-3 py-2 text-[#4d463b]">
                 {messages.subscribe.staticWebhookNote}
               </p>
             )}
@@ -274,16 +274,16 @@ export function verifySignature(rawBody, sigHeader, secret) {
               )}
 
               {createdHook && (
-                <div className="space-y-1.5 border border-[#a9d5ce] bg-[#eef8f6] p-3 text-[#0f1e36]">
+                <div className="space-y-1.5 border border-[#a9d5ce] bg-[#eef8f6] p-3 text-[#26211a]">
                   <div className="font-semibold text-[#186a60]">
                     Webhook #{createdHook.id.slice(0, 8)} active
                   </div>
-                  <div className="text-[11px] text-[#334155]">{messages.subscribe.secretNotice}</div>
-                  <code className="nw-mono block break-all bg-white p-1.5 text-[11px]">
+                  <div className="text-[13px] text-[#4d463b]">{messages.subscribe.secretNotice}</div>
+                  <code className="nw-mono block break-all bg-[#fffdf7] p-1.5 text-[13px]">
                     {createdHook.signingSecret}
                   </code>
-                  <div className="text-[11px] text-[#334155]">{messages.subscribe.unsubscribeNotice}</div>
-                  <code className="nw-mono block break-all bg-white p-1.5 text-[11px]">
+                  <div className="text-[13px] text-[#4d463b]">{messages.subscribe.unsubscribeNotice}</div>
+                  <code className="nw-mono block break-all bg-[#fffdf7] p-1.5 text-[13px]">
                     {createdHook.unsubscribeUrl}
                   </code>
                 </div>
@@ -291,13 +291,13 @@ export function verifySignature(rawBody, sigHeader, secret) {
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="block">
-                  <span className="mb-1 block font-semibold text-[#0f1e36]">
+                  <span className="mb-1 block font-semibold text-[#26211a]">
                     {messages.subscribe.channelLabel}
                   </span>
                   <select
                     value={channel}
                     onChange={(e) => setChannel(e.target.value as WebhookChannel)}
-                    className="h-9 w-full rounded border border-[#c6d1de] bg-white px-2.5 text-xs text-[#0f172a]"
+                    className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a]"
                   >
                     <option value="generic_hmac">Generic JSON (HMAC-SHA256)</option>
                     <option value="feishu">Feishu / 飞书机器人</option>
@@ -308,7 +308,7 @@ export function verifySignature(rawBody, sigHeader, secret) {
                 </label>
 
                 <label className="block">
-                  <span className="mb-1 block font-semibold text-[#0f1e36]">
+                  <span className="mb-1 block font-semibold text-[#26211a]">
                     {messages.subscribe.labelField}
                   </span>
                   <input
@@ -316,13 +316,13 @@ export function verifySignature(rawBody, sigHeader, secret) {
                     value={label}
                     onChange={(e) => setLabel(e.target.value)}
                     placeholder="e.g. Weekly AI sector digest"
-                    className="h-9 w-full rounded border border-[#c6d1de] bg-white px-2.5 text-xs text-[#0f172a] placeholder:text-[#526071]"
+                    className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a] placeholder:text-[#756a59]"
                   />
                 </label>
               </div>
 
               <label className="block">
-                <span className="mb-1 block font-semibold text-[#0f1e36]">
+                <span className="mb-1 block font-semibold text-[#26211a]">
                   {messages.subscribe.endpointLabel}
                 </span>
                 <input
@@ -331,14 +331,14 @@ export function verifySignature(rawBody, sigHeader, secret) {
                   value={endpointUrl}
                   onChange={(e) => setEndpointUrl(e.target.value)}
                   placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/..."
-                  className="nw-mono h-9 w-full rounded border border-[#c6d1de] bg-white px-2.5 text-xs text-[#0f172a] placeholder:text-[#526071]"
+                  className="nw-mono h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a] placeholder:text-[#756a59]"
                 />
               </label>
 
               <button
                 type="submit"
                 disabled={submitting || !isLive}
-                className="inline-flex items-center gap-1.5 rounded bg-[#0f1e36] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1a3157] disabled:cursor-not-allowed disabled:opacity-45"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#26211a] px-5 py-2.5 text-sm font-semibold text-[#faf7f0] hover:bg-[#3b352b] disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <BellRing className="h-3.5 w-3.5" strokeWidth={1.75} />
                 <span>
@@ -347,9 +347,9 @@ export function verifySignature(rawBody, sigHeader, secret) {
               </button>
             </form>
 
-            <div className="mt-5 border-t border-[#e2e8f0] pt-4">
-              <h3 className="font-semibold text-[#0f1e36]">{messages.subscribe.verifySnippetHeading}</h3>
-              <pre className="nw-mono mt-2 overflow-x-auto rounded bg-[#0f1e36] p-3 text-[11px] leading-relaxed text-[#dbeafe]">
+            <div className="mt-5 border-t border-[#e8e0cd] pt-4">
+              <h3 className="font-semibold text-[#26211a]">{messages.subscribe.verifySnippetHeading}</h3>
+              <pre className="nw-mono mt-2 overflow-x-auto rounded bg-[#26211a] p-3 text-[13px] leading-relaxed text-[#dce8dd]">
                 {verifyCode}
               </pre>
             </div>

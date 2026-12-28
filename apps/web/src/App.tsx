@@ -37,7 +37,7 @@ export function App() {
   const { state, setTab, setDisplayMode, setSelectedSlug, patchQuery, resetFilters } =
     useWorkbenchUrlState();
 
-  const [locale, setLocale] = useState<Locale>('zh-CN');
+  const [locale, setLocale] = useState<Locale>('en');
   const [runtimeMode, setRuntimeMode] = useState<ApiRuntimeMode>('static_snapshot');
   const [summary, setSummary] = useState<DatasetSummary | null>(null);
   const [changelog, setChangelog] = useState<ChangelogEntry[]>([]);
@@ -60,6 +60,10 @@ export function App() {
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const messages = MESSAGES[locale];
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   // Global keyboard ergonomics: "/" or Cmd/Ctrl+K focuses search
   useEffect(() => {
@@ -194,7 +198,7 @@ export function App() {
   ].reduce((a, b) => a + b, 0);
 
   return (
-    <div className="min-h-screen bg-[#f4f6f8] text-[#0f172a]">
+    <div className="min-h-screen bg-[#faf7f0] text-[#26211a]">
       <TopWayfindingBar
         activeTab={state.tab}
         onSelectTab={setTab}
@@ -211,7 +215,35 @@ export function App() {
       />
 
       {state.tab === 'explorer' && (
-        <div className="mx-auto flex max-w-[1640px] items-stretch">
+        <section className="mx-auto max-w-[1400px] px-4 pt-12 pb-4 sm:px-6 sm:pt-16">
+          <h1 className="nw-serif max-w-3xl text-3xl leading-tight text-[#26211a] sm:text-4xl">
+            {messages.intro.headline}
+          </h1>
+          <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-[#4d463b]">
+            {messages.intro.lede}
+          </p>
+          {summary && (
+            <p className="nw-tabular mt-6 text-sm text-[#655c4e]">
+              {messages.intro.latestPrefix}{locale === 'zh-CN' ? '：' : ': '}
+              <strong className="font-semibold text-[#26211a]">
+                {summary.totalOccupations.toLocaleString()}
+              </strong>{' '}
+              {messages.intro.latestOccupations} ·{' '}
+              <strong className="font-semibold text-[#26211a]">{summary.sources.length}</strong>{' '}
+              {messages.intro.latestSources} · {messages.intro.latestVersion}{' '}
+              <span className="nw-mono text-[13px]">{summary.version}</span>
+              {summary.generatedAt ? ` · ${summary.generatedAt.slice(0, 10)}` : ''}
+            </p>
+          )}
+          <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#655c4e]">
+            {messages.intro.howToRead}
+          </p>
+          <p className="mt-8 text-sm font-semibold text-[#1c5c40]">{messages.intro.browseCta} ↓</p>
+        </section>
+      )}
+
+      {state.tab === 'explorer' && (
+        <div className="mx-auto flex max-w-[1500px] items-stretch border-t border-[#e2dac7]">
           <TaxonomyRail
             query={state.query}
             summary={summary}
@@ -318,15 +350,24 @@ export function App() {
         </main>
       )}
 
-      {/* Floating ergonomic Compare Tray */}
+      <footer className="mx-auto max-w-[1400px] px-4 pt-14 pb-10 sm:px-6">
+        <div className="border-t border-[#e2dac7] pt-6">
+          <p className="nw-serif text-lg lowercase">nextwave</p>
+          <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[#655c4e]">
+            {messages.intro.footerNote}
+          </p>
+        </div>
+      </footer>
+
+      {/* Floating compare tray */}
       {compareList.length > 0 && (
-        <div className="fixed right-4 bottom-4 left-4 z-30 mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 rounded-md border border-[#0f1e36] bg-[#0f1e36] px-4 py-2.5 text-xs text-white shadow-xl">
+        <div className="fixed right-4 bottom-4 left-4 z-30 mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 rounded-full bg-[#26211a] px-5 py-3 text-sm text-[#faf7f0] shadow-xl">
           <div className="flex items-center gap-2">
-            <Scale className="h-4 w-4 text-[#7ea2ce]" strokeWidth={1.75} />
+            <Scale className="h-4 w-4 text-[#c9bda0]" strokeWidth={1.75} />
             <span className="font-semibold">
               {messages.workbench.compareTrayLabel} ({compareList.length}/4):
             </span>
-            <span className="truncate max-w-[260px] text-[#cbd9ec]">
+            <span className="truncate max-w-[260px] text-[#ddd2ba]">
               {compareList.map((o) => (locale === 'zh-CN' ? o.titleZh : o.titleEn)).join(' · ')}
             </span>
           </div>
@@ -334,14 +375,14 @@ export function App() {
             <button
               type="button"
               onClick={() => setCompareMap({})}
-              className="rounded px-2 py-1 text-[#cbd9ec] hover:bg-[#1a3157] hover:text-white"
+              className="rounded-full px-3 py-1.5 text-[#ddd2ba] hover:bg-[#3b352b] hover:text-white"
             >
               {messages.workbench.compareClear}
             </button>
             <button
               type="button"
               onClick={() => setCompareOpen(true)}
-              className="rounded bg-white px-3 py-1 font-semibold text-[#0f1e36] hover:bg-[#e8effc]"
+              className="rounded-full bg-[#faf7f0] px-4 py-1.5 font-semibold text-[#26211a] hover:bg-white"
             >
               {messages.workbench.compareOpen}
             </button>

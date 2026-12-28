@@ -33,7 +33,7 @@ export function CompareDrawer({
   const rows: Array<{ label: string; render: (o: OccupationRecord) => React.ReactNode }> = [
     {
       label: locale === 'zh-CN' ? '编码 / 区域' : 'Code / Region',
-      render: (o) => <span className="nw-mono text-[#334155]">{o.region} · {o.code}</span>
+      render: (o) => <span className="nw-mono text-[#4d463b]">{o.region} · {o.code}</span>
     },
     {
       label: locale === 'zh-CN' ? '行业归类' : 'Unified Sector',
@@ -105,7 +105,7 @@ export function CompareDrawer({
           {o.barrierTags.map((b) => (
             <span
               key={b}
-              className="rounded border border-[#d5dde6] bg-[#f8fafc] px-1.5 py-0.5 text-[10px]"
+              className="rounded border border-[#e2dac7] bg-[#f6f1e6] px-1.5 py-0.5 text-[12px]"
             >
               {locale === 'zh-CN' ? BARRIER_MAP[b].label.zh : BARRIER_MAP[b].label.en}
             </span>
@@ -121,10 +121,10 @@ export function CompareDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true">
-      <div className="fixed inset-0 bg-[#0f1e36]/40" onClick={onClose} aria-hidden="true" />
-      <div className="relative z-10 max-h-[88vh] w-full max-w-5xl overflow-hidden rounded-t-lg border border-[#b7c4d3] bg-white shadow-2xl sm:rounded-lg">
-        <div className="flex items-center justify-between border-b border-[#d5dde6] bg-[#0f1e36] px-5 py-3.5 text-white">
-          <h2 className="text-sm font-bold">
+      <div className="fixed inset-0 bg-[#26211a]/40" onClick={onClose} aria-hidden="true" />
+      <div className="relative z-10 max-h-[88vh] w-full max-w-5xl overflow-hidden rounded-t-lg border border-[#bfb193] bg-[#fffdf7] shadow-2xl sm:rounded-lg">
+        <div className="flex items-center justify-between border-b border-[#e2dac7] bg-[#26211a] px-5 py-3.5 text-white">
+          <h2 className="nw-serif text-xl">
             {locale === 'zh-CN'
               ? `并排对比 (${occupations.length} 个职业)`
               : `Side-by-Side Comparison (${occupations.length} roles)`}
@@ -132,7 +132,7 @@ export function CompareDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-[#cbd9ec] hover:bg-[#1a3157] hover:text-white"
+            className="rounded p-1 text-[#ddd2ba] hover:bg-[#3b352b] hover:text-white"
             aria-label="Close comparison"
           >
             <X className="h-4 w-4" strokeWidth={1.75} />
@@ -140,21 +140,21 @@ export function CompareDrawer({
         </div>
 
         <div className="max-h-[calc(88vh-56px)] overflow-auto">
-          <table className="w-full border-collapse text-left text-xs">
+          <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#c6d1de] bg-[#f4f6f8]">
-                <th className="w-40 px-4 py-3 font-semibold text-[#475569]">
+              <tr className="border-b border-[#d0c3a6] bg-[#faf7f0]">
+                <th className="w-40 px-4 py-3 font-semibold text-[#655c4e]">
                   {locale === 'zh-CN' ? '可验证维度' : 'Dimension'}
                 </th>
                 {occupations.map((occ) => (
-                  <th key={occ.slug} className="min-w-[200px] border-l border-[#e2e8f0] px-4 py-3 align-top">
+                  <th key={occ.slug} className="min-w-[200px] border-l border-[#e8e0cd] px-4 py-3 align-top">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="font-bold text-[#0f1e36]">
+                        <div className="font-bold text-[#26211a]">
                           {locale === 'zh-CN' ? occ.titleZh : occ.titleEn}
                         </div>
                         {occ.titleEn !== occ.titleZh && (
-                          <div className="mt-0.5 text-[11px] font-normal text-[#64748b]">
+                          <div className="mt-0.5 text-[13px] font-normal text-[#756a59]">
                             {locale === 'zh-CN' ? occ.titleEn : occ.titleZh}
                           </div>
                         )}
@@ -162,7 +162,7 @@ export function CompareDrawer({
                       <button
                         type="button"
                         onClick={() => onRemove(occ.slug)}
-                        className="rounded p-0.5 text-[#64748b] hover:bg-[#e2e8f0] hover:text-[#0f172a]"
+                        className="rounded p-0.5 text-[#756a59] hover:bg-[#e8e0cd] hover:text-[#26211a]"
                         aria-label={`Remove ${occ.titleZh}`}
                       >
                         <X className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -172,12 +172,12 @@ export function CompareDrawer({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e2e8f0]">
+            <tbody className="divide-y divide-[#e8e0cd]">
               {rows.map((row) => (
                 <tr key={row.label}>
-                  <th className="bg-[#f8fafc] px-4 py-2.5 font-medium text-[#475569]">{row.label}</th>
+                  <th className="bg-[#f6f1e6] px-4 py-2.5 font-medium text-[#655c4e]">{row.label}</th>
                   {occupations.map((occ) => (
-                    <td key={occ.slug} className="border-l border-[#e2e8f0] px-4 py-2.5 text-[#0f172a]">
+                    <td key={occ.slug} className="border-l border-[#e8e0cd] px-4 py-2.5 text-[#26211a]">
                       {row.render(occ)}
                     </td>
                   ))}
