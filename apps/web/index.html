@@ -3,16 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>nextwave — 职业 AI 替代溯源图谱</title>
-    <meta name="theme-color" content="#faf7f0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem('color-scheme');
+        if (s === 'light' || s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch (e) {}
+    </script>
+    <title>nextwave — Verifiable AI Occupational Exposure Observatory</title>
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
-      content="哪些职业正在被 AI 改变，哪些依然难以替代？nextwave 逐个职业标出 AI 替代程度，每个分数都能追溯到公开出处。An open bilingual atlas of occupational AI exposure, every score traceable to its source."
+      content="Open, verifiable bilingual observatory tracking AI occupational exposure and human irreplaceability across 2,555 occupations from China GB-2022, US BLS, O*NET, Microsoft, and OpenAI datasets."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" sizes="512x512" href="./logo-512.png" />
-    <meta property="og:title" content="nextwave — 可验证 AI 职业替代与不可替代图谱" />
-    <meta property="og:description" content="Open, verifiable bilingual observatory tracking AI occupational displacement, human irreplaceability, open community submissions, reverse subscriptions, and public API." />
+    <meta property="og:title" content="nextwave — Verifiable AI Occupational Exposure Observatory" />
+    <meta
+      property="og:description"
+      content="Search, compare, and audit AI occupational exposure scores across 2,555 Chinese and US occupations — backed strictly by SHA-256-verified public datasets, open community submissions, RSS/Webhook feeds, and Open API."
+    />
     <meta property="og:url" content="https://nxwvlab.github.io/" />
     <meta property="og:image" content="https://nxwvlab.github.io/logo-512.png" />
     <link rel="alternate" type="application/rss+xml" title="nextwave RSS Feed" href="./data/rss.xml" />

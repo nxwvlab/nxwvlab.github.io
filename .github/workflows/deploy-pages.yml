@@ -27,9 +27,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Build shared package & GitHub Pages bundle
         env:
-          VITE_BASE_PATH: /
+          REPO_NAME: ${{ github.event.repository.name }}
           VITE_API_BASE_URL: ${{ vars.NEXTWAVE_API_BASE_URL || '' }}
-        run: pnpm run build:pages
+        run: |
+          if [[ "$REPO_NAME" == *.github.io ]]; then
+            export VITE_BASE_PATH="/"
+          else
+            export VITE_BASE_PATH="/${REPO_NAME}/"
+          fi
+          pnpm --filter @nextwave/shared build && pnpm --filter @nextwave/web build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

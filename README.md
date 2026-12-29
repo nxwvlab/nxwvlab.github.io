@@ -4,7 +4,7 @@
 
 # nextwave
 
-> Live root site: **https://nxwvlab.github.io/** · Organization: **https://github.com/nxwvlab**
+> Live root site: **https://nxwvlab.github.io/** · Source repository: **https://github.com/nxwvlab/nextwave** · Organization: **https://github.com/nxwvlab**
 
 **nextwave** is an open, bilingual (`zh-CN` / `en`), continuously updated observatory mapping which occupations are largely automated by AI, which are undergoing augmentation/restructuring, which remain low-exposure, which are effectively irreplaceable, and which lack verified data yet — backed strictly by publicly verifiable, SHA-256-checksummed upstream sources.
 
@@ -31,7 +31,7 @@
   - Anyone can submit a new occupation, empirical citation, score calibration, or official AI layoff filing via Cloudflare Worker + D1 (`POST /api/v1/submissions`) or 1-click pre-filled GitHub Issue/PR templates.
 - **Reverse Subscriptions / 反向订阅推送**：
   - Dynamic & static filtered **RSS 2.0**, **Atom 1.0**, and **JSON Feed 1.1** synchronized in real time with your active explorer filters.
-  - **Cloudflare D1 + Cron Webhook Push** supporting Generic JSON (`X-Nextwave-Signature-256` HMAC-SHA256 signed), Feishu/飞书, WeCom/企业微信, Slack, and Discord.
+  - **Cloudflare D1 + Cron Webhook Push** supporting Generic JSON (`x-nextwave-signature-256` HMAC-SHA256 signed), Feishu/飞书, WeCom/企业微信, Slack, and Discord.
 - **Public Open API & R2 Snapshots / 开放 API 与全量导出**：
   - CORS-open REST API (`/api/v1/*`), OpenAPI 3.1.0 spec (`/api/v1/openapi.json`), `llms.txt`, and Cloudflare R2 / static JSON & CSV snapshots.
 - **Zero-Cost Cloud Architecture / 零成本免费云栈**：

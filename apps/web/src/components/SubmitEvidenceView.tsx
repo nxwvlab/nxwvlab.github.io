@@ -1,5 +1,6 @@
 /**
- * SubmitEvidenceView (SRP: open community evidence submission form with shared validation, D1 queue submission, and GitHub Issue/PR fallback).
+ * SubmitEvidenceView (SRP: open community evidence submission form with shared validation,
+ * D1 queue submission, and pre-filled GitHub Issue/PR template targeting nxwvlab/nextwave).
  * Depends on: @nextwave/shared, api/client.ts, i18n/messages.ts.
  * Excludes: explorer table filtering.
  */
@@ -31,6 +32,10 @@ interface SubmitEvidenceViewProps {
   messages: UiMessages;
 }
 
+const INPUT_CLS =
+  'h-11 w-full rounded-xl border border-[var(--nw-border-strong)] bg-[var(--nw-surface)] px-3.5 text-sm text-[var(--nw-ink)] placeholder:text-[var(--nw-ink-subtle)] transition-colors focus:border-[var(--nw-accent)] focus:ring-3 focus:ring-[var(--nw-accent-soft)] focus:outline-none';
+const SELECT_CLS = `nw-select ${INPUT_CLS}`;
+
 export function SubmitEvidenceView({
   prefillOccupation,
   runtimeMode,
@@ -56,6 +61,7 @@ export function SubmitEvidenceView({
   const [submitting, setSubmitting] = useState(false);
   const [receipt, setReceipt] = useState<CommunitySubmissionRecord | null>(null);
   const [queue, setQueue] = useState<CommunitySubmissionRecord[]>([]);
+  const zh = locale === 'zh-CN';
 
   useEffect(() => {
     if (prefillOccupation) {
@@ -120,28 +126,30 @@ export function SubmitEvidenceView({
   const githubIssueUrl = buildGithubIssueSubmissionUrl(buildDraftPayload());
 
   return (
-    <div className="mx-auto max-w-[1100px] px-4 pt-12 pb-4 sm:px-6">
-      <div className="border-b border-[#e2dac7] pb-4">
-        <h1 className="nw-serif text-3xl text-[#26211a]">{messages.submit.heading}</h1>
-        <p className="mt-3 max-w-[72ch] text-base leading-relaxed text-[#4d463b]">
+    <div className="mx-auto max-w-[1160px] px-4 pt-9 pb-6 sm:px-6 sm:pt-12">
+      <div className="max-w-3xl">
+        <h1 className="nw-display text-2xl text-[var(--nw-ink)] sm:text-3xl">
+          {messages.submit.heading}
+        </h1>
+        <p className="mt-2.5 max-w-[68ch] text-[15px] leading-relaxed text-[var(--nw-ink-muted)]">
           {messages.submit.lead}
         </p>
       </div>
 
       {runtimeMode === 'static_snapshot' && (
-        <div className="mt-6 rounded-md bg-[#f3eee1] px-5 py-4 text-sm leading-relaxed text-[#4d463b]">
+        <div className="mt-5 rounded-2xl border border-[var(--nw-accent-border)] bg-[var(--nw-accent-soft)] px-4 py-3.5 text-sm leading-relaxed text-[var(--nw-ink-secondary)]">
           {messages.submit.staticNotice}
         </div>
       )}
 
-      <div className="mt-10 grid gap-12 border-t-2 border-[#26211a] pt-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-start">
         {/* Submission Form */}
         <form
           onSubmit={handleWorkerSubmit}
-          className="space-y-5 text-sm"
+          className="nw-card space-y-5 rounded-2xl p-5 text-sm sm:p-6"
         >
           {errors.length > 0 && (
-            <div className="rounded border border-[#e6b4b2] bg-[#fdf2f2] p-3 text-[#b92b27]">
+            <div className="rounded-xl border border-[var(--nw-t5-border)] bg-[var(--nw-t5-bg)] p-3.5 text-[var(--nw-t5-ink)]">
               <ul className="list-disc space-y-1 pl-4">
                 {errors.map((err) => (
                   <li key={err}>{err}</li>
@@ -151,13 +159,13 @@ export function SubmitEvidenceView({
           )}
 
           {receipt && (
-            <div className="rounded border border-[#a9d5ce] bg-[#eef8f6] p-3.5 text-[#186a60]">
+            <div className="rounded-xl border border-[var(--nw-t2-border)] bg-[var(--nw-t2-bg)] p-4 text-[var(--nw-t2-ink)]">
               <div className="flex items-center gap-1.5 font-semibold">
-                <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
+                <CheckCircle2 className="h-4 w-4" strokeWidth={1.85} />
                 <span>{messages.submit.successTitle}</span>
               </div>
-              <p className="mt-1 text-[#244c47]">{messages.submit.successBody}</p>
-              <div className="nw-mono mt-1.5 text-[13px] text-[#26211a]">
+              <p className="mt-1 text-[var(--nw-ink-secondary)]">{messages.submit.successBody}</p>
+              <div className="nw-mono mt-1.5 text-xs text-[var(--nw-ink)]">
                 Receipt ID: <strong>{receipt.id}</strong> ({receipt.status})
               </div>
             </div>
@@ -165,13 +173,15 @@ export function SubmitEvidenceView({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block font-semibold text-[#26211a]">{messages.submit.typeLabel}</span>
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--nw-ink-secondary)]">
+                {messages.submit.typeLabel}
+              </span>
               <select
                 value={submissionType}
                 onChange={(e) =>
                   setSubmissionType(e.target.value as CommunitySubmissionInput['submissionType'])
                 }
-                className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a]"
+                className={SELECT_CLS}
               >
                 <option value="evidence_update">{messages.submit.typeEvidence}</option>
                 <option value="new_occupation">{messages.submit.typeNew}</option>
@@ -181,66 +191,88 @@ export function SubmitEvidenceView({
             </label>
 
             <label className="block">
-              <span className="mb-1 block font-semibold text-[#26211a]">{messages.submit.evidenceKindLabel}</span>
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--nw-ink-secondary)]">
+                {messages.submit.evidenceKindLabel}
+              </span>
               <select
                 value={evidenceKind}
                 onChange={(e) => setEvidenceKind(e.target.value as EvidenceKind)}
-                className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a]"
+                className={SELECT_CLS}
               >
-                <option value="academic_paper">Academic Paper / 学术论文 (arXiv / Nature / NBER)</option>
-                <option value="open_dataset">Open Dataset / 开源数据集 (GitHub / HuggingFace)</option>
-                <option value="government_report">Government / Official Statistics / 政府统计公报</option>
-                <option value="corporate_filing">Corporate Filing / 上市公司公告或 WARN 裁员记录</option>
-                <option value="verified_news">Verified Investigative Media / 权威媒体核查报道</option>
-                <option value="field_report">Industry Field Survey / 行业实测调研报告</option>
+                <option value="academic_paper">
+                  {zh ? '学术论文 (arXiv / Nature / NBER)' : 'Academic paper (arXiv / NBER)'}
+                </option>
+                <option value="open_dataset">
+                  {zh ? '开源数据集 (GitHub / HuggingFace)' : 'Open dataset (GitHub / HF)'}
+                </option>
+                <option value="government_report">
+                  {zh ? '政府与官方统计公报' : 'Official government statistics'}
+                </option>
+                <option value="corporate_filing">
+                  {zh ? '上市公司公告 / WARN 裁员记录' : 'Corporate filing / WARN notice'}
+                </option>
+                <option value="verified_news">
+                  {zh ? '权威媒体核查报道' : 'Verified investigative report'}
+                </option>
+                <option value="field_report">
+                  {zh ? '行业实测调研报告' : 'Industry field survey'}
+                </option>
               </select>
             </label>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block font-semibold text-[#26211a]">{messages.submit.titleZhLabel}</span>
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--nw-ink-secondary)]">
+                {messages.submit.titleZhLabel}
+              </span>
               <input
                 type="text"
                 required
                 value={proposedTitleZh}
                 onChange={(e) => setProposedTitleZh(e.target.value)}
-                placeholder="例如：AI Agent 编排工程师"
-                className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a] placeholder:text-[#756a59]"
+                placeholder={zh ? '例如：AI Agent 编排工程师' : 'e.g. AI Agent Orchestrator (ZH)'}
+                className={INPUT_CLS}
               />
             </label>
             <label className="block">
-              <span className="mb-1 block font-semibold text-[#26211a]">{messages.submit.titleEnLabel}</span>
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--nw-ink-secondary)]">
+                {messages.submit.titleEnLabel}
+              </span>
               <input
                 type="text"
                 value={proposedTitleEn}
                 onChange={(e) => setProposedTitleEn(e.target.value)}
                 placeholder="e.g. AI Agent Orchestration Engineer"
-                className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a] placeholder:text-[#756a59]"
+                className={INPUT_CLS}
               />
             </label>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
             <label className="block">
-              <span className="mb-1 block font-semibold text-[#26211a]">{messages.submit.regionLabel}</span>
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--nw-ink-secondary)]">
+                {messages.submit.regionLabel}
+              </span>
               <select
                 value={region}
                 onChange={(e) => setRegion(e.target.value as RegionScope)}
-                className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a]"
+                className={SELECT_CLS}
               >
-                <option value="CN">CN (中国)</option>
-                <option value="US">US (美国)</option>
-                <option value="GLOBAL">GLOBAL (全球/新兴)</option>
+                <option value="CN">{zh ? 'CN（中国）' : 'CN (China)'}</option>
+                <option value="US">{zh ? 'US（美国）' : 'US (United States)'}</option>
+                <option value="GLOBAL">{zh ? 'GLOBAL（全球 / 新兴）' : 'GLOBAL (Emerging)'}</option>
               </select>
             </label>
 
             <label className="block">
-              <span className="mb-1 block font-semibold text-[#26211a]">{messages.submit.sectorLabel}</span>
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--nw-ink-secondary)]">
+                {messages.submit.sectorLabel}
+              </span>
               <select
                 value={sectorId}
                 onChange={(e) => setSectorId(e.target.value as SectorId)}
-                className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a]"
+                className={SELECT_CLS}
               >
                 {SECTORS.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -251,7 +283,9 @@ export function SubmitEvidenceView({
             </label>
 
             <label className="block">
-              <span className="mb-1 block font-semibold text-[#26211a]">{messages.submit.scoreLabel}</span>
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--nw-ink-secondary)]">
+                {messages.submit.scoreLabel}
+              </span>
               <input
                 type="number"
                 step="0.1"
@@ -260,132 +294,160 @@ export function SubmitEvidenceView({
                 value={proposedScore}
                 onChange={(e) => setProposedScore(e.target.value)}
                 placeholder="0.0 – 10.0 / N/A"
-                className="nw-mono h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a] placeholder:text-[#756a59]"
+                className={`nw-mono ${INPUT_CLS}`}
               />
             </label>
           </div>
-          <p className="-mt-2 text-[13px] text-[#655c4e]">{messages.submit.scoreHint}</p>
+          <p className="-mt-2 text-xs text-[var(--nw-ink-muted)]">{messages.submit.scoreHint}</p>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block font-semibold text-[#26211a]">{messages.submit.sourceTitleLabel}</span>
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--nw-ink-secondary)]">
+                {messages.submit.sourceTitleLabel}
+              </span>
               <input
                 type="text"
                 required
                 value={sourceTitle}
                 onChange={(e) => setSourceTitle(e.target.value)}
-                placeholder="例如：Anthropic Economic Index 2026 Report"
-                className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a] placeholder:text-[#756a59]"
+                placeholder="e.g. Anthropic Economic Index 2026 Report"
+                className={INPUT_CLS}
               />
             </label>
             <label className="block">
-              <span className="mb-1 block font-semibold text-[#26211a]">{messages.submit.sourceUrlLabel}</span>
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--nw-ink-secondary)]">
+                {messages.submit.sourceUrlLabel}
+              </span>
               <input
                 type="url"
                 required
                 value={sourceUrl}
                 onChange={(e) => setSourceUrl(e.target.value)}
                 placeholder="https://arxiv.org/abs/..."
-                className="nw-mono h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a] placeholder:text-[#756a59]"
+                className={`nw-mono ${INPUT_CLS}`}
               />
             </label>
           </div>
 
           <label className="block">
-            <span className="mb-1 block font-semibold text-[#26211a]">{messages.submit.rationaleLabel}</span>
+            <span className="mb-1.5 block text-xs font-semibold text-[var(--nw-ink-secondary)]">
+              {messages.submit.rationaleLabel}
+            </span>
             <textarea
               required
               rows={4}
               value={rationale}
               onChange={(e) => setRationale(e.target.value)}
-              placeholder="摘录论文结论、统计口径、样本量或公告中的具体替代/新增任务数据…"
-              className="w-full rounded-md border border-[#bfb193] bg-[#fffdf7] p-3 text-sm leading-relaxed text-[#26211a] placeholder:text-[#756a59]"
+              placeholder={
+                zh
+                  ? '摘录论文结论、统计口径、样本量或公告中的具体数据…'
+                  : 'Quote methodology, sample size, or official filing numbers…'
+              }
+              className="w-full rounded-xl border border-[var(--nw-border-strong)] bg-[var(--nw-surface)] p-3.5 text-sm leading-relaxed text-[var(--nw-ink)] placeholder:text-[var(--nw-ink-subtle)] transition-colors focus:border-[var(--nw-accent)] focus:ring-3 focus:ring-[var(--nw-accent-soft)] focus:outline-none"
             />
           </label>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block font-semibold text-[#26211a]">{messages.submit.slugLabel}</span>
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--nw-ink-secondary)]">
+                {messages.submit.slugLabel}
+              </span>
               <input
                 type="text"
                 value={occupationSlug}
                 onChange={(e) => setOccupationSlug(e.target.value)}
-                placeholder="e.g. global-emerging-ai-agent-orchestrator"
-                className="nw-mono h-11 w-full rounded-md border border-[#bfb193] bg-[#f6f1e6] px-3 text-sm text-[#4d463b] placeholder:text-[#756a59]"
+                placeholder="e.g. ai-agent-orchestrator"
+                className={`nw-mono ${INPUT_CLS} bg-[var(--nw-surface-muted)]`}
               />
             </label>
             <label className="block">
-              <span className="mb-1 block font-semibold text-[#26211a]">{messages.submit.handleLabel}</span>
+              <span className="mb-1.5 block text-xs font-semibold text-[var(--nw-ink-secondary)]">
+                {messages.submit.handleLabel}
+              </span>
               <input
                 type="text"
                 value={submitterHandle}
                 onChange={(e) => setSubmitterHandle(e.target.value)}
                 placeholder="@github-handle"
-                className="h-11 w-full rounded-md border border-[#bfb193] bg-[#fffdf7] px-3 text-sm text-[#26211a] placeholder:text-[#756a59]"
+                className={INPUT_CLS}
               />
             </label>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button
-              type="submit"
-              disabled={submitting || runtimeMode !== 'worker_d1'}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#26211a] px-5 py-2.5 text-sm font-semibold text-[#faf7f0] hover:bg-[#3b352b] transition-colors disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Send className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>{submitting ? messages.submit.submitting : messages.submit.submitWorkerCta}</span>
-            </button>
-
             <a
               href={githubIssueUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#bfb193] px-5 py-2.5 text-sm font-semibold text-[#26211a] transition-colors hover:border-[#26211a]"
+              className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors ${
+                runtimeMode === 'static_snapshot'
+                  ? 'bg-[var(--nw-accent-solid)] text-white hover:bg-[var(--nw-accent-solid-hover)]'
+                  : 'border border-[var(--nw-border-strong)] bg-[var(--nw-surface)] text-[var(--nw-ink)] hover:bg-[var(--nw-surface-hover)]'
+              }`}
             >
-              <GitPullRequest className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <GitPullRequest className="h-4 w-4" strokeWidth={1.8} />
               <span>{messages.submit.openGithubIssueCta}</span>
-              <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
+              <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.8} />
             </a>
+
+            <button
+              type="submit"
+              disabled={submitting || runtimeMode !== 'worker_d1'}
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--nw-ink)] px-4 text-sm font-semibold text-[var(--nw-bg)] transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:border disabled:border-[var(--nw-border)] disabled:bg-[var(--nw-surface-muted)] disabled:text-[var(--nw-ink-muted)] disabled:opacity-100"
+            >
+              <Send className="h-3.5 w-3.5" strokeWidth={1.8} />
+              <span>{submitting ? messages.submit.submitting : messages.submit.submitWorkerCta}</span>
+            </button>
           </div>
         </form>
 
-        {/* Live Community Provenance Queue — flat hairline partition */}
-        <aside className="border-t border-[#e2dac7] pt-8 text-sm lg:border-t-0 lg:pt-0">
-          <h2 className="nw-serif text-xl text-[#26211a]">{messages.submit.queueHeading}</h2>
+        {/* Community Queue Panel */}
+        <aside className="nw-card rounded-2xl p-5 text-sm sm:p-6">
+          <h2 className="nw-display text-lg text-[var(--nw-ink)]">{messages.submit.queueHeading}</h2>
           {queue.length === 0 ? (
-            <p className="mt-3 border-t border-dashed border-[#cbd5e1] pt-3 leading-relaxed text-[#655c4e]">
+            <p className="mt-3 rounded-xl border border-dashed border-[var(--nw-border)] p-4 text-xs leading-relaxed text-[var(--nw-ink-muted)]">
               {messages.submit.queueEmpty}
             </p>
           ) : (
-            <div className="mt-3 divide-y divide-[#e8e0cd]">
+            <div className="mt-4 divide-y divide-[var(--nw-divider)]">
               {queue.map((item) => (
-                <div key={item.id} className="py-3 first:pt-0">
+                <div key={item.id} className="py-3.5 first:pt-0">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="font-semibold text-[#26211a]">
+                    <div className="font-semibold text-[var(--nw-ink)]">
                       {item.proposedTitleZh}{' '}
-                      <span className="font-normal text-[#756a59]">({item.region})</span>
+                      <span className="font-normal text-[var(--nw-ink-muted)]">({item.region})</span>
                     </div>
                     <span
-                      className={`nw-mono rounded px-1.5 py-0.5 text-[12px] font-semibold ${
-                        item.status === 'verified'
-                          ? 'bg-[#eef8f6] text-[#186a60]'
-                          : item.status === 'rejected'
-                            ? 'bg-[#fdf2f2] text-[#b92b27]'
-                            : 'bg-[#fef7ed] text-[#b35309]'
-                      }`}
+                      className="nw-mono rounded-md px-2 py-0.5 text-[11px] font-semibold"
+                      style={{
+                        backgroundColor:
+                          item.status === 'verified'
+                            ? 'var(--nw-t2-bg)'
+                            : item.status === 'rejected'
+                              ? 'var(--nw-t5-bg)'
+                              : 'var(--nw-t4-bg)',
+                        color:
+                          item.status === 'verified'
+                            ? 'var(--nw-t2-ink)'
+                            : item.status === 'rejected'
+                              ? 'var(--nw-t5-ink)'
+                              : 'var(--nw-t4-ink)'
+                      }}
                     >
                       {item.status}
                     </span>
                   </div>
-                  <p className="mt-1 text-[13px] text-[#655c4e]">{item.rationale}</p>
-                  <div className="mt-1.5 flex items-center justify-between text-[13px] text-[#756a59]">
+                  <p className="mt-1 text-xs leading-relaxed text-[var(--nw-ink-muted)]">
+                    {item.rationale}
+                  </p>
+                  <div className="mt-2 flex items-center justify-between text-xs text-[var(--nw-ink-subtle)]">
                     <a
                       href={item.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[#1c5c40] hover:underline"
+                      className="inline-flex items-center gap-1 font-medium text-[var(--nw-accent)] hover:underline"
                     >
-                      <span className="truncate max-w-[220px]">{item.sourceTitle}</span>
+                      <span className="truncate max-w-[200px]">{item.sourceTitle}</span>
                       <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
                     </a>
                     <span className="nw-mono">{item.createdAt.slice(0, 10)}</span>

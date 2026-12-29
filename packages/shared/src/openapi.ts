@@ -21,7 +21,7 @@ export function buildOpenApiSpec(baseUrl: string, datasetVersion: string): Recor
         'Public, verifiable bilingual API tracking occupational AI displacement, human irreplaceability, multi-source provenance citations, open community submissions, and reverse subscriptions (RSS/Atom/JSON Feed/Webhooks).',
       license: {
         name: 'MIT',
-        url: 'https://github.com/nxwvlab/nxwvlab.github.io/blob/main/LICENSE'
+        url: 'https://github.com/nxwvlab/nextwave/blob/main/LICENSE'
       }
     },
     servers: [{ url: cleanBase, description: 'nextwave API endpoint' }],

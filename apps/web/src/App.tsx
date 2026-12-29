@@ -1,11 +1,12 @@
 /**
- * App (SRP: root coordinator composing the wayfinding shell, explorer workbench, drawers, and secondary tabs).
- * Depends on: hooks/useWorkbenchUrlState.ts, api/client.ts, i18n/messages.ts, components/*.
+ * App (SRP: root coordinator composing the studio header, hero spotlight, horizontal filter command bar,
+ * occupation ledger & sector bento views, native <dialog> command palette/inspector/compare overlays, and secondary tabs).
+ * Depends on: hooks/useWorkbenchUrlState.ts, hooks/useColorScheme.ts, api/ClientContext.tsx, i18n/messages.ts, components/*.
  * Excludes: dataset parsing and low-level HTTP serialization.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Scale } from 'lucide-react';
+import { Scale, X } from 'lucide-react';
 import type {
   ChangelogEntry,
   CommunitySubmissionRecord,
@@ -18,34 +19,39 @@ import type {
 import type { ApiRuntimeMode } from './api/client.js';
 import { useNextwaveClient } from './api/ClientContext.js';
 import { ApiPortalView } from './components/ApiPortalView.js';
+import { CommandPalette } from './components/CommandPalette.js';
 import { CompareDrawer } from './components/CompareDrawer.js';
 import { EvidenceDrawer } from './components/EvidenceDrawer.js';
-import { LiveSyncRibbon } from './components/LiveSyncRibbon.js';
+import { FilterCommandBar } from './components/FilterCommandBar.js';
+import { HeroSpotlight } from './components/HeroSpotlight.js';
 import { OccupationLedgerTable } from './components/OccupationLedgerTable.js';
 import { SourcesChangelogView } from './components/SourcesChangelogView.js';
-import { SpectrumDistributionBar } from './components/SpectrumDistributionBar.js';
 import { SpectrumMatrixView } from './components/SpectrumMatrixView.js';
 import { SubmitEvidenceView } from './components/SubmitEvidenceView.js';
 import { SubscribeHubView } from './components/SubscribeHubView.js';
-import { TaxonomyRail } from './components/TaxonomyRail.js';
 import { TopWayfindingBar } from './components/TopWayfindingBar.js';
-import { useWorkbenchUrlState } from './hooks/useWorkbenchUrlState.js';
+import { useColorScheme } from './hooks/useColorScheme.js';
+import { useWorkbenchUrlState, type ExplorerDisplayMode } from './hooks/useWorkbenchUrlState.js';
 import { MESSAGES } from './i18n/messages.js';
+import { getDisplayTitle } from './lib/formatOccupationTitle.js';
 
 export function App() {
   const client = useNextwaveClient();
   const { state, setTab, setDisplayMode, setSelectedSlug, patchQuery, resetFilters } =
     useWorkbenchUrlState();
+  const { toggle: toggleColorScheme } = useColorScheme();
 
   const [locale, setLocale] = useState<Locale>('en');
   const [runtimeMode, setRuntimeMode] = useState<ApiRuntimeMode>('static_snapshot');
   const [summary, setSummary] = useState<DatasetSummary | null>(null);
   const [changelog, setChangelog] = useState<ChangelogEntry[]>([]);
-  const [mobileRailOpen, setMobileRailOpen] = useState(false);
-  const [desktopRailCollapsed, setDesktopRailCollapsed] = useState(false);
 
   const [items, setItems] = useState<OccupationRecord[]>([]);
   const [matrixItems, setMatrixItems] = useState<OccupationRecord[]>([]);
+  const [paletteIndex, setPaletteIndex] = useState<OccupationRecord[]>([]);
+  const [loadingPaletteIndex, setLoadingPaletteIndex] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
   const [totalMatched, setTotalMatched] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [loadingList, setLoadingList] = useState(true);
@@ -60,26 +66,51 @@ export function App() {
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const messages = MESSAGES[locale];
+  const zh = locale === 'zh-CN';
 
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  // Global keyboard ergonomics: "/" or Cmd/Ctrl+K focuses search
+  // Global keyboard shortcuts: Cmd/Ctrl+K opens Command Palette; "/" focuses Spotlight search
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((open) => !open);
+        return;
+      }
       const target = e.target as HTMLElement | null;
       const inField =
         target &&
         (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT');
-      if ((e.key === '/' && !inField) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+      if (e.key === '/' && !inField && !paletteOpen) {
         e.preventDefault();
-        searchInputRef.current?.focus();
+        if (state.tab !== 'explorer') setTab('explorer');
+        window.setTimeout(() => searchInputRef.current?.focus(), 20);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [paletteOpen, setTab, state.tab]);
+
+  // Lazy-load full occupation index when Command Palette opens
+  useEffect(() => {
+    if (!paletteOpen || paletteIndex.length > 0) return;
+    let active = true;
+    setLoadingPaletteIndex(true);
+    client
+      .getAllForMatrix({})
+      .then((all) => {
+        if (active) setPaletteIndex(all);
+      })
+      .finally(() => {
+        if (active) setLoadingPaletteIndex(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [paletteOpen, paletteIndex.length, client]);
 
   // Bootstrap summary + changelog + runtime mode detection
   useEffect(() => {
@@ -187,96 +218,65 @@ export function App() {
     [patchQuery, setDisplayMode]
   );
 
-  const activeFilterCount = [
-    state.query.q?.trim() ? 1 : 0,
-    state.query.region && state.query.region !== 'ALL' ? 1 : 0,
-    state.query.sector && state.query.sector !== 'ALL' ? 1 : 0,
-    state.query.tier && state.query.tier !== 'ALL' ? 1 : 0,
-    state.query.barrier && state.query.barrier !== 'ALL' ? 1 : 0,
-    state.query.onlyMultiSource ? 1 : 0,
-    state.query.onlyUnverified ? 1 : 0
-  ].reduce((a, b) => a + b, 0);
+  const handlePaletteFilter = useCallback(
+    (patch: {
+      tier?: ExposureTierId | 'ALL';
+      onlyMultiSource?: boolean;
+      onlyUnverified?: boolean;
+      displayMode?: ExplorerDisplayMode;
+    }) => {
+      setTab('explorer');
+      if (patch.displayMode) setDisplayMode(patch.displayMode);
+      patchQuery({
+        tier: patch.tier ?? 'ALL',
+        onlyMultiSource: patch.onlyMultiSource ?? false,
+        onlyUnverified: patch.onlyUnverified ?? false,
+        page: 1
+      });
+    },
+    [patchQuery, setDisplayMode, setTab]
+  );
 
   return (
-    <div className="min-h-screen bg-[#faf7f0] text-[#26211a]">
+    <div className="flex min-h-screen flex-col bg-[var(--nw-bg)] text-[var(--nw-ink)]">
       <TopWayfindingBar
         activeTab={state.tab}
         onSelectTab={setTab}
-        searchValue={state.query.q ?? ''}
-        onSearchChange={(q) => patchQuery({ q })}
-        searchInputRef={searchInputRef}
+        onOpenPalette={() => setPaletteOpen(true)}
         locale={locale}
         onToggleLocale={() => setLocale((l) => (l === 'zh-CN' ? 'en' : 'zh-CN'))}
+        onToggleTheme={toggleColorScheme}
         runtimeMode={runtimeMode}
         datasetVersion={summary?.version ?? '2026'}
-        onToggleMobileFilters={() => setMobileRailOpen((o) => !o)}
-        activeFilterCount={activeFilterCount}
         messages={messages}
       />
 
       {state.tab === 'explorer' && (
-        <section className="mx-auto max-w-[1400px] px-4 pt-12 pb-4 sm:px-6 sm:pt-16">
-          <h1 className="nw-serif max-w-3xl text-3xl leading-tight text-[#26211a] sm:text-4xl">
-            {messages.intro.headline}
-          </h1>
-          <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-[#4d463b]">
-            {messages.intro.lede}
-          </p>
-          {summary && (
-            <p className="nw-tabular mt-6 text-sm text-[#655c4e]">
-              {messages.intro.latestPrefix}{locale === 'zh-CN' ? '：' : ': '}
-              <strong className="font-semibold text-[#26211a]">
-                {summary.totalOccupations.toLocaleString()}
-              </strong>{' '}
-              {messages.intro.latestOccupations} ·{' '}
-              <strong className="font-semibold text-[#26211a]">{summary.sources.length}</strong>{' '}
-              {messages.intro.latestSources} · {messages.intro.latestVersion}{' '}
-              <span className="nw-mono text-[13px]">{summary.version}</span>
-              {summary.generatedAt ? ` · ${summary.generatedAt.slice(0, 10)}` : ''}
-            </p>
-          )}
-          <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#655c4e]">
-            {messages.intro.howToRead}
-          </p>
-          <p className="mt-8 text-sm font-semibold text-[#1c5c40]">{messages.intro.browseCta} ↓</p>
-        </section>
-      )}
-
-      {state.tab === 'explorer' && (
-        <div className="mx-auto flex max-w-[1500px] items-stretch border-t border-[#e2dac7]">
-          <TaxonomyRail
-            query={state.query}
+        <>
+          <HeroSpotlight
             summary={summary}
-            onPatchQuery={patchQuery}
-            onReset={resetFilters}
+            searchValue={state.query.q ?? ''}
+            onSearchChange={(q) => patchQuery({ q })}
+            searchInputRef={searchInputRef}
+            onOpenPalette={() => setPaletteOpen(true)}
+            activeTier={state.query.tier}
+            onToggleTier={(tier) => patchQuery({ tier })}
             locale={locale}
             messages={messages}
-            desktopCollapsed={desktopRailCollapsed}
-            mobileOpen={mobileRailOpen}
-            onCloseMobile={() => setMobileRailOpen(false)}
           />
 
-          <main className="min-w-0 flex-1">
-            <SpectrumDistributionBar
+          <main className="mx-auto w-full max-w-[1360px] flex-1 space-y-4 px-4 py-6 sm:px-6">
+            <FilterCommandBar
+              query={state.query}
               summary={summary}
               totalMatched={totalMatched}
-              activeTier={state.query.tier}
-              onToggleTier={(tier) => patchQuery({ tier })}
               displayMode={state.displayMode}
-              onChangeDisplayMode={setDisplayMode}
-              sortBy={state.query.sortBy}
-              onChangeSort={(sortBy) => patchQuery({ sortBy })}
-              railCollapsed={desktopRailCollapsed}
-              onToggleRailCollapsed={() => setDesktopRailCollapsed((c) => !c)}
-              locale={locale}
-              messages={messages}
-            />
-
-            <LiveSyncRibbon
-              query={state.query}
               runtimeMode={runtimeMode}
-              locale={locale}
+              onPatchQuery={patchQuery}
+              onReset={resetFilters}
+              onChangeDisplayMode={setDisplayMode}
               onJumpSubscribe={() => setTab('subscribe')}
+              locale={locale}
               messages={messages}
             />
 
@@ -286,6 +286,7 @@ export function App() {
                 loading={loadingList}
                 page={state.query.page ?? 1}
                 totalPages={totalPages}
+                totalMatched={totalMatched}
                 sortBy={state.query.sortBy ?? 'score_desc'}
                 selectedSlug={state.selectedSlug}
                 compareSlugs={compareSlugs}
@@ -308,11 +309,11 @@ export function App() {
               />
             )}
           </main>
-        </div>
+        </>
       )}
 
       {state.tab === 'submit' && (
-        <main>
+        <main className="flex-1">
           <SubmitEvidenceView
             prefillOccupation={submitPrefill}
             runtimeMode={runtimeMode}
@@ -323,7 +324,7 @@ export function App() {
       )}
 
       {state.tab === 'subscribe' && (
-        <main>
+        <main className="flex-1">
           <SubscribeHubView
             activeQuery={state.query}
             runtimeMode={runtimeMode}
@@ -334,13 +335,13 @@ export function App() {
       )}
 
       {state.tab === 'api' && (
-        <main>
+        <main className="flex-1">
           <ApiPortalView runtimeMode={runtimeMode} summary={summary} messages={messages} />
         </main>
       )}
 
       {state.tab === 'sources' && (
-        <main>
+        <main className="flex-1">
           <SourcesChangelogView
             summary={summary}
             changelog={changelog}
@@ -350,45 +351,129 @@ export function App() {
         </main>
       )}
 
-      <footer className="mx-auto max-w-[1400px] px-4 pt-14 pb-10 sm:px-6">
-        <div className="border-t border-[#e2dac7] pt-6">
-          <p className="nw-serif text-lg lowercase">nextwave</p>
-          <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[#655c4e]">
-            {messages.intro.footerNote}
-          </p>
+      {/* Clean studio footer */}
+      <footer className="mt-12 border-t border-[var(--nw-border)] bg-[var(--nw-surface)]/50">
+        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-4 py-7 text-xs text-[var(--nw-ink-muted)] sm:px-6">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-2">
+              <img
+                src={`${import.meta.env.BASE_URL}logo.svg`}
+                width={20}
+                height={20}
+                alt="nextwave logo"
+                className="h-5 w-5 rounded-[5px]"
+              />
+              <span className="nw-display text-sm text-[var(--nw-ink)] lowercase">nextwave</span>
+              <span aria-hidden="true" className="text-[var(--nw-border-strong)]">·</span>
+              <a
+                href="https://github.com/nxwvlab"
+                target="_blank"
+                rel="noreferrer"
+                className="nw-mono hover:text-[var(--nw-ink)] hover:underline"
+              >
+                nxwvlab
+              </a>
+            </div>
+            <p className="mt-2 leading-relaxed">{messages.intro.footerNote}</p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 font-medium">
+            <a
+              href="https://github.com/nxwvlab/nextwave"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[var(--nw-ink)] hover:underline"
+            >
+              GitHub
+            </a>
+            <button
+              type="button"
+              onClick={() => setTab('api')}
+              className="hover:text-[var(--nw-ink)] hover:underline"
+            >
+              Open API
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('subscribe')}
+              className="hover:text-[var(--nw-ink)] hover:underline"
+            >
+              RSS / Webhooks
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('sources')}
+              className="hover:text-[var(--nw-ink)] hover:underline"
+            >
+              {messages.nav.sources}
+            </button>
+          </div>
         </div>
       </footer>
 
-      {/* Floating compare tray */}
+      {/* Floating Compare Dock */}
       {compareList.length > 0 && (
-        <div className="fixed right-4 bottom-4 left-4 z-30 mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 rounded-full bg-[#26211a] px-5 py-3 text-sm text-[#faf7f0] shadow-xl">
-          <div className="flex items-center gap-2">
-            <Scale className="h-4 w-4 text-[#c9bda0]" strokeWidth={1.75} />
-            <span className="font-semibold">
-              {messages.workbench.compareTrayLabel} ({compareList.length}/4):
+        <div className="fixed right-4 bottom-4 left-4 z-30 mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/12 bg-[var(--nw-dock-bg)] px-4 py-3 text-xs text-[var(--nw-dock-ink)] shadow-2xl">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center gap-1.5 pr-1 font-semibold text-white">
+              <Scale className="h-4 w-4 text-[#60a5fa]" strokeWidth={1.8} />
+              <span>
+                {messages.workbench.compareTrayLabel} ({compareList.length}/4)
+              </span>
             </span>
-            <span className="truncate max-w-[260px] text-[#ddd2ba]">
-              {compareList.map((o) => (locale === 'zh-CN' ? o.titleZh : o.titleEn)).join(' · ')}
-            </span>
+            {compareList.map((o) => (
+              <span
+                key={o.slug}
+                className="inline-flex max-w-[160px] items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-[11.5px] text-white/90"
+              >
+                <span className="truncate">{getDisplayTitle(o, locale)}</span>
+                <button
+                  type="button"
+                  onClick={() => handleToggleCompare(o)}
+                  className="text-white/60 hover:text-white"
+                  aria-label={`Remove ${getDisplayTitle(o, locale)}`}
+                >
+                  <X className="h-3 w-3" strokeWidth={2} />
+                </button>
+              </span>
+            ))}
           </div>
-          <div className="flex items-center gap-2">
+
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setCompareMap({})}
-              className="rounded-full px-3 py-1.5 text-[#ddd2ba] hover:bg-[#3b352b] hover:text-white"
+              className="rounded-xl px-3 py-1.5 font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white"
             >
               {messages.workbench.compareClear}
             </button>
             <button
               type="button"
               onClick={() => setCompareOpen(true)}
-              className="rounded-full bg-[#faf7f0] px-4 py-1.5 font-semibold text-[#26211a] hover:bg-white"
+              className="rounded-xl bg-[#2563eb] px-3.5 py-1.5 font-semibold text-white transition-colors hover:bg-[#3b82f6]"
             >
               {messages.workbench.compareOpen}
             </button>
           </div>
         </div>
       )}
+
+      {/* Top-layer native <dialog> overlays */}
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        allOccupations={paletteIndex}
+        loadingIndex={loadingPaletteIndex}
+        locale={locale}
+        onSelectOccupation={(slug) => {
+          setTab('explorer');
+          setSelectedSlug(slug);
+        }}
+        onJumpTab={setTab}
+        onJumpFilter={handlePaletteFilter}
+        onToggleTheme={toggleColorScheme}
+        onToggleLocale={() => setLocale((l) => (l === 'zh-CN' ? 'en' : 'zh-CN'))}
+      />
 
       <EvidenceDrawer
         occupation={activeOccupation}
