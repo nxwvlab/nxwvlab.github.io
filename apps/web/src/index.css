@@ -53,7 +53,8 @@
   }
 
   --nw-font-sans: "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont,
-    "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    "PingFang SC", "Noto Sans SC", "PingFang TC", "Noto Sans TC", "Hiragino Sans",
+    "Yu Gothic", "Apple SD Gothic Neo", "Malgun Gothic", "Microsoft YaHei", sans-serif;
   --nw-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Light values (base defaults + fallback for pre-light-dark browsers) */
@@ -397,12 +398,6 @@
     caret-color: var(--nw-accent);
   }
 
-  :lang(zh-CN) body,
-  body:lang(zh-CN) {
-    line-height: 1.65;
-    letter-spacing: 0;
-  }
-
   ::selection {
     background-color: var(--nw-selection-bg);
     color: var(--nw-selection-ink);
@@ -455,29 +450,144 @@
 .nw-display {
   font-family: var(--nw-font-sans);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-:lang(zh-CN) .nw-display {
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
+.nw-header-bar {
+  contain: layout style;
 }
 
-:lang(zh-CN) .nw-hero-title {
-  font-size: 1.75rem;
+/* Language switcher top-layer popover menu (modern Popover + CSS Anchor Positioning + focusgroup) */
+.nw-lang-popover {
+  padding: 0;
+  border: 1px solid var(--nw-border-strong);
+  border-radius: 12px;
+  background-color: var(--nw-surface-elevated);
+  color: var(--nw-ink);
+  box-shadow: 0 18px 44px -14px rgb(0 0 0 / 0.28), 0 2px 6px rgb(0 0 0 / 0.08);
+  min-inline-size: 196px;
+  overflow: hidden;
 }
 
-@media (min-width: 640px) {
-  :lang(zh-CN) .nw-hero-title {
-    font-size: 2.125rem;
+@supports (position-area: block-end) {
+  .nw-lang-popover {
+    inset: auto;
+    margin: 0;
+    margin-block-start: 6px;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
   }
 }
 
-@media (min-width: 1024px) {
-  :lang(zh-CN) .nw-hero-title {
-    font-size: 2.375rem;
+@supports not (position-area: block-end) {
+  .nw-lang-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    z-index: 60;
   }
+}
+
+@supports not selector(:popover-open) {
+  .nw-lang-popover[data-fallback-open="false"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nw-lang-popover {
+    opacity: 0;
+    transition: opacity, translate, display, overlay;
+    transition-duration: 0.15s;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-behavior: allow-discrete;
+  }
+
+  @supports selector(:popover-open) {
+    .nw-lang-popover {
+      translate: 0 -0.25rem;
+    }
+
+    .nw-lang-popover:popover-open {
+      opacity: 1;
+      translate: 0 0;
+      transition-duration: 0.1s;
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 -0.25rem;
+      }
+    }
+  }
+}
+
+.nw-lang-menu {
+  --menu-icon-size: 1.15rem;
+  padding: 0.35rem;
+}
+
+.nw-lang-menu [role="group"] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nw-lang-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--nw-ink-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.nw-lang-item::before {
+  content: "";
+  flex: none;
+  inline-size: var(--menu-icon-size);
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--nw-accent);
+}
+
+.nw-lang-item[aria-checked="true"] {
+  background-color: var(--nw-accent-soft);
+  color: var(--nw-ink);
+}
+
+.nw-lang-item[aria-checked="true"]::before {
+  content: "✓" / "";
+}
+
+.nw-lang-item:hover,
+.nw-lang-item:focus-visible {
+  background-color: var(--nw-surface-hover);
+  color: var(--nw-ink);
+}
+
+.nw-lang-item[aria-checked="true"]:hover,
+.nw-lang-item[aria-checked="true"]:focus-visible {
+  background-color: var(--nw-accent-soft);
+}
+
+.nw-lang-item:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.nw-lang-menu .hint {
+  margin-inline-start: auto;
+  font-size: 0.6875rem;
+  color: var(--nw-ink-subtle);
 }
 
 .nw-mono {

@@ -1,13 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  BARRIER_TAGS,
   classifyExposureTier,
   computeConsensusFromCitations,
+  EXPOSURE_TIERS,
+  filterAllOccupations,
+  getBarrierLabel,
+  getSectorCopy,
+  getTierCopy,
   isSafePublicHttpUrl,
+  isSupportedLocale,
+  LOCALE_REGISTRY,
   normalizeMicrosoftApplicability,
   normalizeOpenAiExposure,
   parseOccupationQueryParams,
   reconcileVerifiedSubmission,
+  SECTORS,
+  SUPPORTED_LOCALES,
   validateCommunitySubmission,
   validateWebhookSubscription,
   buildRssXml,
@@ -185,4 +195,72 @@ test('parseOccupationQueryParams handles NaN/malformed params safely and reconci
   assert.equal(first.citations.length, 1);
   assert.equal(second.citations.length, 1);
   assert.equal(second.metrics.consensusScore, 5.0);
+});
+
+test('all 8 supported locales have complete taxonomy labels and localized search/sort support', () => {
+  assert.equal(SUPPORTED_LOCALES.length, 8);
+  assert.equal(LOCALE_REGISTRY.length, 8);
+  for (const loc of SUPPORTED_LOCALES) {
+    assert.equal(isSupportedLocale(loc), true);
+    for (const tier of EXPOSURE_TIERS) {
+      const copy = getTierCopy(tier.id, loc);
+      assert.ok(copy.label.length > 0 && copy.compactLabel.length > 0 && copy.description.length > 0);
+    }
+    for (const sec of SECTORS) {
+      const copy = getSectorCopy(sec.id, loc);
+      assert.ok(copy.label.length > 0 && copy.shortLabel.length > 0);
+    }
+    for (const bar of BARRIER_TAGS) {
+      assert.ok(getBarrierLabel(bar.id, loc).length > 0);
+    }
+  }
+  assert.equal(isSupportedLocale('xx'), false);
+
+  const sample = [
+    {
+      slug: 'us-software-developers',
+      code: '15-1252',
+      classificationSystem: 'US-BLS',
+      region: 'US',
+      titleZh: '软件开发工程师',
+      titleEn: 'Software Developers',
+      sectorId: 'software-data-ai',
+      subCategoryZh: '计算机与信息技术',
+      subCategoryEn: 'computer and information technology',
+      tier: 'core-displaced',
+      verificationStatus: 'verified',
+      barrierTags: ['digital-symbolic'],
+      summaryZh: null,
+      summaryEn: null,
+      officialUrl: null,
+      metrics: {
+        consensusScore: 8.5,
+        scoreMin: 8.5,
+        scoreMax: 8.5,
+        empiricalApplicability: null,
+        humanExpertExposure: null,
+        employmentCount: null,
+        employmentGroupEstimate: null,
+        employmentGroupLabel: null,
+        medianPayUsd: null,
+        outlookPct: null,
+        entryEducation: null,
+        verifiedLayoffCount: null
+      },
+      citations: [],
+      missingFields: [],
+      updatedAt: '2026-12-29T00:00:00Z'
+    }
+  ];
+
+  const foundJa = filterAllOccupations(
+    sample,
+    { q: 'ソフトウェア', sortBy: 'title_asc' },
+    {
+      locale: 'ja',
+      getSearchText: () => 'ソフトウェア開発者',
+      getSortTitle: () => 'ソフトウェア開発者'
+    }
+  );
+  assert.equal(foundJa.length, 1);
 });

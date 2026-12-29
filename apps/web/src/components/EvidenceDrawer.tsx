@@ -1,7 +1,7 @@
 /**
  * EvidenceDrawer (SRP: native <dialog> right-anchored provenance inspector detailing
- * multi-source citations, normalized score gauges, official metrics, and explicit unverified gaps).
- * Depends on: hooks/useTopLayerDialog.ts, @nextwave/shared, TierBadge, lucide-react, i18n/messages.ts.
+ * fully localized multi-source citations, normalized score gauges, official metrics, and explicit unverified gaps).
+ * Depends on: hooks/useTopLayerDialog.ts, @nextwave/shared, i18n/dataLocalization.ts, TierBadge, lucide-react, i18n/messages.ts.
  * Excludes: direct form submission logic.
  */
 
@@ -17,15 +17,24 @@ import {
   X
 } from 'lucide-react';
 import {
-  BARRIER_MAP,
+  getBarrierLabel,
+  getSectorCopy,
   SECTOR_MAP,
   type CommunitySubmissionRecord,
   type Locale,
+  type LocaleDataPack,
   type OccupationRecord
 } from '@nextwave/shared';
 import { useTopLayerDialog } from '../hooks/useTopLayerDialog.js';
+import {
+  getLocalizedCitation,
+  getLocalizedEducation,
+  getLocalizedGroupLabel,
+  getLocalizedSecondaryTitle,
+  getLocalizedSummary,
+  getLocalizedTitle
+} from '../i18n/dataLocalization.js';
 import type { UiMessages } from '../i18n/messages.js';
-import { getDisplayTitle, getSecondaryTitle } from '../lib/formatOccupationTitle.js';
 import { ConsensusWhisker, getTierCssVars, TierBadge } from './TierBadge.js';
 
 interface EvidenceDrawerProps {
@@ -38,6 +47,7 @@ interface EvidenceDrawerProps {
   onToggleCompare: (occ: OccupationRecord) => void;
   onSubmitForRole: (occ: OccupationRecord) => void;
   locale: Locale;
+  localePack: LocaleDataPack | null;
   messages: UiMessages;
 }
 
@@ -51,11 +61,11 @@ export function EvidenceDrawer({
   onToggleCompare,
   onSubmitForRole,
   locale,
+  localePack,
   messages
 }: EvidenceDrawerProps) {
   const { dialogRef, requestAnimatedClose } = useTopLayerDialog(Boolean(occupation), onClose);
   const [copiedLink, setCopiedLink] = useState(false);
-  const zh = locale === 'zh-CN';
 
   const handleCopyPermalink = async () => {
     if (!occupation || typeof window === 'undefined') return;
@@ -74,23 +84,30 @@ export function EvidenceDrawer({
   const m = occupation?.metrics;
   const tierTokens = occupation ? getTierCssVars(occupation.tier) : null;
 
+  const localizedCitations = occupation
+    ? occupation.citations.map((cite) => ({
+        raw: cite,
+        loc: getLocalizedCitation(cite, occupation, locale, localePack)
+      }))
+    : [];
+
   const metricRows: Array<{ label: string; value: string | null; note?: string }> = m
     ? [
         {
           label: messages.drawer.employmentDirect,
-          value: m.employmentCount !== null ? m.employmentCount.toLocaleString() : null
+          value: m.employmentCount !== null ? m.employmentCount.toLocaleString(locale) : null
         },
         {
           label: messages.drawer.employmentGroup,
           value:
             m.employmentGroupEstimate !== null
-              ? `~${m.employmentGroupEstimate.toLocaleString()}`
+              ? `~${m.employmentGroupEstimate.toLocaleString(locale)}`
               : null,
-          note: m.employmentGroupLabel ?? undefined
+          note: getLocalizedGroupLabel(m.employmentGroupLabel, locale, localePack)
         },
         {
           label: messages.drawer.medianPay,
-          value: m.medianPayUsd !== null ? `$${m.medianPayUsd.toLocaleString()}` : null
+          value: m.medianPayUsd !== null ? `$${m.medianPayUsd.toLocaleString(locale)}` : null
         },
         {
           label: messages.drawer.outlook,
@@ -98,7 +115,7 @@ export function EvidenceDrawer({
         },
         {
           label: messages.drawer.education,
-          value: m.entryEducation
+          value: getLocalizedEducation(m.entryEducation, localePack)
         },
         {
           label: messages.drawer.empiricalUsage,
@@ -116,20 +133,23 @@ export function EvidenceDrawer({
         },
         {
           label: messages.drawer.verifiedLayoffs,
-          value: m.verifiedLayoffCount !== null ? m.verifiedLayoffCount.toLocaleString() : null
+          value: m.verifiedLayoffCount !== null ? m.verifiedLayoffCount.toLocaleString(locale) : null
         }
       ]
     : [];
 
-  const summaryText = occupation
-    ? zh
-      ? occupation.summaryZh || occupation.summaryEn
-      : occupation.summaryEn || occupation.summaryZh
-    : null;
+  const summaryText = occupation ? getLocalizedSummary(occupation, locale, localePack) : null;
+  const firstCitationExcerpt = localizedCitations[0]?.loc.excerpt;
   const isDuplicateOfFirstCitation =
     Boolean(summaryText) &&
-    Boolean(occupation?.citations[0]?.excerpt) &&
-    summaryText?.trim() === occupation?.citations[0]?.excerpt?.trim();
+    Boolean(firstCitationExcerpt) &&
+    summaryText?.trim() === firstCitationExcerpt?.trim();
+
+  const statusLabel = (status: CommunitySubmissionRecord['status']): string => {
+    if (status === 'verified') return messages.drawer.statusVerified;
+    if (status === 'rejected') return messages.drawer.statusRejected;
+    return messages.drawer.statusPending;
+  };
 
   return (
     <dialog
@@ -147,11 +167,11 @@ export function EvidenceDrawer({
                 id="nw-evidence-title"
                 className="nw-display text-xl leading-snug text-[var(--nw-ink)] sm:text-2xl"
               >
-                {getDisplayTitle(occupation, locale)}
+                {getLocalizedTitle(occupation, locale, localePack)}
               </h1>
-              {getSecondaryTitle(occupation, locale) && (
+              {getLocalizedSecondaryTitle(occupation, locale, localePack) && (
                 <p className="mt-1 text-sm text-[var(--nw-ink-muted)]">
-                  {getSecondaryTitle(occupation, locale)}
+                  {getLocalizedSecondaryTitle(occupation, locale, localePack)}
                 </p>
               )}
               <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs">
@@ -160,7 +180,7 @@ export function EvidenceDrawer({
                 </span>
                 <span className="rounded-md border border-[var(--nw-border)] bg-[var(--nw-surface)] px-2 py-0.5 text-[var(--nw-ink-muted)]">
                   <span className="nw-mono font-medium">{sector.code}</span>{' '}
-                  {zh ? sector.label.zh : sector.label.en}
+                  {getSectorCopy(occupation.sectorId, locale).label}
                 </span>
               </div>
             </div>
@@ -200,7 +220,7 @@ export function EvidenceDrawer({
                 className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-[var(--nw-accent-border)] bg-[var(--nw-accent-soft)] px-3 font-semibold text-[var(--nw-accent)] transition-opacity hover:opacity-85"
               >
                 <PlusCircle className="h-3.5 w-3.5" strokeWidth={1.8} />
-                <span>{zh ? '提交证据' : 'Submit evidence'}</span>
+                <span>{messages.drawer.submitEvidenceShort}</span>
               </button>
 
               <button
@@ -213,7 +233,7 @@ export function EvidenceDrawer({
                 ) : (
                   <Link2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                 )}
-                <span>{copiedLink ? messages.workbench.copied : zh ? '复制链接' : 'Share'}</span>
+                <span>{copiedLink ? messages.workbench.copied : messages.drawer.shareLink}</span>
               </button>
             </div>
 
@@ -254,6 +274,7 @@ export function EvidenceDrawer({
                     scoreMax={occupation.metrics.scoreMax}
                     tierId={occupation.tier}
                     citationCount={occupation.citations.length}
+                    messages={messages}
                   />
                   <div className="flex flex-wrap gap-1.5">
                     {occupation.barrierTags.map((id) => (
@@ -261,7 +282,7 @@ export function EvidenceDrawer({
                         key={id}
                         className="rounded-md border border-[var(--nw-border)] bg-[var(--nw-surface)] px-2 py-0.5 text-xs text-[var(--nw-ink-secondary)]"
                       >
-                        {zh ? BARRIER_MAP[id].label.zh : BARRIER_MAP[id].label.en}
+                        {getBarrierLabel(id, locale)}
                       </span>
                     ))}
                   </div>
@@ -287,9 +308,9 @@ export function EvidenceDrawer({
                     <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--nw-ink-secondary)]">
                       {messages.drawer.unverifiedExplain}
                     </p>
-                    {(occupation.summaryZh || occupation.summaryEn) && (
+                    {summaryText && (
                       <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--nw-ink-muted)]">
-                        {zh ? occupation.summaryZh : occupation.summaryEn}
+                        {summaryText}
                       </p>
                     )}
                     <button
@@ -315,17 +336,17 @@ export function EvidenceDrawer({
                   {messages.drawer.citationsHeading}
                 </h2>
                 <span className="nw-mono rounded-full bg-[var(--nw-surface-muted)] px-2 py-0.5 text-xs font-semibold text-[var(--nw-ink-muted)]">
-                  {occupation.citations.length}
+                  {localizedCitations.length}
                 </span>
               </div>
 
-              {occupation.citations.length === 0 ? (
+              {localizedCitations.length === 0 ? (
                 <p className="rounded-xl border border-dashed border-[var(--nw-border-strong)] p-4 text-xs text-[var(--nw-ink-muted)]">
                   {messages.drawer.noCitations}
                 </p>
               ) : (
                 <div className="space-y-3">
-                  {occupation.citations.map((cite, index) => (
+                  {localizedCitations.map(({ raw: cite, loc }, index) => (
                     <div
                       key={`${cite.sourceId}-${index}`}
                       className="rounded-2xl border border-[var(--nw-border)] bg-[var(--nw-surface)] p-4"
@@ -337,10 +358,10 @@ export function EvidenceDrawer({
                               className="h-4 w-4 shrink-0 text-[var(--nw-t2-ink)]"
                               strokeWidth={1.85}
                             />
-                            <span>{cite.sourceName}</span>
+                            <span>{loc.sourceName}</span>
                           </div>
                           <div className="mt-0.5 text-xs text-[var(--nw-ink-muted)]">
-                            {cite.metricName}
+                            {loc.metricName}
                           </div>
                         </div>
                         <a
@@ -357,7 +378,7 @@ export function EvidenceDrawer({
                       {/* Normalized score bar */}
                       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
                         <span className="nw-mono rounded-lg bg-[var(--nw-surface-muted)] px-2 py-1 text-[var(--nw-ink-secondary)]">
-                          {messages.drawer.rawScore}: <strong>{cite.rawValue}</strong> ({cite.rawScale})
+                          {messages.drawer.rawScore}: <strong>{cite.rawValue}</strong> ({loc.rawScale})
                         </span>
                         <span
                           className="nw-mono rounded-lg px-2 py-1 font-semibold"
@@ -378,12 +399,12 @@ export function EvidenceDrawer({
                       </div>
 
                       <p className="mt-2 text-xs text-[var(--nw-ink-subtle)]">
-                        {cite.normalizationNote}
+                        {loc.normalizationNote}
                       </p>
 
-                      {cite.excerpt && (
+                      {loc.excerpt && (
                         <p className="mt-2.5 rounded-xl bg-[var(--nw-surface-muted)]/75 p-3 text-xs leading-relaxed text-[var(--nw-ink-secondary)]">
-                          {cite.excerpt}
+                          {loc.excerpt}
                         </p>
                       )}
                     </div>
@@ -462,7 +483,7 @@ export function EvidenceDrawer({
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-semibold text-[var(--nw-ink)]">{sub.sourceTitle}</span>
                         <span className="nw-mono rounded-md bg-[var(--nw-surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--nw-ink-secondary)]">
-                          {sub.status}
+                          {statusLabel(sub.status)}
                         </span>
                       </div>
                       <p className="mt-1 text-xs leading-relaxed text-[var(--nw-ink-muted)]">
@@ -474,7 +495,7 @@ export function EvidenceDrawer({
                         rel="noreferrer"
                         className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--nw-accent)] hover:underline"
                       >
-                        <span className="truncate max-w-[360px]">{sub.sourceUrl}</span>
+                        <span className="max-w-[360px] truncate">{sub.sourceUrl}</span>
                         <ExternalLink className="h-3 w-3 shrink-0" strokeWidth={1.75} />
                       </a>
                     </div>

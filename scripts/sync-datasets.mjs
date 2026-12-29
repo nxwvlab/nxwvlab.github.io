@@ -5,7 +5,7 @@
  * Excludes: per-source parsing logic, Cloudflare mutations, and UI rendering.
  */
 
-import { mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -27,7 +27,9 @@ import { UPSTREAM_INGESTORS } from './lib/ingestors.mjs';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 const GENERATED_DIR = resolve(ROOT, 'data/generated');
+const DATA_I18N_DIR = resolve(ROOT, 'data/i18n');
 const PUBLIC_DATA_DIR = resolve(ROOT, 'apps/web/public/data');
+const PUBLIC_I18N_DIR = resolve(PUBLIC_DATA_DIR, 'i18n');
 
 const SITE_URL = process.env.NEXTWAVE_SITE_URL || DEFAULT_SITE_URL;
 const API_URL = process.env.NEXTWAVE_API_URL || DEFAULT_API_URL;
@@ -109,6 +111,17 @@ async function main() {
 
   await mkdir(GENERATED_DIR, { recursive: true });
   await mkdir(PUBLIC_DATA_DIR, { recursive: true });
+  await mkdir(PUBLIC_I18N_DIR, { recursive: true });
+
+  // Mirror checked-in per-locale translation packs into apps/web/public/data/i18n/
+  try {
+    const i18nFiles = (await readdir(DATA_I18N_DIR)).filter((f) => f.endsWith('.json'));
+    await Promise.all(
+      i18nFiles.map((f) => copyFile(resolve(DATA_I18N_DIR, f), resolve(PUBLIC_I18N_DIR, f)))
+    );
+  } catch {
+    // ignore if data/i18n has not been generated yet
+  }
 
   const occJson = JSON.stringify(occupations);
   const summaryJson = JSON.stringify(summary, null, 2);

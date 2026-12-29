@@ -6,6 +6,9 @@
  * Excludes: file writing and feed serialization.
  */
 
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   classifyExposureTier,
   computeConsensusFromCitations,
@@ -24,6 +27,19 @@ import {
   SOC_PREFIX_ZH
 } from './dictionaries.mjs';
 import { fetchVerifiedText, parseCsv, parseOptionalNumber, slugify } from './io.mjs';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const I18N_DIR = resolve(__dirname, '../../data/i18n');
+
+function loadCachedPack(locale) {
+  const p = resolve(I18N_DIR, `${locale}.json`);
+  if (!existsSync(p)) return null;
+  try {
+    return JSON.parse(readFileSync(p, 'utf8'));
+  } catch {
+    return null;
+  }
+}
 
 function computeMissingFields(metrics, officialUrl) {
   const missing = [];
@@ -210,6 +226,7 @@ const usSocCrosslinkedIngestor = {
       }
     }
 
+    const zhPack = loadCachedPack('zh-CN');
     const occupations = Array.from(bySoc.values()).map((item) => {
       const { consensusScore, scoreMin, scoreMax } = computeConsensusFromCitations(item.citations);
       const metrics = {
@@ -231,10 +248,10 @@ const usSocCrosslinkedIngestor = {
         code: item.code,
         classificationSystem: item.classificationSystem,
         region: 'US',
-        titleZh: item.titleZh,
+        titleZh: zhPack?.titles?.[item.slug] || item.titleZh,
         titleEn: item.titleEn,
         sectorId: item.sectorId,
-        subCategoryZh: item.subCategoryZh,
+        subCategoryZh: zhPack?.usSubCategories?.[item.subCategoryEn] || item.subCategoryZh,
         subCategoryEn: item.subCategoryEn,
         tier: classifyExposureTier(consensusScore),
         verificationStatus: consensusScore !== null ? 'verified' : 'unverified',
@@ -244,7 +261,7 @@ const usSocCrosslinkedIngestor = {
           empiricalApplicability: item.empiricalApplicability,
           isEmerging: false
         }),
-        summaryZh: null,
+        summaryZh: item.summaryEn ? zhPack?.summariesBySlug?.[item.slug] || null : null,
         summaryEn: item.summaryEn,
         officialUrl: item.officialUrl,
         metrics,
@@ -362,6 +379,7 @@ const china2022Ingestor = {
     const rubric = scoresPayload.metadata?.rubric || {};
     const officialUrl = 'https://github.com/Optima-Chat/china-jobs/blob/main/data/occupations_raw.json';
 
+    const enPack = loadCachedPack('en');
     const occupations = (scoresPayload.scores || []).map((entry) => {
       const score = parseOptionalNumber(entry.score);
       const majorName = majorMap[entry.major] || `大类 ${entry.major}`;
@@ -422,16 +440,36 @@ const china2022Ingestor = {
         verifiedLayoffCount: null
       };
 
+      const slug = `cn-${entry.code.toLowerCase()}`;
+      const subCategoryZh =
+        minorName && minorName !== middleName ? `${middleName} / ${minorName}` : middleName;
+      const majorEn = enPack?.cnParts?.[majorName] || majorName;
+      const middleEn = enPack?.cnParts?.[middleName] || middleName;
+      const minorEn = minorName ? enPack?.cnParts?.[minorName] || minorName : '';
+      const subCategoryEn =
+        enPack?.cnParts?.[middleName]
+          ? minorEn && minorEn !== middleEn
+            ? `${middleEn} / ${minorEn}`
+            : middleEn
+          : `GB ${entry.middle} (${middleName})`;
+      const rubricEn = rubricText ? enPack?.cnRubrics?.[rubricText] || null : null;
+      const summaryEn =
+        enPack?.cnParts?.[majorName] || rubricEn
+          ? rubricEn
+            ? `${majorEn} · ${middleEn}. ${rubricEn}`
+            : `${majorEn} · ${middleEn}`
+          : null;
+
       return {
-        slug: `cn-${entry.code.toLowerCase()}`,
+        slug,
         code: entry.code,
         classificationSystem: 'CN-2022',
         region: 'CN',
         titleZh: entry.name,
-        titleEn: `CN-2022 ${entry.code} · ${entry.name}`,
+        titleEn: enPack?.titles?.[slug] || `CN-2022 ${entry.code} · ${entry.name}`,
         sectorId,
-        subCategoryZh: minorName && minorName !== middleName ? `${middleName} / ${minorName}` : middleName,
-        subCategoryEn: `GB ${entry.middle} (${middleName})`,
+        subCategoryZh,
+        subCategoryEn,
         tier: classifyExposureTier(consensusScore),
         verificationStatus: consensusScore !== null ? 'verified' : 'unverified',
         barrierTags: inferBarrierTags({
@@ -441,7 +479,7 @@ const china2022Ingestor = {
           isEmerging: false
         }),
         summaryZh: rubricText ? `${majorName} · ${middleName}。${rubricText}` : `${majorName} · ${middleName}`,
-        summaryEn: null,
+        summaryEn,
         officialUrl,
         metrics,
         citations,

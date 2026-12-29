@@ -1,7 +1,8 @@
 /**
  * App (SRP: root coordinator composing the studio header, hero spotlight, horizontal filter command bar,
- * occupation ledger & sector bento views, native <dialog> command palette/inspector/compare overlays, and secondary tabs).
- * Depends on: hooks/useWorkbenchUrlState.ts, hooks/useColorScheme.ts, api/ClientContext.tsx, i18n/messages.ts, components/*.
+ * occupation ledger & sector bento views, native <dialog> overlays, atomic 8-locale data provider, and secondary tabs).
+ * Depends on: hooks/useWorkbenchUrlState.ts, hooks/useColorScheme.ts, hooks/useLocale.ts,
+ * api/ClientContext.tsx, i18n/messages.ts, i18n/dataLocalization.ts, components/*.
  * Excludes: dataset parsing and low-level HTTP serialization.
  */
 
@@ -12,7 +13,7 @@ import type {
   CommunitySubmissionRecord,
   DatasetSummary,
   ExposureTierId,
-  Locale,
+  OccupationQueryExecutionOptions,
   OccupationRecord,
   SectorId
 } from '@nextwave/shared';
@@ -31,17 +32,22 @@ import { SubmitEvidenceView } from './components/SubmitEvidenceView.js';
 import { SubscribeHubView } from './components/SubscribeHubView.js';
 import { TopWayfindingBar } from './components/TopWayfindingBar.js';
 import { useColorScheme } from './hooks/useColorScheme.js';
+import { useLocale } from './hooks/useLocale.js';
 import { useWorkbenchUrlState, type ExplorerDisplayMode } from './hooks/useWorkbenchUrlState.js';
+import {
+  formatTemplateString,
+  getLocalizedSearchText,
+  getLocalizedTitle
+} from './i18n/dataLocalization.js';
 import { MESSAGES } from './i18n/messages.js';
-import { getDisplayTitle } from './lib/formatOccupationTitle.js';
 
 export function App() {
   const client = useNextwaveClient();
   const { state, setTab, setDisplayMode, setSelectedSlug, patchQuery, resetFilters } =
     useWorkbenchUrlState();
   const { toggle: toggleColorScheme } = useColorScheme();
+  const { locale, localePack, pendingLocale, selectLocale } = useLocale();
 
-  const [locale, setLocale] = useState<Locale>('en');
   const [runtimeMode, setRuntimeMode] = useState<ApiRuntimeMode>('static_snapshot');
   const [summary, setSummary] = useState<DatasetSummary | null>(null);
   const [changelog, setChangelog] = useState<ChangelogEntry[]>([]);
@@ -66,11 +72,15 @@ export function App() {
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const messages = MESSAGES[locale];
-  const zh = locale === 'zh-CN';
 
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+  const queryExecutionOptions = useMemo<OccupationQueryExecutionOptions>(
+    () => ({
+      locale,
+      getSearchText: (occ) => getLocalizedSearchText(occ, locale, localePack),
+      getSortTitle: (occ) => getLocalizedTitle(occ, locale, localePack)
+    }),
+    [locale, localePack]
+  );
 
   // Global keyboard shortcuts: Cmd/Ctrl+K opens Command Palette; "/" focuses Spotlight search
   useEffect(() => {
@@ -130,21 +140,21 @@ export function App() {
     };
   }, [client]);
 
-  // Fetch filtered ledger or matrix slice whenever query or display mode changes
+  // Fetch filtered ledger or matrix slice whenever query, display mode, or localized sort/search options change
+  // Keeps existing rows painted during updates so locale switches cause zero skeleton flash or layout jump.
   useEffect(() => {
     if (state.tab !== 'explorer') return;
     let active = true;
-    setLoadingList(true);
 
     const run = async () => {
       try {
         if (state.displayMode === 'matrix') {
-          const allMatched = await client.getAllForMatrix(state.query);
+          const allMatched = await client.getAllForMatrix(state.query, queryExecutionOptions);
           if (!active) return;
           setMatrixItems(allMatched);
           setTotalMatched(allMatched.length);
         } else {
-          const res = await client.queryOccupations(state.query);
+          const res = await client.queryOccupations(state.query, queryExecutionOptions);
           if (!active) return;
           setItems(res.data);
           setTotalMatched(res.meta.total);
@@ -158,7 +168,7 @@ export function App() {
     return () => {
       active = false;
     };
-  }, [client, state.tab, state.displayMode, state.query]);
+  }, [client, state.tab, state.displayMode, state.query, queryExecutionOptions]);
 
   // Fetch occupation provenance detail when selectedSlug changes
   useEffect(() => {
@@ -244,7 +254,8 @@ export function App() {
         onSelectTab={setTab}
         onOpenPalette={() => setPaletteOpen(true)}
         locale={locale}
-        onToggleLocale={() => setLocale((l) => (l === 'zh-CN' ? 'en' : 'zh-CN'))}
+        pendingLocale={pendingLocale}
+        onSelectLocale={selectLocale}
         onToggleTheme={toggleColorScheme}
         runtimeMode={runtimeMode}
         datasetVersion={summary?.version ?? '2026'}
@@ -297,6 +308,7 @@ export function App() {
                 onResetFilters={resetFilters}
                 onJumpSubmitForRole={handleJumpSubmitForRole}
                 locale={locale}
+                localePack={localePack}
                 messages={messages}
               />
             ) : (
@@ -304,6 +316,8 @@ export function App() {
                 records={matrixItems}
                 loading={loadingList}
                 locale={locale}
+                localePack={localePack}
+                messages={messages}
                 onDrillDown={handleMatrixDrillDown}
                 onSelectOccupation={setSelectedSlug}
               />
@@ -336,7 +350,12 @@ export function App() {
 
       {state.tab === 'api' && (
         <main className="flex-1">
-          <ApiPortalView runtimeMode={runtimeMode} summary={summary} messages={messages} />
+          <ApiPortalView
+            runtimeMode={runtimeMode}
+            summary={summary}
+            locale={locale}
+            messages={messages}
+          />
         </main>
       )}
 
@@ -346,6 +365,7 @@ export function App() {
             summary={summary}
             changelog={changelog}
             locale={locale}
+            localePack={localePack}
             messages={messages}
           />
         </main>
@@ -391,14 +411,14 @@ export function App() {
               onClick={() => setTab('api')}
               className="hover:text-[var(--nw-ink)] hover:underline"
             >
-              Open API
+              {messages.nav.api}
             </button>
             <button
               type="button"
               onClick={() => setTab('subscribe')}
               className="hover:text-[var(--nw-ink)] hover:underline"
             >
-              RSS / Webhooks
+              {messages.nav.subscribe}
             </button>
             <button
               type="button"
@@ -421,22 +441,27 @@ export function App() {
                 {messages.workbench.compareTrayLabel} ({compareList.length}/4)
               </span>
             </span>
-            {compareList.map((o) => (
-              <span
-                key={o.slug}
-                className="inline-flex max-w-[160px] items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-[11.5px] text-white/90"
-              >
-                <span className="truncate">{getDisplayTitle(o, locale)}</span>
-                <button
-                  type="button"
-                  onClick={() => handleToggleCompare(o)}
-                  className="text-white/60 hover:text-white"
-                  aria-label={`Remove ${getDisplayTitle(o, locale)}`}
+            {compareList.map((o) => {
+              const title = getLocalizedTitle(o, locale, localePack);
+              return (
+                <span
+                  key={o.slug}
+                  className="inline-flex max-w-[160px] items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-[11.5px] text-white/90"
                 >
-                  <X className="h-3 w-3" strokeWidth={2} />
-                </button>
-              </span>
-            ))}
+                  <span className="truncate">{title}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleCompare(o)}
+                    className="text-white/60 hover:text-white"
+                    aria-label={formatTemplateString(messages.workbench.removeCompareAria, {
+                      title
+                    })}
+                  >
+                    <X className="h-3 w-3" strokeWidth={2} />
+                  </button>
+                </span>
+              );
+            })}
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -465,6 +490,8 @@ export function App() {
         allOccupations={paletteIndex}
         loadingIndex={loadingPaletteIndex}
         locale={locale}
+        localePack={localePack}
+        messages={messages}
         onSelectOccupation={(slug) => {
           setTab('explorer');
           setSelectedSlug(slug);
@@ -472,7 +499,7 @@ export function App() {
         onJumpTab={setTab}
         onJumpFilter={handlePaletteFilter}
         onToggleTheme={toggleColorScheme}
-        onToggleLocale={() => setLocale((l) => (l === 'zh-CN' ? 'en' : 'zh-CN'))}
+        onSelectLocale={selectLocale}
       />
 
       <EvidenceDrawer
@@ -485,6 +512,7 @@ export function App() {
         onToggleCompare={handleToggleCompare}
         onSubmitForRole={handleJumpSubmitForRole}
         locale={locale}
+        localePack={localePack}
         messages={messages}
       />
 
@@ -500,6 +528,8 @@ export function App() {
           })
         }
         locale={locale}
+        localePack={localePack}
+        messages={messages}
       />
     </div>
   );

@@ -11,6 +11,7 @@
   "packageManager": "pnpm@10.34.5",
   "scripts": {
     "sync:data": "node scripts/sync-datasets.mjs",
+    "build:i18n": "node scripts/build-i18n-packs.mjs",
     "seed:sql": "node scripts/seed-d1.mjs",
     "dev:web": "pnpm --filter @nextwave/web dev",
     "dev:worker": "pnpm --filter @nextwave/worker dev",

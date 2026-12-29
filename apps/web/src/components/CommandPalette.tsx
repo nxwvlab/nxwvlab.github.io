@@ -1,15 +1,15 @@
 /**
- * CommandPalette (SRP: Cmd/Ctrl+K native <dialog> quick launcher for instant search across all 2,555 occupations
- * plus fast view/filter/theme switching).
- * Depends on: hooks/useTopLayerDialog.ts, @nextwave/shared, TierBadge, lucide-react.
+ * CommandPalette (SRP: Cmd/Ctrl+K native <dialog> quick launcher for instant localized search
+ * across all 2,555 occupations plus fast view/filter/theme/language switching across all 8 languages).
+ * Depends on: hooks/useTopLayerDialog.ts, @nextwave/shared, i18n/dataLocalization.ts, TierBadge, lucide-react.
  * Excludes: direct URL synchronization or API writes.
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowRight,
   Code2,
   CornerDownLeft,
+  Globe,
   Grid2x2,
   PlusCircle,
   Rss,
@@ -19,10 +19,22 @@ import {
   SunMoon,
   X
 } from 'lucide-react';
-import { SECTOR_MAP, type ExposureTierId, type Locale, type OccupationRecord } from '@nextwave/shared';
+import {
+  getSectorCopy,
+  LOCALE_REGISTRY,
+  type ExposureTierId,
+  type Locale,
+  type LocaleDataPack,
+  type OccupationRecord
+} from '@nextwave/shared';
 import type { ExplorerDisplayMode, WorkspaceTab } from '../hooks/useWorkbenchUrlState.js';
 import { useTopLayerDialog } from '../hooks/useTopLayerDialog.js';
-import { getDisplayTitle } from '../lib/formatOccupationTitle.js';
+import {
+  formatTemplateString,
+  getLocalizedSubCategory,
+  getLocalizedTitle
+} from '../i18n/dataLocalization.js';
+import type { UiMessages } from '../i18n/messages.js';
 import { TierBadge } from './TierBadge.js';
 
 interface CommandPaletteProps {
@@ -31,11 +43,18 @@ interface CommandPaletteProps {
   allOccupations: OccupationRecord[];
   loadingIndex: boolean;
   locale: Locale;
+  localePack: LocaleDataPack | null;
+  messages: UiMessages;
   onSelectOccupation: (slug: string) => void;
   onJumpTab: (tab: WorkspaceTab) => void;
-  onJumpFilter: (patch: { tier?: ExposureTierId | 'ALL'; onlyMultiSource?: boolean; onlyUnverified?: boolean; displayMode?: ExplorerDisplayMode }) => void;
+  onJumpFilter: (patch: {
+    tier?: ExposureTierId | 'ALL';
+    onlyMultiSource?: boolean;
+    onlyUnverified?: boolean;
+    displayMode?: ExplorerDisplayMode;
+  }) => void;
   onToggleTheme: () => void;
-  onToggleLocale: () => void;
+  onSelectLocale: (locale: Locale) => void;
 }
 
 const FEATURED_SLUGS = [
@@ -57,17 +76,18 @@ export function CommandPalette({
   allOccupations,
   loadingIndex,
   locale,
+  localePack,
+  messages,
   onSelectOccupation,
   onJumpTab,
   onJumpFilter,
   onToggleTheme,
-  onToggleLocale
+  onSelectLocale
 }: CommandPaletteProps) {
   const { dialogRef, requestAnimatedClose } = useTopLayerDialog(open, onClose);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [term, setTerm] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
-  const zh = locale === 'zh-CN';
 
   useEffect(() => {
     if (open) {
@@ -77,12 +97,12 @@ export function CommandPalette({
     }
   }, [open]);
 
-  const quickActions = useMemo<PaletteItem[]>(
-    () => [
+  const quickActions = useMemo<PaletteItem[]>(() => {
+    const baseActions: PaletteItem[] = [
       {
         kind: 'action',
         id: 'act-t5',
-        label: zh ? '筛选：T5 高度替代职业' : 'Filter: T5 Core Displaced roles',
+        label: messages.palette.actT5,
         hint: '8.0–10.0',
         icon: <Sparkles className="h-4 w-4 text-[var(--nw-t5-ink)]" strokeWidth={1.75} />,
         run: () => onJumpFilter({ tier: 'core-displaced', displayMode: 'ledger' })
@@ -90,7 +110,7 @@ export function CommandPalette({
       {
         kind: 'action',
         id: 'act-t1',
-        label: zh ? '筛选：T1 几乎不可替代职业' : 'Filter: T1 Irreplaceable Craft roles',
+        label: messages.palette.actT1,
         hint: '0.0–1.9',
         icon: <ShieldCheck className="h-4 w-4 text-[var(--nw-t1-ink)]" strokeWidth={1.75} />,
         run: () => onJumpFilter({ tier: 'irreplaceable', displayMode: 'ledger' })
@@ -98,54 +118,58 @@ export function CommandPalette({
       {
         kind: 'action',
         id: 'act-matrix',
-        label: zh ? '查看：12 大行业暴露矩阵' : 'Switch to 12-Sector Bento Matrix',
-        hint: zh ? '行业总览' : 'Sectors',
+        label: messages.palette.actMatrix,
+        hint: messages.palette.actMatrixHint,
         icon: <Grid2x2 className="h-4 w-4 text-[var(--nw-accent)]" strokeWidth={1.75} />,
         run: () => onJumpFilter({ displayMode: 'matrix' })
       },
       {
         kind: 'action',
         id: 'act-submit',
-        label: zh ? '前往：提交可验证证据 / 新职业' : 'Open: Submit Verifiable Evidence',
-        hint: zh ? '社区贡献' : 'Contribute',
+        label: messages.palette.actSubmit,
+        hint: messages.palette.actSubmitHint,
         icon: <PlusCircle className="h-4 w-4 text-[var(--nw-ink-muted)]" strokeWidth={1.75} />,
         run: () => onJumpTab('submit')
       },
       {
         kind: 'action',
         id: 'act-subscribe',
-        label: zh ? '前往：RSS / Atom / Webhook 订阅' : 'Open: RSS / Atom / Webhook Subscriptions',
-        hint: 'Feeds',
+        label: messages.palette.actSubscribe,
+        hint: messages.palette.actSubscribeHint,
         icon: <Rss className="h-4 w-4 text-[var(--nw-ink-muted)]" strokeWidth={1.75} />,
         run: () => onJumpTab('subscribe')
       },
       {
         kind: 'action',
         id: 'act-api',
-        label: zh ? '前往：Open API 在线试调与导出' : 'Open: Open API Playground & Exports',
-        hint: 'JSON / CSV',
+        label: messages.palette.actApi,
+        hint: messages.palette.actApiHint,
         icon: <Code2 className="h-4 w-4 text-[var(--nw-ink-muted)]" strokeWidth={1.75} />,
         run: () => onJumpTab('api')
       },
       {
         kind: 'action',
         id: 'act-theme',
-        label: zh ? '切换浅色 / 深色主题' : 'Toggle Light / Dark Theme',
-        hint: zh ? '外观' : 'Theme',
+        label: messages.palette.actTheme,
+        hint: messages.palette.actThemeHint,
         icon: <SunMoon className="h-4 w-4 text-[var(--nw-ink-muted)]" strokeWidth={1.75} />,
         run: onToggleTheme
-      },
-      {
-        kind: 'action',
-        id: 'act-lang',
-        label: zh ? 'Switch interface to English' : '切换界面为简体中文',
-        hint: zh ? 'EN' : '中文',
-        icon: <ArrowRight className="h-4 w-4 text-[var(--nw-ink-muted)]" strokeWidth={1.75} />,
-        run: onToggleLocale
       }
-    ],
-    [zh, onJumpFilter, onJumpTab, onToggleTheme, onToggleLocale]
-  );
+    ];
+
+    const languageActions: PaletteItem[] = LOCALE_REGISTRY.filter((l) => l.code !== locale).map(
+      (l) => ({
+        kind: 'action',
+        id: `act-lang-${l.code}`,
+        label: `${messages.palette.actLangPrefix} ${l.nativeName}`,
+        hint: l.shortCode,
+        icon: <Globe className="h-4 w-4 text-[var(--nw-ink-muted)]" strokeWidth={1.75} />,
+        run: () => onSelectLocale(l.code)
+      })
+    );
+
+    return [...baseActions, ...languageActions];
+  }, [locale, messages.palette, onJumpFilter, onJumpTab, onToggleTheme, onSelectLocale]);
 
   const matchedOccupations = useMemo(() => {
     const q = term.trim().toLowerCase();
@@ -160,16 +184,19 @@ export function CommandPalette({
     const scored: Array<{ occ: OccupationRecord; weight: number }> = [];
 
     for (const occ of allOccupations) {
+      const locTitle = getLocalizedTitle(occ, locale, localePack).toLowerCase();
+      const locSub = getLocalizedSubCategory(occ, locale, localePack).toLowerCase();
       const zhTitle = occ.titleZh.toLowerCase();
       const enTitle = occ.titleEn.toLowerCase();
       const code = occ.code.toLowerCase();
-      const hay = `${zhTitle} ${enTitle} ${code} ${occ.subCategoryZh.toLowerCase()} ${occ.subCategoryEn.toLowerCase()}`;
+      const hay = `${locTitle} ${locSub} ${zhTitle} ${enTitle} ${code} ${occ.subCategoryZh.toLowerCase()} ${occ.subCategoryEn.toLowerCase()}`;
       if (!tokens.every((t) => hay.includes(t))) continue;
 
       let weight = 0;
-      if (zhTitle === q || enTitle === q || code === q) weight += 100;
-      else if (zhTitle.startsWith(q) || enTitle.startsWith(q) || code.startsWith(q)) weight += 50;
-      else if (zhTitle.includes(q) || enTitle.includes(q)) weight += 25;
+      if (locTitle === q || zhTitle === q || enTitle === q || code === q) weight += 100;
+      else if (locTitle.startsWith(q) || zhTitle.startsWith(q) || enTitle.startsWith(q) || code.startsWith(q))
+        weight += 50;
+      else if (locTitle.includes(q) || zhTitle.includes(q) || enTitle.includes(q)) weight += 25;
       else weight += 10;
       weight += occ.citations.length * 2;
       scored.push({ occ, weight });
@@ -177,7 +204,7 @@ export function CommandPalette({
 
     scored.sort((a, b) => b.weight - a.weight);
     return scored.slice(0, 10).map((s) => s.occ);
-  }, [allOccupations, term]);
+  }, [allOccupations, locale, localePack, term]);
 
   const items = useMemo<PaletteItem[]>(() => {
     const occItems: PaletteItem[] = matchedOccupations.map((occ) => ({
@@ -189,12 +216,14 @@ export function CommandPalette({
     if (term.trim()) {
       const q = term.trim().toLowerCase();
       const matchingActions = quickActions.filter(
-        (a) => a.kind === 'action' && (a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q))
+        (a) =>
+          a.kind === 'action' &&
+          (a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q))
       );
       return [...occItems, ...matchingActions];
     }
 
-    return [...occItems, ...quickActions];
+    return [...occItems, ...quickActions.slice(0, 8)];
   }, [matchedOccupations, quickActions, term]);
 
   useEffect(() => {
@@ -227,7 +256,7 @@ export function CommandPalette({
     <dialog
       ref={dialogRef}
       {...({ closedby: 'any' } as Record<string, string>)}
-      aria-label={zh ? '快捷命令与职业搜索' : 'Quick command and occupation search'}
+      aria-label={messages.palette.dialogAria}
       className="nw-dialog-palette"
       onKeyDown={handleKeyDown}
     >
@@ -239,12 +268,8 @@ export function CommandPalette({
           type="search"
           value={term}
           onChange={(e) => setTerm(e.target.value)}
-          placeholder={
-            zh
-              ? '输入任意职业名称、国标码、SOC 编码，或跳转命令…'
-              : 'Search any of 2,555 occupations, GB/SOC codes, or commands…'
-          }
-          aria-label={zh ? '搜索职业或命令' : 'Search occupations or commands'}
+          placeholder={messages.palette.inputPlaceholder}
+          aria-label={messages.palette.inputAria}
           className="w-full bg-transparent text-[15px] text-[var(--nw-ink)] placeholder:text-[var(--nw-ink-subtle)] focus:outline-none"
         />
         {term && (
@@ -252,7 +277,7 @@ export function CommandPalette({
             type="button"
             onClick={() => setTerm('')}
             className="rounded-lg p-1 text-[var(--nw-ink-muted)] hover:bg-[var(--nw-surface-muted)] hover:text-[var(--nw-ink)]"
-            aria-label={zh ? '清空输入' : 'Clear search'}
+            aria-label={messages.palette.clearAria}
           >
             <X className="h-4 w-4" strokeWidth={1.75} />
           </button>
@@ -270,11 +295,11 @@ export function CommandPalette({
       <div className="flex-1 overflow-y-auto p-2">
         {loadingIndex && allOccupations.length === 0 ? (
           <div className="px-4 py-10 text-center text-sm text-[var(--nw-ink-muted)]">
-            {zh ? '正在加载职业索引…' : 'Loading occupation index…'}
+            {messages.palette.loadingIndex}
           </div>
         ) : items.length === 0 ? (
           <div className="px-4 py-10 text-center text-sm text-[var(--nw-ink-muted)]">
-            {zh ? `未找到匹配 “${term}” 的职业或命令` : `No occupations or commands matching “${term}”`}
+            {formatTemplateString(messages.palette.noMatches, { term })}
           </div>
         ) : (
           <div className="space-y-0.5" role="listbox">
@@ -282,7 +307,6 @@ export function CommandPalette({
               const selected = idx === activeIndex;
               if (item.kind === 'occupation') {
                 const { occ } = item;
-                const sec = SECTOR_MAP[occ.sectorId];
                 return (
                   <button
                     key={item.id}
@@ -301,13 +325,13 @@ export function CommandPalette({
                           {occ.region}
                         </span>
                         <span className="truncate text-sm font-semibold text-[var(--nw-ink)]">
-                          {getDisplayTitle(occ, locale)}
+                          {getLocalizedTitle(occ, locale, localePack)}
                         </span>
                       </div>
                       <div className="mt-0.5 flex items-center gap-2 text-xs text-[var(--nw-ink-muted)]">
                         <span className="nw-mono">{occ.code}</span>
                         <span>·</span>
-                        <span className="truncate">{zh ? sec.label.zh : sec.label.en}</span>
+                        <span className="truncate">{getSectorCopy(occ.sectorId, locale).label}</span>
                       </div>
                     </div>
                     <TierBadge
@@ -349,17 +373,17 @@ export function CommandPalette({
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1">
             <kbd className="nw-mono rounded border border-[var(--nw-border)] bg-[var(--nw-surface)] px-1.5 py-0.5 text-[11px]">↑↓</kbd>
-            <span>{zh ? '移动' : 'Navigate'}</span>
+            <span>{messages.palette.navigateHint}</span>
           </span>
           <span className="inline-flex items-center gap-1">
             <kbd className="nw-mono inline-flex items-center rounded border border-[var(--nw-border)] bg-[var(--nw-surface)] px-1.5 py-0.5 text-[11px]">
               <CornerDownLeft className="h-3 w-3" />
             </kbd>
-            <span>{zh ? '打开详情' : 'Select'}</span>
+            <span>{messages.palette.selectHint}</span>
           </span>
         </div>
         <span className="nw-tabular">
-          {allOccupations.length.toLocaleString()} {zh ? '个可验证职业' : 'verified roles'}
+          {allOccupations.length.toLocaleString(locale)} {messages.palette.verifiedRolesSuffix}
         </span>
       </div>
     </dialog>

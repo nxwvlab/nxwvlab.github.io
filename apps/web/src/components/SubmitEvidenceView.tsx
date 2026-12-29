@@ -1,6 +1,7 @@
 /**
  * SubmitEvidenceView (SRP: open community evidence submission form with shared validation,
- * D1 queue submission, and pre-filled GitHub Issue/PR template targeting nxwvlab/nextwave).
+ * D1 queue submission, and pre-filled GitHub Issue/PR template targeting nxwvlab/nextwave —
+ * fully localized across all 8 languages).
  * Depends on: @nextwave/shared, api/client.ts, i18n/messages.ts.
  * Excludes: explorer table filtering.
  */
@@ -8,6 +9,7 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, ExternalLink, GitPullRequest, Send } from 'lucide-react';
 import {
+  getSectorCopy,
   SECTORS,
   validateCommunitySubmission,
   type CommunitySubmissionInput,
@@ -61,7 +63,6 @@ export function SubmitEvidenceView({
   const [submitting, setSubmitting] = useState(false);
   const [receipt, setReceipt] = useState<CommunitySubmissionRecord | null>(null);
   const [queue, setQueue] = useState<CommunitySubmissionRecord[]>([]);
-  const zh = locale === 'zh-CN';
 
   useEffect(() => {
     if (prefillOccupation) {
@@ -123,6 +124,12 @@ export function SubmitEvidenceView({
     }
   };
 
+  const statusLabel = (status: CommunitySubmissionRecord['status']): string => {
+    if (status === 'verified') return messages.drawer.statusVerified;
+    if (status === 'rejected') return messages.drawer.statusRejected;
+    return messages.drawer.statusPending;
+  };
+
   const githubIssueUrl = buildGithubIssueSubmissionUrl(buildDraftPayload());
 
   return (
@@ -166,7 +173,7 @@ export function SubmitEvidenceView({
               </div>
               <p className="mt-1 text-[var(--nw-ink-secondary)]">{messages.submit.successBody}</p>
               <div className="nw-mono mt-1.5 text-xs text-[var(--nw-ink)]">
-                Receipt ID: <strong>{receipt.id}</strong> ({receipt.status})
+                {messages.submit.receiptIdLabel}: <strong>{receipt.id}</strong> ({statusLabel(receipt.status)})
               </div>
             </div>
           )}
@@ -199,24 +206,12 @@ export function SubmitEvidenceView({
                 onChange={(e) => setEvidenceKind(e.target.value as EvidenceKind)}
                 className={SELECT_CLS}
               >
-                <option value="academic_paper">
-                  {zh ? '学术论文 (arXiv / Nature / NBER)' : 'Academic paper (arXiv / NBER)'}
-                </option>
-                <option value="open_dataset">
-                  {zh ? '开源数据集 (GitHub / HuggingFace)' : 'Open dataset (GitHub / HF)'}
-                </option>
-                <option value="government_report">
-                  {zh ? '政府与官方统计公报' : 'Official government statistics'}
-                </option>
-                <option value="corporate_filing">
-                  {zh ? '上市公司公告 / WARN 裁员记录' : 'Corporate filing / WARN notice'}
-                </option>
-                <option value="verified_news">
-                  {zh ? '权威媒体核查报道' : 'Verified investigative report'}
-                </option>
-                <option value="field_report">
-                  {zh ? '行业实测调研报告' : 'Industry field survey'}
-                </option>
+                <option value="academic_paper">{messages.submit.evidenceAcademic}</option>
+                <option value="open_dataset">{messages.submit.evidenceDataset}</option>
+                <option value="government_report">{messages.submit.evidenceGov}</option>
+                <option value="corporate_filing">{messages.submit.evidenceFiling}</option>
+                <option value="verified_news">{messages.submit.evidenceNews}</option>
+                <option value="field_report">{messages.submit.evidenceField}</option>
               </select>
             </label>
           </div>
@@ -231,7 +226,7 @@ export function SubmitEvidenceView({
                 required
                 value={proposedTitleZh}
                 onChange={(e) => setProposedTitleZh(e.target.value)}
-                placeholder={zh ? '例如：AI Agent 编排工程师' : 'e.g. AI Agent Orchestrator (ZH)'}
+                placeholder={messages.submit.titleZhPlaceholder}
                 className={INPUT_CLS}
               />
             </label>
@@ -243,7 +238,7 @@ export function SubmitEvidenceView({
                 type="text"
                 value={proposedTitleEn}
                 onChange={(e) => setProposedTitleEn(e.target.value)}
-                placeholder="e.g. AI Agent Orchestration Engineer"
+                placeholder={messages.submit.titleEnPlaceholder}
                 className={INPUT_CLS}
               />
             </label>
@@ -259,9 +254,9 @@ export function SubmitEvidenceView({
                 onChange={(e) => setRegion(e.target.value as RegionScope)}
                 className={SELECT_CLS}
               >
-                <option value="CN">{zh ? 'CN（中国）' : 'CN (China)'}</option>
-                <option value="US">{zh ? 'US（美国）' : 'US (United States)'}</option>
-                <option value="GLOBAL">{zh ? 'GLOBAL（全球 / 新兴）' : 'GLOBAL (Emerging)'}</option>
+                <option value="CN">{messages.submit.regionOptionCn}</option>
+                <option value="US">{messages.submit.regionOptionUs}</option>
+                <option value="GLOBAL">{messages.submit.regionOptionGlobal}</option>
               </select>
             </label>
 
@@ -276,7 +271,7 @@ export function SubmitEvidenceView({
               >
                 {SECTORS.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.code} {locale === 'zh-CN' ? s.label.zh : s.label.en}
+                    {s.code} {getSectorCopy(s.id, locale).label}
                   </option>
                 ))}
               </select>
@@ -293,7 +288,7 @@ export function SubmitEvidenceView({
                 max="10"
                 value={proposedScore}
                 onChange={(e) => setProposedScore(e.target.value)}
-                placeholder="0.0 – 10.0 / N/A"
+                placeholder={`0.0 – 10.0 / ${messages.workbench.notAvailable}`}
                 className={`nw-mono ${INPUT_CLS}`}
               />
             </label>
@@ -310,7 +305,7 @@ export function SubmitEvidenceView({
                 required
                 value={sourceTitle}
                 onChange={(e) => setSourceTitle(e.target.value)}
-                placeholder="e.g. Anthropic Economic Index 2026 Report"
+                placeholder={messages.submit.sourceTitlePlaceholder}
                 className={INPUT_CLS}
               />
             </label>
@@ -338,11 +333,7 @@ export function SubmitEvidenceView({
               rows={4}
               value={rationale}
               onChange={(e) => setRationale(e.target.value)}
-              placeholder={
-                zh
-                  ? '摘录论文结论、统计口径、样本量或公告中的具体数据…'
-                  : 'Quote methodology, sample size, or official filing numbers…'
-              }
+              placeholder={messages.submit.rationalePlaceholder}
               className="w-full rounded-xl border border-[var(--nw-border-strong)] bg-[var(--nw-surface)] p-3.5 text-sm leading-relaxed text-[var(--nw-ink)] placeholder:text-[var(--nw-ink-subtle)] transition-colors focus:border-[var(--nw-accent)] focus:ring-3 focus:ring-[var(--nw-accent-soft)] focus:outline-none"
             />
           </label>
@@ -356,7 +347,7 @@ export function SubmitEvidenceView({
                 type="text"
                 value={occupationSlug}
                 onChange={(e) => setOccupationSlug(e.target.value)}
-                placeholder="e.g. ai-agent-orchestrator"
+                placeholder="ai-agent-orchestrator"
                 className={`nw-mono ${INPUT_CLS} bg-[var(--nw-surface-muted)]`}
               />
             </label>
@@ -434,7 +425,7 @@ export function SubmitEvidenceView({
                               : 'var(--nw-t4-ink)'
                       }}
                     >
-                      {item.status}
+                      {statusLabel(item.status)}
                     </span>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-[var(--nw-ink-muted)]">
@@ -447,7 +438,7 @@ export function SubmitEvidenceView({
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 font-medium text-[var(--nw-accent)] hover:underline"
                     >
-                      <span className="truncate max-w-[200px]">{item.sourceTitle}</span>
+                      <span className="max-w-[200px] truncate">{item.sourceTitle}</span>
                       <ExternalLink className="h-3 w-3" strokeWidth={1.75} />
                     </a>
                     <span className="nw-mono">{item.createdAt.slice(0, 10)}</span>

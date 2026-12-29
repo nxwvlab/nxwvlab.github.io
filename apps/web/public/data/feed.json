@@ -3,7 +3,7 @@
   "title": "nextwave — AI Occupational Shift & Provenance Feed",
   "home_page_url": "https://nxwvlab.github.io",
   "feed_url": "https://nxwvlab.github.io/data/feed.json",
-  "description": "Verifiable bilingual observatory tracking AI job automation, restructuring, and irreplaceable human craft across China and global datasets.",
+  "description": "Verifiable multilingual observatory tracking AI job automation, restructuring, and irreplaceable human craft across China and global datasets.",
   "items": [
     {
       "id": "nextwave:changelog:sync-2026.12.18",
@@ -31,7 +31,7 @@
     {
       "id": "nextwave:occ:us-17-3010-drafters:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=us-17-3010-drafters",
-      "title": "[T5 · 9.0/10] 工程与建筑制图员 (Drafters)",
+      "title": "[T5 · 9.0/10] 绘图员 (Drafters)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · US 17-3010. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/architecture-and-engineering/drafters.htm)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -43,7 +43,7 @@
     {
       "id": "nextwave:occ:cn-2-02-10-02:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-10-02",
-      "title": "[T5 · 9.0/10] 计算机硬件工程技术人员 (CN-2022 2-02-10-02 · 计算机硬件工程技术人员)",
+      "title": "[T5 · 9.0/10] 计算机硬件工程技术人员 (Computer Hardware Engineer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-10-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -55,7 +55,7 @@
     {
       "id": "nextwave:occ:cn-2-02-10-03:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-10-03",
-      "title": "[T5 · 9.0/10] 计算机软件工程技术人员 (CN-2022 2-02-10-03 · 计算机软件工程技术人员)",
+      "title": "[T5 · 9.0/10] 计算机软件工程技术人员 (Computer Software Engineer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-10-03. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -67,7 +67,7 @@
     {
       "id": "nextwave:occ:cn-2-02-10-04:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-10-04",
-      "title": "[T5 · 9.0/10] 计算机网络工程技术人员 (CN-2022 2-02-10-04 · 计算机网络工程技术人员)",
+      "title": "[T5 · 9.0/10] 计算机网络工程技术人员 (Computer Network Engineer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-10-04. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -79,7 +79,7 @@
     {
       "id": "nextwave:occ:cn-2-02-10-05:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-10-05",
-      "title": "[T5 · 9.0/10] 信息系统分析工程技术人员 (CN-2022 2-02-10-05 · 信息系统分析工程技术人员)",
+      "title": "[T5 · 9.0/10] 信息系统分析工程技术人员 (Information Systems Analyst)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-10-05. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -91,7 +91,7 @@
     {
       "id": "nextwave:occ:cn-2-02-30-09:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-30-09",
-      "title": "[T5 · 9.0/10] 数据分析处理工程技术人员 (CN-2022 2-02-30-09 · 数据分析处理工程技术人员)",
+      "title": "[T5 · 9.0/10] 数据分析处理工程技术人员 (Data Analysis and Processing Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-30-09. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -103,7 +103,7 @@
     {
       "id": "nextwave:occ:cn-2-02-38-01:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-38-01",
-      "title": "[T5 · 9.0/10] 人工智能工程技术人员 (CN-2022 2-02-38-01 · 人工智能工程技术人员)",
+      "title": "[T5 · 9.0/10] 人工智能工程技术人员 (Artificial Intelligence Engineer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-38-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -115,7 +115,7 @@
     {
       "id": "nextwave:occ:cn-2-02-38-03:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-38-03",
-      "title": "[T5 · 9.0/10] 大数据工程技术人员 (CN-2022 2-02-38-03 · 大数据工程技术人员)",
+      "title": "[T5 · 9.0/10] 大数据工程技术人员 (Big Data Engineer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-38-03. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -127,7 +127,7 @@
     {
       "id": "nextwave:occ:cn-2-02-38-08:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-38-08",
-      "title": "[T5 · 9.0/10] 区块链工程技术人员 (CN-2022 2-02-38-08 · 区块链工程技术人员)",
+      "title": "[T5 · 9.0/10] 区块链工程技术人员 (Blockchain Engineer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-38-08. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -139,7 +139,7 @@
     {
       "id": "nextwave:occ:cn-2-06-10-01:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-06-10-01",
-      "title": "[T5 · 9.0/10] 精算专业人员 (CN-2022 2-06-10-01 · 精算专业人员)",
+      "title": "[T5 · 9.0/10] 精算专业人员 (Actuary)",
       "content_text": "高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business & Admin) · CN 2-06-10-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -151,7 +151,7 @@
     {
       "id": "nextwave:occ:cn-2-10-02-04:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-10-02-04",
-      "title": "[T5 · 9.0/10] 数字出版编辑 (CN-2022 2-10-02-04 · 数字出版编辑)",
+      "title": "[T5 · 9.0/10] 数字出版编辑 (Digital Publishing Editor)",
       "content_text": "高度替代 / Core Displaced · 内容出版、艺术与设计 (Media, Publishing & Design) · CN 2-10-02-04. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -163,7 +163,7 @@
     {
       "id": "nextwave:occ:cn-2-10-03-00:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-10-03-00",
-      "title": "[T5 · 9.0/10] 校对员 (CN-2022 2-10-03-00 · 校对员)",
+      "title": "[T5 · 9.0/10] 校对员 (Proofreader)",
       "content_text": "高度替代 / Core Displaced · 内容出版、艺术与设计 (Media, Publishing & Design) · CN 2-10-03-00. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -175,7 +175,7 @@
     {
       "id": "nextwave:occ:cn-2-10-05-00:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-10-05-00",
-      "title": "[T5 · 9.0/10] 翻译 (CN-2022 2-10-05-00 · 翻译)",
+      "title": "[T5 · 9.0/10] 翻译 (Translator and Interpreter)",
       "content_text": "高度替代 / Core Displaced · 内容出版、艺术与设计 (Media, Publishing & Design) · CN 2-10-05-00. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -187,7 +187,7 @@
     {
       "id": "nextwave:occ:cn-4-04-05-01:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-4-04-05-01",
-      "title": "[T5 · 9.0/10] 计算机程序设计员 (CN-2022 4-04-05-01 · 计算机程序设计员)",
+      "title": "[T5 · 9.0/10] 计算机程序设计员 (Computer Programmer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 4-04-05-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -199,7 +199,7 @@
     {
       "id": "nextwave:occ:cn-4-04-05-02:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-4-04-05-02",
-      "title": "[T5 · 9.0/10] 计算机软件测试员 (CN-2022 4-04-05-02 · 计算机软件测试员)",
+      "title": "[T5 · 9.0/10] 计算机软件测试员 (Computer Software Tester)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 4-04-05-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -211,7 +211,7 @@
     {
       "id": "nextwave:occ:cn-4-04-05-06:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-4-04-05-06",
-      "title": "[T5 · 9.0/10] 区块链应用操作员 (CN-2022 4-04-05-06 · 区块链应用操作员)",
+      "title": "[T5 · 9.0/10] 区块链应用操作员 (Blockchain Application Operator)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 4-04-05-06. Optima-Chat/china-jobs (国家职业分类大典 2022): 9 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -223,7 +223,7 @@
     {
       "id": "nextwave:occ:us-database-administrators-database-administrators:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=us-database-administrators-database-administrators",
-      "title": "[T5 · 9.0/10] Database administrators and architects (Database administrators and architects)",
+      "title": "[T5 · 9.0/10] 数据库管理员与架构师 (Database administrators and architects)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · US database-administrators. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -235,7 +235,7 @@
     {
       "id": "nextwave:occ:us-financial-analysts-financial-analysts:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=us-financial-analysts-financial-analysts",
-      "title": "[T5 · 9.0/10] Financial analysts (Financial analysts)",
+      "title": "[T5 · 9.0/10] 金融分析师 (Financial analysts)",
       "content_text": "高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business & Admin) · US financial-analysts. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/business-and-financial/financial-analysts.htm)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -247,7 +247,7 @@
     {
       "id": "nextwave:occ:us-financial-clerks-financial-clerks:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=us-financial-clerks-financial-clerks",
-      "title": "[T5 · 9.0/10] Financial clerks (Financial clerks)",
+      "title": "[T5 · 9.0/10] 财务文员 (Financial clerks)",
       "content_text": "高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business & Admin) · US financial-clerks. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/office-and-administrative-support/financial-clerks.htm)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -259,7 +259,7 @@
     {
       "id": "nextwave:occ:us-mathematicians-and-statisticians-mathematicians-and-statisticians:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=us-mathematicians-and-statisticians-mathematicians-and-statisticians",
-      "title": "[T5 · 9.0/10] Mathematicians and statisticians (Mathematicians and statisticians)",
+      "title": "[T5 · 9.0/10] 数学家与统计学家 (Mathematicians and statisticians)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · US mathematicians-and-statisticians. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/math/mathematicians-and-statisticians.htm)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -271,7 +271,7 @@
     {
       "id": "nextwave:occ:us-software-developers-software-developers:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=us-software-developers-software-developers",
-      "title": "[T5 · 9.0/10] Software developers, quality assurance analysts, and testers (Software developers, quality assurance analysts, and testers)",
+      "title": "[T5 · 9.0/10] 软件开发工程师、质量保证分析师与测试工程师 (Software developers, quality assurance analysts, and testers)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · US software-developers. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -283,7 +283,7 @@
     {
       "id": "nextwave:occ:us-web-developers-web-developers:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=us-web-developers-web-developers",
-      "title": "[T5 · 9.0/10] Web developers and digital designers (Web developers and digital designers)",
+      "title": "[T5 · 9.0/10] Web开发工程师与数字设计师 (Web developers and digital designers)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · US web-developers. karpathy/jobs (US BLS OOH): 9 (https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -319,7 +319,7 @@
     {
       "id": "nextwave:occ:us-15-1230-computer-support-specialists:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=us-15-1230-computer-support-specialists",
-      "title": "[T5 · 8.0/10] Computer support specialists (Computer support specialists)",
+      "title": "[T5 · 8.0/10] 计算机技术支持专员 (Computer support specialists)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · US 15-1230. karpathy/jobs (US BLS OOH): 8 (https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -331,7 +331,7 @@
     {
       "id": "nextwave:occ:cn-2-02-02-03:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-02-03",
-      "title": "[T5 · 8.0/10] 摄影测量与遥感工程技术人员 (CN-2022 2-02-02-03 · 摄影测量与遥感工程技术人员)",
+      "title": "[T5 · 8.0/10] 摄影测量与遥感工程技术人员 (Photogrammetry and Remote Sensing Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-02-03. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -343,7 +343,7 @@
     {
       "id": "nextwave:occ:cn-2-02-02-04:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-02-04",
-      "title": "[T5 · 8.0/10] 地图制图工程技术人员 (CN-2022 2-02-02-04 · 地图制图工程技术人员)",
+      "title": "[T5 · 8.0/10] 地图制图工程技术人员 (Cartographic Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-02-04. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -355,7 +355,7 @@
     {
       "id": "nextwave:occ:cn-2-02-02-07:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-02-07",
-      "title": "[T5 · 8.0/10] 地理信息系统工程技术人员 (CN-2022 2-02-02-07 · 地理信息系统工程技术人员)",
+      "title": "[T5 · 8.0/10] 地理信息系统工程技术人员 (GIS Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-02-07. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -367,7 +367,7 @@
     {
       "id": "nextwave:occ:cn-2-02-07-01:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-07-01",
-      "title": "[T5 · 8.0/10] 机械设计工程技术人员 (CN-2022 2-02-07-01 · 机械设计工程技术人员)",
+      "title": "[T5 · 8.0/10] 机械设计工程技术人员 (Mechanical Design Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-07-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -379,7 +379,7 @@
     {
       "id": "nextwave:occ:cn-2-02-07-06:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-07-06",
-      "title": "[T5 · 8.0/10] 模具设计工程技术人员 (CN-2022 2-02-07-06 · 模具设计工程技术人员)",
+      "title": "[T5 · 8.0/10] 模具设计工程技术人员 (Mold and Die Design Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-07-06. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -391,7 +391,7 @@
     {
       "id": "nextwave:occ:cn-2-02-07-07:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-07-07",
-      "title": "[T5 · 8.0/10] 自动控制工程技术人员 (CN-2022 2-02-07-07 · 自动控制工程技术人员)",
+      "title": "[T5 · 8.0/10] 自动控制工程技术人员 (Automatic Control Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-07-07. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -403,7 +403,7 @@
     {
       "id": "nextwave:occ:cn-2-02-09-02:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-09-02",
-      "title": "[T5 · 8.0/10] 电子元器件工程技术人员 (CN-2022 2-02-09-02 · 电子元器件工程技术人员)",
+      "title": "[T5 · 8.0/10] 电子元器件工程技术人员 (Electronic Components Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-09-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -415,7 +415,7 @@
     {
       "id": "nextwave:occ:cn-2-02-10-01:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-10-01",
-      "title": "[T5 · 8.0/10] 通信工程技术人员 (CN-2022 2-02-10-01 · 通信工程技术人员)",
+      "title": "[T5 · 8.0/10] 通信工程技术人员 (Telecommunications Engineer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-10-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -427,7 +427,7 @@
     {
       "id": "nextwave:occ:cn-2-02-10-06:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-10-06",
-      "title": "[T5 · 8.0/10] 嵌入式系统设计工程技术人员 (CN-2022 2-02-10-06 · 嵌入式系统设计工程技术人员)",
+      "title": "[T5 · 8.0/10] 嵌入式系统设计工程技术人员 (Embedded Systems Design Engineer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-10-06. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -439,7 +439,7 @@
     {
       "id": "nextwave:occ:cn-2-02-10-07:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-10-07",
-      "title": "[T5 · 8.0/10] 信息安全工程技术人员 (CN-2022 2-02-10-07 · 信息安全工程技术人员)",
+      "title": "[T5 · 8.0/10] 信息安全工程技术人员 (Information Security Engineer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-10-07. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -451,7 +451,7 @@
     {
       "id": "nextwave:occ:cn-2-02-10-08:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-10-08",
-      "title": "[T5 · 8.0/10] 信息系统运行维护工程技术人员 (CN-2022 2-02-10-08 · 信息系统运行维护工程技术人员)",
+      "title": "[T5 · 8.0/10] 信息系统运行维护工程技术人员 (Information Systems Operations and Maintenance Engineer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-10-08. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -463,7 +463,7 @@
     {
       "id": "nextwave:occ:cn-2-02-18-01:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-18-01",
-      "title": "[T5 · 8.0/10] 建筑和市政设计工程技术人员 (CN-2022 2-02-18-01 · 建筑和市政设计工程技术人员)",
+      "title": "[T5 · 8.0/10] 建筑和市政设计工程技术人员 (Architectural and Municipal Design Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-18-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -475,7 +475,7 @@
     {
       "id": "nextwave:occ:cn-2-02-27-01:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-27-01",
-      "title": "[T5 · 8.0/10] 环境监测工程技术人员 (CN-2022 2-02-27-01 · 环境监测工程技术人员)",
+      "title": "[T5 · 8.0/10] 环境监测工程技术人员 (Environmental Monitoring Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-27-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -487,7 +487,7 @@
     {
       "id": "nextwave:occ:cn-2-02-29-01:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-29-01",
-      "title": "[T5 · 8.0/10] 标准化工程技术人员 (CN-2022 2-02-29-01 · 标准化工程技术人员)",
+      "title": "[T5 · 8.0/10] 标准化工程技术人员 (Standardization Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-29-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -499,7 +499,7 @@
     {
       "id": "nextwave:occ:cn-2-02-30-10:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-30-10",
-      "title": "[T5 · 8.0/10] 工程造价工程技术人员 (CN-2022 2-02-30-10 · 工程造价工程技术人员)",
+      "title": "[T5 · 8.0/10] 工程造价工程技术人员 (Cost Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-30-10. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -511,7 +511,7 @@
     {
       "id": "nextwave:occ:cn-2-02-34-01:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-34-01",
-      "title": "[T5 · 8.0/10] 产品设计工程技术人员 (CN-2022 2-02-34-01 · 产品设计工程技术人员)",
+      "title": "[T5 · 8.0/10] 产品设计工程技术人员 (Product Design Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-34-01. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -523,7 +523,7 @@
     {
       "id": "nextwave:occ:cn-2-02-34-02:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-34-02",
-      "title": "[T5 · 8.0/10] 工业设计工程技术人员 (CN-2022 2-02-34-02 · 工业设计工程技术人员)",
+      "title": "[T5 · 8.0/10] 工业设计工程技术人员 (Industrial Design Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-34-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -535,7 +535,7 @@
     {
       "id": "nextwave:occ:cn-2-02-37-02:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-37-02",
-      "title": "[T5 · 8.0/10] 城乡规划工程技术人员 (CN-2022 2-02-37-02 · 城乡规划工程技术人员)",
+      "title": "[T5 · 8.0/10] 城乡规划工程技术人员 (Urban and Rural Planner)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-37-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -547,7 +547,7 @@
     {
       "id": "nextwave:occ:cn-2-02-38-02:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-38-02",
-      "title": "[T5 · 8.0/10] 物联网工程技术人员 (CN-2022 2-02-38-02 · 物联网工程技术人员)",
+      "title": "[T5 · 8.0/10] 物联网工程技术人员 (Internet of Things Engineer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-38-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -559,7 +559,7 @@
     {
       "id": "nextwave:occ:cn-2-02-38-04:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-38-04",
-      "title": "[T5 · 8.0/10] 云计算工程技术人员 (CN-2022 2-02-38-04 · 云计算工程技术人员)",
+      "title": "[T5 · 8.0/10] 云计算工程技术人员 (Cloud Computing Engineer)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-02-38-04. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -571,7 +571,7 @@
     {
       "id": "nextwave:occ:cn-2-02-38-05:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-38-05",
-      "title": "[T5 · 8.0/10] 智能制造工程技术人员 (CN-2022 2-02-38-05 · 智能制造工程技术人员)",
+      "title": "[T5 · 8.0/10] 智能制造工程技术人员 (Smart Manufacturing Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-38-05. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -583,7 +583,7 @@
     {
       "id": "nextwave:occ:cn-2-02-38-06:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-38-06",
-      "title": "[T5 · 8.0/10] 工业互联网工程技术人员 (CN-2022 2-02-38-06 · 工业互联网工程技术人员)",
+      "title": "[T5 · 8.0/10] 工业互联网工程技术人员 (Industrial Internet Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-38-06. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -595,7 +595,7 @@
     {
       "id": "nextwave:occ:cn-2-02-38-07:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-38-07",
-      "title": "[T5 · 8.0/10] 虚拟现实工程技术人员 (CN-2022 2-02-38-07 · 虚拟现实工程技术人员)",
+      "title": "[T5 · 8.0/10] 虚拟现实工程技术人员 (Virtual Reality Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-38-07. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -607,7 +607,7 @@
     {
       "id": "nextwave:occ:cn-2-02-38-12:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-38-12",
-      "title": "[T5 · 8.0/10] 数据安全工程技术人员 (CN-2022 2-02-38-12 · 数据安全工程技术人员)",
+      "title": "[T5 · 8.0/10] 数据安全工程技术人员 (Data Security Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-38-12. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -619,7 +619,7 @@
     {
       "id": "nextwave:occ:cn-2-02-38-13:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-02-38-13",
-      "title": "[T5 · 8.0/10] 密码工程技术人员 (CN-2022 2-02-38-13 · 密码工程技术人员)",
+      "title": "[T5 · 8.0/10] 密码工程技术人员 (Cryptography Engineer)",
       "content_text": "高度替代 / Core Displaced · 科学研究与工程技术 (Science & Engineering) · CN 2-02-38-13. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -631,7 +631,7 @@
     {
       "id": "nextwave:occ:cn-2-06-02-00:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-06-02-00",
-      "title": "[T5 · 8.0/10] 统计专业人员 (CN-2022 2-06-02-00 · 统计专业人员)",
+      "title": "[T5 · 8.0/10] 统计专业人员 (Statistician)",
       "content_text": "高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business & Admin) · CN 2-06-02-00. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -643,7 +643,7 @@
     {
       "id": "nextwave:occ:cn-2-06-03-00:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-06-03-00",
-      "title": "[T5 · 8.0/10] 会计专业人员 (CN-2022 2-06-03-00 · 会计专业人员)",
+      "title": "[T5 · 8.0/10] 会计专业人员 (Accountant)",
       "content_text": "高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business & Admin) · CN 2-06-03-00. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -655,7 +655,7 @@
     {
       "id": "nextwave:occ:cn-2-06-04-00:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-06-04-00",
-      "title": "[T5 · 8.0/10] 审计专业人员 (CN-2022 2-06-04-00 · 审计专业人员)",
+      "title": "[T5 · 8.0/10] 审计专业人员 (Auditor)",
       "content_text": "高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business & Admin) · CN 2-06-04-00. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -667,7 +667,7 @@
     {
       "id": "nextwave:occ:cn-2-06-07-13:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-06-07-13",
-      "title": "[T5 · 8.0/10] 数字化管理师 (CN-2022 2-06-07-13 · 数字化管理师)",
+      "title": "[T5 · 8.0/10] 数字化管理师 (Digital Management Specialist)",
       "content_text": "高度替代 / Core Displaced · 软件、数据与人工智能 (Software, Data & AI) · CN 2-06-07-13. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -679,7 +679,7 @@
     {
       "id": "nextwave:occ:cn-2-06-08-03:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-06-08-03",
-      "title": "[T5 · 8.0/10] 职业信息分析专业人员 (CN-2022 2-06-08-03 · 职业信息分析专业人员)",
+      "title": "[T5 · 8.0/10] 职业信息分析专业人员 (Occupational Information Analyst)",
       "content_text": "高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business & Admin) · CN 2-06-08-03. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -691,7 +691,7 @@
     {
       "id": "nextwave:occ:cn-2-06-09-04:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-06-09-04",
-      "title": "[T5 · 8.0/10] 信贷审核专业人员 (CN-2022 2-06-09-04 · 信贷审核专业人员)",
+      "title": "[T5 · 8.0/10] 信贷审核专业人员 (Credit Underwriter)",
       "content_text": "高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business & Admin) · CN 2-06-09-04. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -703,7 +703,7 @@
     {
       "id": "nextwave:occ:cn-2-06-11-02:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-06-11-02",
-      "title": "[T5 · 8.0/10] 证券交易专业人员 (CN-2022 2-06-11-02 · 证券交易专业人员)",
+      "title": "[T5 · 8.0/10] 证券交易专业人员 (Securities Trader)",
       "content_text": "高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business & Admin) · CN 2-06-11-02. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [
@@ -715,7 +715,7 @@
     {
       "id": "nextwave:occ:cn-2-06-12-04:2026-12-18T06:58:58.073Z",
       "url": "https://nxwvlab.github.io/?occupation=cn-2-06-12-04",
-      "title": "[T5 · 8.0/10] 知识产权信息分析专业人员 (CN-2022 2-06-12-04 · 知识产权信息分析专业人员)",
+      "title": "[T5 · 8.0/10] 知识产权信息分析专业人员 (Intellectual Property Information Analyst)",
       "content_text": "高度替代 / Core Displaced · 金融、商贸与行政办公 (Finance, Business & Admin) · CN 2-06-12-04. Optima-Chat/china-jobs (国家职业分类大典 2022): 8 (https://github.com/Optima-Chat/china-jobs/blob/main/data/scores.json)",
       "date_published": "2026-12-18T06:58:58.073Z",
       "tags": [

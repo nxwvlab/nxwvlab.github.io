@@ -1,6 +1,7 @@
 /**
  * HeroSpotlight (SRP: focused modern studio opening with immediate search spotlight,
- * 1-click quick-lookup chips, live verified counts, and interactive 6-tier exposure spectrum bar).
+ * 1-click localized quick-lookup chips, live verified counts, and interactive 6-tier spectrum bar;
+ * vertical block rhythm is stabilized across all 8 languages to prevent layout reflow on language switch).
  * Depends on: @nextwave/shared taxonomy, TierBadge, lucide-react, i18n/messages.ts.
  * Excludes: table pagination or network requests.
  */
@@ -9,6 +10,7 @@ import type { RefObject } from 'react';
 import { Command, Search, X } from 'lucide-react';
 import {
   EXPOSURE_TIERS,
+  getTierCopy,
   type DatasetSummary,
   type ExposureTierId,
   type Locale
@@ -28,24 +30,6 @@ interface HeroSpotlightProps {
   messages: UiMessages;
 }
 
-const QUICK_CHIPS: Array<{ queryEn: string; queryZh: string; labelEn: string; labelZh: string }> = [
-  { queryEn: 'Software Developer', queryZh: '软件', labelEn: 'Software Developer', labelZh: '软件工程' },
-  { queryEn: 'Interpreter', queryZh: '翻译', labelEn: 'Interpreter', labelZh: '翻译 / 口译' },
-  { queryEn: 'Financial Analyst', queryZh: '金融', labelEn: 'Financial Analyst', labelZh: '金融分析' },
-  { queryEn: 'Registered Nurse', queryZh: '护士', labelEn: 'Registered Nurse', labelZh: '医疗护理' },
-  { queryEn: 'Electrician', queryZh: '电工', labelEn: 'Electrician', labelZh: '电工维修' },
-  { queryEn: 'AI Agent', queryZh: 'Agent', labelEn: 'AI Agent (T0)', labelZh: 'AI Agent (待提交)' }
-];
-
-const COMPACT_TIER_NAME: Record<ExposureTierId, { zh: string; en: string }> = {
-  'core-displaced': { zh: '高度替代', en: 'Core Displaced' },
-  'high-restructure': { zh: '深度重构', en: 'Restructure' },
-  'hybrid-augmented': { zh: '人机协同', en: 'Augmented' },
-  'low-exposure': { zh: '低暴露', en: 'Low Exposure' },
-  irreplaceable: { zh: '不可替代', en: 'Irreplaceable' },
-  unverified: { zh: '待提交', en: 'Unverified' }
-};
-
 export function HeroSpotlight({
   summary,
   searchValue,
@@ -57,18 +41,18 @@ export function HeroSpotlight({
   locale,
   messages
 }: HeroSpotlightProps) {
-  const zh = locale === 'zh-CN';
   const totalAll = summary?.totalOccupations ?? 1;
 
   return (
     <section className="nw-hero-backdrop border-b border-[var(--nw-divider)]">
       <div className="mx-auto max-w-[1360px] px-4 pt-6 pb-5 sm:px-6 sm:pt-8 sm:pb-6">
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className="nw-display nw-hero-title text-3xl text-[var(--nw-ink)] sm:text-4xl lg:text-[42px]">
+          {/* Stabilized min-block-size prevents vertical jump between 1-line CJK and 2-line European headlines */}
+          <h1 className="nw-display nw-hero-title flex min-h-[2.3em] items-center justify-center text-[28px] leading-[1.15] text-[var(--nw-ink)] sm:min-h-[1.25em] sm:text-[34px] lg:text-[38px]">
             {messages.intro.headline}
           </h1>
 
-          <p className="mx-auto mt-2.5 max-w-[64ch] text-[15px] leading-relaxed text-[var(--nw-ink-muted)] sm:text-base">
+          <p className="mx-auto mt-2.5 min-h-[3.2em] max-w-[66ch] text-[15px] leading-[1.6] text-[var(--nw-ink-muted)]">
             {messages.intro.lede}
           </p>
 
@@ -84,11 +68,7 @@ export function HeroSpotlight({
                 type="search"
                 value={searchValue}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder={
-                  zh
-                    ? '搜索 2,555 个职业名称或国标码…'
-                    : 'Search 2,555 occupations or code…'
-                }
+                placeholder={messages.intro.searchPlaceholderShort}
                 aria-label={messages.nav.searchPlaceholder}
                 className={`h-12 w-full rounded-2xl border border-[var(--nw-border-strong)] bg-[var(--nw-surface)] pl-11 text-[15px] text-[var(--nw-ink)] shadow-[var(--nw-card-shadow)] placeholder:text-[var(--nw-ink-subtle)] transition-all focus:border-[var(--nw-accent)] focus:ring-4 focus:ring-[var(--nw-accent-soft)] focus:outline-none sm:h-[52px] sm:pr-24 ${
                   searchValue ? 'pr-12' : 'pr-4'
@@ -100,7 +80,7 @@ export function HeroSpotlight({
                     type="button"
                     onClick={() => onSearchChange('')}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-xl text-[var(--nw-ink-muted)] hover:bg-[var(--nw-surface-muted)] hover:text-[var(--nw-ink)]"
-                    aria-label={zh ? '清空搜索' : 'Clear search'}
+                    aria-label={messages.intro.clearSearch}
                   >
                     <X className="h-4 w-4" strokeWidth={1.8} />
                   </button>
@@ -109,7 +89,7 @@ export function HeroSpotlight({
                   type="button"
                   onClick={onOpenPalette}
                   className="hidden h-8 items-center gap-1 rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface-muted)] px-2.5 text-xs font-medium text-[var(--nw-ink-muted)] transition-colors hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)] sm:inline-flex"
-                  title={zh ? '打开全局快捷面板 (⌘K)' : 'Open command palette (⌘K)'}
+                  title={messages.intro.openPaletteTitle}
                 >
                   <Command className="h-3 w-3" strokeWidth={1.8} />
                   <span className="nw-mono">K</span>
@@ -117,38 +97,37 @@ export function HeroSpotlight({
               </div>
             </div>
 
-            {/* 1-click sample lookup chips */}
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-xs">
+            {/* 1-click localized sample lookup chips — single-row scroll on mobile, fixed min-h on desktop */}
+            <div className="mt-3 flex min-h-[30px] flex-wrap items-center justify-center gap-1.5 text-xs">
               <span className="mr-0.5 text-[var(--nw-ink-subtle)]">
-                {zh ? '快速查看：' : 'Try:'}
+                {messages.intro.tryLabel}
               </span>
-              {QUICK_CHIPS.map((chip) => {
-                const q = zh ? chip.queryZh : chip.queryEn;
-                const active = searchValue.trim().toLowerCase() === q.toLowerCase();
+              {messages.intro.quickChips.map((chip) => {
+                const active = searchValue.trim().toLowerCase() === chip.query.toLowerCase();
                 return (
                   <button
-                    key={chip.queryEn}
+                    key={chip.id}
                     type="button"
-                    onClick={() => onSearchChange(active ? '' : q)}
-                    className={`rounded-full border px-2.5 py-1 font-medium transition-colors ${
+                    onClick={() => onSearchChange(active ? '' : chip.query)}
+                    className={`whitespace-nowrap rounded-full border px-2.5 py-1 font-medium transition-colors ${
                       active
                         ? 'border-[var(--nw-accent-border)] bg-[var(--nw-accent-soft)] text-[var(--nw-accent)]'
                         : 'border-[var(--nw-border)] bg-[var(--nw-surface)] text-[var(--nw-ink-secondary)] hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]'
                     }`}
                   >
-                    {zh ? chip.labelZh : chip.labelEn}
+                    {chip.label}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Concise verified telemetry line — clean spacing with zero orphaned dots on narrow wrap */}
+          {/* Concise verified telemetry line */}
           {summary && (
-            <div className="nw-tabular mt-3.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[var(--nw-ink-muted)]">
+            <div className="nw-tabular mt-3.5 flex min-h-[18px] flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[var(--nw-ink-muted)]">
               <span className="whitespace-nowrap">
                 <strong className="font-semibold text-[var(--nw-ink)]">
-                  {summary.totalOccupations.toLocaleString()}
+                  {summary.totalOccupations.toLocaleString(locale)}
                 </strong>{' '}
                 {messages.intro.latestOccupations}
               </span>
@@ -160,9 +139,9 @@ export function HeroSpotlight({
               </span>
               <span className="whitespace-nowrap">
                 <strong className="font-semibold text-[var(--nw-ink)]">
-                  {summary.multiSourceCount.toLocaleString()}
+                  {summary.multiSourceCount.toLocaleString(locale)}
                 </strong>{' '}
-                {zh ? '多源交叉核验' : 'cross-checked'}
+                {messages.intro.latestCrossChecked}
               </span>
               <span className="nw-mono whitespace-nowrap text-[var(--nw-ink-subtle)]">
                 v{summary.version}
@@ -177,9 +156,7 @@ export function HeroSpotlight({
           <div className="nw-card mt-5 rounded-2xl p-3.5 sm:p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
               <div className="text-xs font-semibold text-[var(--nw-ink-secondary)]">
-                {zh
-                  ? 'AI 暴露光谱分布（点击任意分级筛选）'
-                  : 'AI Exposure Spectrum — click any tier to filter'}
+                {messages.intro.spectrumHeading}
               </div>
               {activeTier && activeTier !== 'ALL' ? (
                 <button
@@ -187,13 +164,11 @@ export function HeroSpotlight({
                   onClick={() => onToggleTier('ALL')}
                   className="text-xs font-semibold text-[var(--nw-accent)] hover:underline"
                 >
-                  {zh ? '显示全部分级' : 'Show all tiers'}
+                  {messages.intro.showAllTiers}
                 </button>
               ) : (
                 <span className="text-xs text-[var(--nw-ink-subtle)]">
-                  {zh
-                    ? '0 = 不可替代 · 10 = 高度替代 · T0 = 待提交'
-                    : '0 = Irreplaceable · 10 = Core Displaced · T0 = Unverified'}
+                  {messages.intro.spectrumLegend}
                 </span>
               )}
             </div>
@@ -208,6 +183,7 @@ export function HeroSpotlight({
                 const count = summary.tierCounts[tier.id] ?? 0;
                 const pct = Math.max(count > 0 ? 1.5 : 0, (count / totalAll) * 100);
                 const tokens = getTierCssVars(tier.id);
+                const copy = getTierCopy(tier.id, locale);
                 const isSelected = activeTier === tier.id;
                 const isDimmed = activeTier && activeTier !== 'ALL' && !isSelected;
 
@@ -222,23 +198,23 @@ export function HeroSpotlight({
                       opacity: isDimmed ? 0.24 : 1
                     }}
                     className={`h-full border-r-2 border-[var(--nw-surface)] transition-all duration-150 last:border-r-0 hover:opacity-100 nw-pattern-${tier.pattern}`}
-                    title={`${tier.code} ${zh ? tier.label.zh : tier.label.en}: ${count.toLocaleString()} (${((count / totalAll) * 100).toFixed(1)}%)`}
-                    aria-label={`${tier.code} ${zh ? tier.label.zh : tier.label.en}: ${count}`}
+                    title={`${tier.code} ${copy.label}: ${count.toLocaleString(locale)} (${((count / totalAll) * 100).toFixed(1)}%)`}
+                    aria-label={`${tier.code} ${copy.label}: ${count}`}
                     aria-pressed={isSelected}
                   />
                 );
               })}
             </div>
 
-            {/* 2-line interactive tier filter tiles — zero text truncation at every breakpoint */}
+            {/* 2-line interactive tier filter tiles — locked single-line title + count to prevent wrap shift */}
             <div className="mt-2.5 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
               {EXPOSURE_TIERS.map((tier) => {
                 const count = summary.tierCounts[tier.id] ?? 0;
                 const pct = ((count / totalAll) * 100).toFixed(1);
                 const tokens = getTierCssVars(tier.id);
+                const copy = getTierCopy(tier.id, locale);
                 const isSelected = activeTier === tier.id;
                 const isUnverified = tier.id === 'unverified';
-                const compactName = COMPACT_TIER_NAME[tier.id];
 
                 return (
                   <button
@@ -246,6 +222,7 @@ export function HeroSpotlight({
                     type="button"
                     onClick={() => onToggleTier(isSelected ? 'ALL' : tier.id)}
                     aria-pressed={isSelected}
+                    title={`${tier.code} ${copy.label} — ${copy.description}`}
                     style={
                       isSelected
                         ? {
@@ -254,7 +231,7 @@ export function HeroSpotlight({
                           }
                         : undefined
                     }
-                    className={`flex flex-col gap-0.5 rounded-xl border px-3 py-2 text-left text-xs transition-all ${
+                    className={`flex min-w-0 flex-col gap-0.5 rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
                       isSelected
                         ? isUnverified
                           ? 'border-dashed shadow-xs'
@@ -262,22 +239,22 @@ export function HeroSpotlight({
                         : 'border-transparent bg-[var(--nw-surface-muted)]/60 hover:border-[var(--nw-border)] hover:bg-[var(--nw-surface-muted)]'
                     }`}
                   >
-                    <span className="flex items-center gap-1.5">
+                    <span className="flex min-w-0 items-center gap-1.5">
                       <span
                         aria-hidden="true"
                         className={`h-2.5 w-2.5 shrink-0 rounded-[2px] nw-pattern-${tier.pattern}`}
                         style={{ backgroundColor: tokens.bar }}
                       />
-                      <span className="nw-mono font-semibold" style={{ color: tokens.ink }}>
+                      <span className="nw-mono shrink-0 font-semibold" style={{ color: tokens.ink }}>
                         {tier.code}
                       </span>
-                      <span className="font-semibold text-[var(--nw-ink)] whitespace-nowrap">
-                        {zh ? compactName.zh : compactName.en}
+                      <span className="truncate font-semibold text-[var(--nw-ink)]">
+                        {copy.compactLabel}
                       </span>
                     </span>
                     <span className="nw-tabular pl-4 text-[11.5px] text-[var(--nw-ink-muted)]">
                       <strong className="font-semibold text-[var(--nw-ink-secondary)]">
-                        {count.toLocaleString()}
+                        {count.toLocaleString(locale)}
                       </strong>{' '}
                       <span className="text-[var(--nw-ink-subtle)]">({pct}%)</span>
                     </span>

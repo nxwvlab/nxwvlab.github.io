@@ -1,18 +1,25 @@
 /**
- * CompareDrawer (SRP: native <dialog> side-by-side comparison matrix for up to 4 selected occupations).
- * Depends on: hooks/useTopLayerDialog.ts, @nextwave/shared, TierBadge, lucide-react.
+ * CompareDrawer (SRP: native <dialog> side-by-side comparison matrix for up to 4 selected occupations,
+ * fully localized across all 8 languages).
+ * Depends on: hooks/useTopLayerDialog.ts, @nextwave/shared, i18n/dataLocalization.ts, TierBadge, lucide-react.
  * Excludes: table query management.
  */
 
 import { X } from 'lucide-react';
 import {
-  BARRIER_MAP,
-  SECTOR_MAP,
+  getBarrierLabel,
+  getSectorCopy,
   type Locale,
+  type LocaleDataPack,
   type OccupationRecord
 } from '@nextwave/shared';
 import { useTopLayerDialog } from '../hooks/useTopLayerDialog.js';
-import { getDisplayTitle, getSecondaryTitle } from '../lib/formatOccupationTitle.js';
+import {
+  formatTemplateString,
+  getLocalizedSecondaryTitle,
+  getLocalizedTitle
+} from '../i18n/dataLocalization.js';
+import type { UiMessages } from '../i18n/messages.js';
 import { ConsensusWhisker, TierBadge } from './TierBadge.js';
 
 interface CompareDrawerProps {
@@ -21,6 +28,8 @@ interface CompareDrawerProps {
   onClose: () => void;
   onRemove: (slug: string) => void;
   locale: Locale;
+  localePack: LocaleDataPack | null;
+  messages: UiMessages;
 }
 
 export function CompareDrawer({
@@ -28,15 +37,16 @@ export function CompareDrawer({
   open,
   onClose,
   onRemove,
-  locale
+  locale,
+  localePack,
+  messages
 }: CompareDrawerProps) {
   const isOpen = open && occupations.length > 0;
   const { dialogRef, requestAnimatedClose } = useTopLayerDialog(isOpen, onClose);
-  const zh = locale === 'zh-CN';
 
   const rows: Array<{ label: string; render: (o: OccupationRecord) => React.ReactNode }> = [
     {
-      label: zh ? '编码 / 区域' : 'Code / Region',
+      label: messages.compare.rowCodeRegion,
       render: (o) => (
         <span className="nw-mono text-xs text-[var(--nw-ink-secondary)]">
           {o.region} · {o.code}
@@ -44,17 +54,17 @@ export function CompareDrawer({
       )
     },
     {
-      label: zh ? '行业归类' : 'Unified Sector',
-      render: (o) => (zh ? SECTOR_MAP[o.sectorId].label.zh : SECTOR_MAP[o.sectorId].label.en)
+      label: messages.compare.rowSector,
+      render: (o) => getSectorCopy(o.sectorId, locale).label
     },
     {
-      label: zh ? '分级与共识分' : 'Tier & Score',
+      label: messages.compare.rowTierScore,
       render: (o) => (
         <TierBadge tierId={o.tier} score={o.metrics.consensusScore} locale={locale} />
       )
     },
     {
-      label: zh ? '跨源分歧区间' : 'Source Spread',
+      label: messages.compare.rowSpread,
       render: (o) => (
         <ConsensusWhisker
           consensusScore={o.metrics.consensusScore}
@@ -62,11 +72,12 @@ export function CompareDrawer({
           scoreMax={o.metrics.scoreMax}
           tierId={o.tier}
           citationCount={o.citations.length}
+          messages={messages}
         />
       )
     },
     {
-      label: zh ? '真实 AI 适用度 (MS)' : 'Empirical Usage (MS)',
+      label: messages.compare.rowEmpirical,
       render: (o) => (
         <span className="nw-mono text-xs">
           {o.metrics.empiricalApplicability !== null
@@ -76,7 +87,7 @@ export function CompareDrawer({
       )
     },
     {
-      label: zh ? '专家暴露度 (OpenAI)' : 'Expert Exposure (OpenAI)',
+      label: messages.compare.rowExpert,
       render: (o) => (
         <span className="nw-mono text-xs">
           {o.metrics.humanExpertExposure !== null
@@ -86,27 +97,29 @@ export function CompareDrawer({
       )
     },
     {
-      label: zh ? '就业规模' : 'Employment',
+      label: messages.compare.rowEmployment,
       render: (o) => (
         <span className="nw-mono text-xs">
           {o.metrics.employmentCount !== null
-            ? o.metrics.employmentCount.toLocaleString()
+            ? o.metrics.employmentCount.toLocaleString(locale)
             : o.metrics.employmentGroupEstimate !== null
-              ? `~${o.metrics.employmentGroupEstimate.toLocaleString()} (group)`
+              ? `~${o.metrics.employmentGroupEstimate.toLocaleString(locale)} ${messages.compare.groupSuffix}`
               : '—'}
         </span>
       )
     },
     {
-      label: zh ? '年薪中位数 (USD)' : 'Median Pay (USD)',
+      label: messages.compare.rowMedianPay,
       render: (o) => (
         <span className="nw-mono text-xs">
-          {o.metrics.medianPayUsd !== null ? `$${o.metrics.medianPayUsd.toLocaleString()}` : '—'}
+          {o.metrics.medianPayUsd !== null
+            ? `$${o.metrics.medianPayUsd.toLocaleString(locale)}`
+            : '—'}
         </span>
       )
     },
     {
-      label: zh ? '壁垒标签' : 'Barriers',
+      label: messages.compare.rowBarriers,
       render: (o) => (
         <div className="flex flex-wrap gap-1">
           {o.barrierTags.map((b) => (
@@ -114,14 +127,14 @@ export function CompareDrawer({
               key={b}
               className="rounded-md border border-[var(--nw-border)] bg-[var(--nw-surface-muted)] px-2 py-0.5 text-xs text-[var(--nw-ink-secondary)]"
             >
-              {zh ? BARRIER_MAP[b].label.zh : BARRIER_MAP[b].label.en}
+              {getBarrierLabel(b, locale)}
             </span>
           ))}
         </div>
       )
     },
     {
-      label: zh ? '可验证出处数' : 'Verified Citations',
+      label: messages.compare.rowCitations,
       render: (o) => <span className="nw-mono text-xs font-semibold">{o.citations.length}</span>
     }
   ];
@@ -137,15 +150,13 @@ export function CompareDrawer({
         <>
           <div className="flex items-center justify-between border-b border-[var(--nw-border)] px-6 py-4">
             <h1 id="nw-compare-title" className="nw-display text-lg text-[var(--nw-ink)] sm:text-xl">
-              {zh
-                ? `并排对比（${occupations.length} 个职业）`
-                : `Side-by-Side Comparison (${occupations.length} roles)`}
+              {formatTemplateString(messages.compare.titleTemplate, { count: occupations.length })}
             </h1>
             <button
               type="button"
               onClick={() => void requestAnimatedClose()}
               className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] text-[var(--nw-ink-muted)] hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]"
-              aria-label="Close comparison"
+              aria-label={messages.compare.closeAria}
             >
               <X className="h-4 w-4" strokeWidth={1.8} />
             </button>
@@ -159,36 +170,40 @@ export function CompareDrawer({
                     scope="col"
                     className="w-44 px-5 py-3.5 text-xs font-semibold text-[var(--nw-ink-muted)]"
                   >
-                    {zh ? '可验证维度' : 'Dimension'}
+                    {messages.compare.dimensionHeader}
                   </th>
-                  {occupations.map((occ) => (
-                    <th
-                      scope="col"
-                      key={occ.slug}
-                      className="min-w-[210px] border-l border-[var(--nw-divider)] px-4 py-3.5 align-top"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <div className="font-bold text-[var(--nw-ink)]">
-                            {getDisplayTitle(occ, locale)}
+                  {occupations.map((occ) => {
+                    const displayTitle = getLocalizedTitle(occ, locale, localePack);
+                    const secondaryTitle = getLocalizedSecondaryTitle(occ, locale, localePack);
+                    return (
+                      <th
+                        scope="col"
+                        key={occ.slug}
+                        className="min-w-[210px] border-l border-[var(--nw-divider)] px-4 py-3.5 align-top"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="font-bold text-[var(--nw-ink)]">{displayTitle}</div>
+                            {secondaryTitle && (
+                              <div className="mt-0.5 text-xs font-normal text-[var(--nw-ink-muted)]">
+                                {secondaryTitle}
+                              </div>
+                            )}
                           </div>
-                          {getSecondaryTitle(occ, locale) && (
-                            <div className="mt-0.5 text-xs font-normal text-[var(--nw-ink-muted)]">
-                              {getSecondaryTitle(occ, locale)}
-                            </div>
-                          )}
+                          <button
+                            type="button"
+                            onClick={() => onRemove(occ.slug)}
+                            className="rounded-lg p-1 text-[var(--nw-ink-subtle)] hover:bg-[var(--nw-surface-hover)] hover:text-[var(--nw-ink)]"
+                            aria-label={formatTemplateString(messages.compare.removeAria, {
+                              title: displayTitle
+                            })}
+                          >
+                            <X className="h-3.5 w-3.5" strokeWidth={1.8} />
+                          </button>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => onRemove(occ.slug)}
-                          className="rounded-lg p-1 text-[var(--nw-ink-subtle)] hover:bg-[var(--nw-surface-hover)] hover:text-[var(--nw-ink)]"
-                          aria-label={`Remove ${zh ? occ.titleZh : occ.titleEn}`}
-                        >
-                          <X className="h-3.5 w-3.5" strokeWidth={1.8} />
-                        </button>
-                      </div>
-                    </th>
-                  ))}
+                      </th>
+                    );
+                  })}
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--nw-divider)]">

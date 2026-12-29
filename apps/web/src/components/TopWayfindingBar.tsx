@@ -1,7 +1,8 @@
 /**
- * TopWayfindingBar (SRP: compact frosted studio header — lowercase brand mark,
- * segmented workspace tabs, Cmd+K palette trigger, GitHub link, two-state theme toggle, language switch).
- * Depends on: lucide-react, hooks/useColorScheme.ts, hooks/useWorkbenchUrlState.ts, i18n/messages.ts.
+ * TopWayfindingBar (SRP: compact frosted studio header with symmetric grid layout preventing
+ * horizontal reflow across all 8 languages, Cmd+K palette trigger, GitHub link, theme toggle,
+ * and zero-reflow LanguageDropdown).
+ * Depends on: lucide-react, LanguageDropdown, hooks/useWorkbenchUrlState.ts, i18n/messages.ts.
  * Excludes: table state and data fetching.
  */
 
@@ -10,13 +11,15 @@ import type { Locale } from '@nextwave/shared';
 import type { ApiRuntimeMode } from '../api/client.js';
 import type { WorkspaceTab } from '../hooks/useWorkbenchUrlState.js';
 import type { UiMessages } from '../i18n/messages.js';
+import { LanguageDropdown } from './LanguageDropdown.js';
 
 interface TopWayfindingBarProps {
   activeTab: WorkspaceTab;
   onSelectTab: (tab: WorkspaceTab) => void;
   onOpenPalette: () => void;
   locale: Locale;
-  onToggleLocale: () => void;
+  pendingLocale: Locale | null;
+  onSelectLocale: (locale: Locale) => void;
   onToggleTheme: () => void;
   runtimeMode: ApiRuntimeMode;
   datasetVersion: string;
@@ -41,31 +44,31 @@ export function TopWayfindingBar({
   onSelectTab,
   onOpenPalette,
   locale,
-  onToggleLocale,
+  pendingLocale,
+  onSelectLocale,
   onToggleTheme,
   runtimeMode,
   datasetVersion,
   messages
 }: TopWayfindingBarProps) {
-  const zh = locale === 'zh-CN';
   const navItems: Array<{ id: WorkspaceTab; label: string; shortLabel: string }> = [
-    { id: 'explorer', label: messages.nav.explorer, shortLabel: zh ? '图谱' : 'Explorer' },
-    { id: 'submit', label: messages.nav.submit, shortLabel: zh ? '提交' : 'Submit' },
-    { id: 'subscribe', label: messages.nav.subscribe, shortLabel: zh ? '订阅' : 'Feeds' },
-    { id: 'api', label: messages.nav.api, shortLabel: 'API' },
-    { id: 'sources', label: messages.nav.sources, shortLabel: zh ? '出处' : 'Sources' }
+    { id: 'explorer', label: messages.nav.explorer, shortLabel: messages.nav.explorerShort },
+    { id: 'submit', label: messages.nav.submit, shortLabel: messages.nav.submitShort },
+    { id: 'subscribe', label: messages.nav.subscribe, shortLabel: messages.nav.subscribeShort },
+    { id: 'api', label: messages.nav.api, shortLabel: messages.nav.apiShort },
+    { id: 'sources', label: messages.nav.sources, shortLabel: messages.nav.sourcesShort }
   ];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--nw-border)] bg-[var(--nw-header-bg)] backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-6">
+    <header className="nw-header-bar sticky top-0 z-30 border-b border-[var(--nw-border)] bg-[var(--nw-header-bg)] backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-2 px-4 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-3">
         {/* Brand lockup — strictly lowercase nextwave */}
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2.5 justify-self-start">
           <button
             type="button"
             onClick={() => onSelectTab('explorer')}
             className="group flex items-center gap-2.5 rounded-lg text-left"
-            aria-label="nextwave — home"
+            aria-label={messages.nav.homeAria}
           >
             <img
               src={`${import.meta.env.BASE_URL}logo.svg`}
@@ -92,10 +95,10 @@ export function TopWayfindingBar({
           </span>
         </div>
 
-        {/* Desktop segmented pill navigation */}
+        {/* Desktop segmented pill navigation — centered grid column keeps brand & utility slots anchored */}
         <nav
-          aria-label="Primary"
-          className="hidden items-center gap-0.5 rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface-muted)] p-1 md:flex"
+          aria-label={messages.nav.primaryAria}
+          className="hidden items-center gap-0.5 justify-self-center rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface-muted)] p-1 md:flex"
         >
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
@@ -105,7 +108,7 @@ export function TopWayfindingBar({
                 type="button"
                 onClick={() => onSelectTab(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all duration-150 ${
+                className={`min-w-[78px] whitespace-nowrap rounded-lg px-2.5 py-1.5 text-center text-[13px] font-medium transition-colors duration-150 lg:min-w-[84px] lg:px-3 ${
                   isActive
                     ? 'bg-[var(--nw-surface)] text-[var(--nw-ink)] shadow-[var(--nw-pill-shadow)]'
                     : 'text-[var(--nw-ink-muted)] hover:text-[var(--nw-ink)]'
@@ -117,19 +120,19 @@ export function TopWayfindingBar({
           })}
         </nav>
 
-        {/* Quick actions: Command Palette, GitHub, Theme, Locale */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        {/* Quick actions: Command Palette, GitHub, Theme, Fixed-Width Language Dropdown */}
+        <div className="flex shrink-0 items-center justify-self-end gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={onOpenPalette}
-            className="inline-flex h-9 items-center gap-2 rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] px-2.5 text-[13px] text-[var(--nw-ink-muted)] transition-colors hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)] sm:px-3"
-            aria-label={zh ? '打开快捷搜索面板 (⌘K)' : 'Open command palette (⌘K)'}
+            className="inline-flex h-9 items-center justify-between gap-2 rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] px-2.5 text-[13px] text-[var(--nw-ink-muted)] transition-colors hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)] lg:w-[152px] lg:px-3"
+            aria-label={messages.nav.openPaletteAria}
           >
-            <Search className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
-            <span className="hidden lg:inline">
-              {zh ? '搜索职业…' : 'Quick jump…'}
+            <span className="flex min-w-0 items-center gap-2">
+              <Search className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
+              <span className="hidden truncate lg:inline">{messages.nav.quickJump}</span>
             </span>
-            <kbd className="nw-mono hidden rounded-md border border-[var(--nw-border)] bg-[var(--nw-surface-muted)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--nw-ink-muted)] sm:inline">
+            <kbd className="nw-mono hidden shrink-0 rounded-md border border-[var(--nw-border)] bg-[var(--nw-surface-muted)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--nw-ink-muted)] sm:inline">
               ⌘K
             </kbd>
           </button>
@@ -138,8 +141,8 @@ export function TopWayfindingBar({
             href="https://github.com/nxwvlab/nextwave"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] text-[var(--nw-ink-muted)] transition-colors hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]"
-            aria-label="nextwave on GitHub"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] text-[var(--nw-ink-muted)] transition-colors hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]"
+            aria-label={messages.nav.githubAria}
             title="github.com/nxwvlab/nextwave"
           >
             <GithubMark className="h-4 w-4" />
@@ -148,33 +151,31 @@ export function TopWayfindingBar({
           <button
             type="button"
             onClick={onToggleTheme}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] text-[var(--nw-ink-muted)] transition-colors hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]"
-            title={zh ? '切换浅色 / 深色模式' : 'Toggle light / dark theme'}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] text-[var(--nw-ink-muted)] transition-colors hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]"
+            title={messages.nav.themeToggleTitle}
           >
             <span className="nw-theme-icon-sun items-center justify-center">
               <Sun className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              <span className="sr-only">{zh ? '切换到浅色模式' : 'Switch to light theme'}</span>
+              <span className="sr-only">{messages.nav.switchToLight}</span>
             </span>
             <span className="nw-theme-icon-moon items-center justify-center">
               <Moon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              <span className="sr-only">{zh ? '切换到深色模式' : 'Switch to dark theme'}</span>
+              <span className="sr-only">{messages.nav.switchToDark}</span>
             </span>
           </button>
 
-          <button
-            type="button"
-            onClick={onToggleLocale}
-            className="inline-flex h-9 items-center justify-center rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] px-2.5 text-[13px] font-semibold text-[var(--nw-ink-secondary)] transition-colors hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]"
-            aria-label={zh ? 'Switch to English' : '切换到中文'}
-          >
-            {zh ? 'EN' : '中文'}
-          </button>
+          <LanguageDropdown
+            locale={locale}
+            pendingLocale={pendingLocale}
+            onSelectLocale={onSelectLocale}
+            messages={messages}
+          />
         </div>
       </div>
 
       {/* Mobile / tablet compact single-row tab strip */}
       <nav
-        aria-label="Mobile navigation"
+        aria-label={messages.nav.mobileAria}
         className="flex items-center gap-1 overflow-x-auto border-t border-[var(--nw-divider)] px-3 py-1.5 md:hidden"
       >
         {navItems.map((item) => {

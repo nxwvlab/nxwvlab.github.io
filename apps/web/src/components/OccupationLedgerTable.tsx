@@ -1,7 +1,8 @@
 /**
- * OccupationLedgerTable (SRP: full-width accessible sortable ledger table with numbered pagination,
- * aria-sort column semantics, status live announcements, consensus whiskers, and mobile stacked cards).
- * Depends on: @nextwave/shared taxonomy, TierBadge, lucide-react, i18n/messages.ts.
+ * OccupationLedgerTable (SRP: full-width accessible sortable ledger table with fixed column widths
+ * so switching between all 8 languages never shifts column layout, numbered pagination,
+ * aria-sort semantics, localized workforce formatting, and mobile stacked cards).
+ * Depends on: @nextwave/shared taxonomy, i18n/dataLocalization.ts, TierBadge, lucide-react, i18n/messages.ts.
  * Excludes: network requests and URL persistence.
  */
 
@@ -14,14 +15,20 @@ import {
   Scale
 } from 'lucide-react';
 import {
-  BARRIER_MAP,
+  getBarrierLabel,
   SECTOR_MAP,
   type Locale,
+  type LocaleDataPack,
   type OccupationQueryParams,
   type OccupationRecord
 } from '@nextwave/shared';
+import {
+  formatTemplateString,
+  getLocalizedSecondaryTitle,
+  getLocalizedSubCategory,
+  getLocalizedTitle
+} from '../i18n/dataLocalization.js';
 import type { UiMessages } from '../i18n/messages.js';
-import { getDisplayTitle, getSecondaryTitle } from '../lib/formatOccupationTitle.js';
 import { ConsensusWhisker, TierBadge } from './TierBadge.js';
 
 interface OccupationLedgerTableProps {
@@ -40,31 +47,36 @@ interface OccupationLedgerTableProps {
   onResetFilters: () => void;
   onJumpSubmitForRole: (occ?: OccupationRecord) => void;
   locale: Locale;
+  localePack: LocaleDataPack | null;
   messages: UiMessages;
 }
 
 function formatWorkforce(
   occ: OccupationRecord,
-  locale: Locale
+  locale: Locale,
+  messages: UiMessages
 ): { primary: string; sub: string | null } {
+  const isCjkTenThousand = locale === 'zh-CN' || locale === 'zh-TW' || locale === 'ja' || locale === 'ko';
+  const unitTenThousand =
+    locale === 'zh-CN' ? '万' : locale === 'zh-TW' ? '萬' : locale === 'ja' ? '万' : '만';
+
   if (occ.metrics.employmentCount !== null) {
     const val = occ.metrics.employmentCount;
     return {
       primary:
-        locale === 'zh-CN' && val >= 10000
-          ? `${(val / 10000).toFixed(1)}万`
-          : val.toLocaleString(),
-      sub: 'BLS 2024'
+        isCjkTenThousand && val >= 10000
+          ? `${(val / 10000).toFixed(1)}${unitTenThousand}`
+          : val.toLocaleString(locale),
+      sub: messages.workbench.workforceBls
     };
   }
   if (occ.metrics.employmentGroupEstimate !== null) {
     const val = occ.metrics.employmentGroupEstimate;
     return {
-      primary:
-        locale === 'zh-CN'
-          ? `~${(val / 10000).toFixed(1)}万`
-          : `~${(val / 1_000_000).toFixed(2)}M`,
-      sub: locale === 'zh-CN' ? '七普中类' : 'CN Group'
+      primary: isCjkTenThousand
+        ? `~${(val / 10000).toFixed(1)}${unitTenThousand}`
+        : `~${(val / 1_000_000).toFixed(2)}M`,
+      sub: messages.workbench.workforceCnGroup
     };
   }
   return { primary: '—', sub: null };
@@ -100,9 +112,9 @@ export function OccupationLedgerTable({
   onResetFilters,
   onJumpSubmitForRole,
   locale,
+  localePack,
   messages
 }: OccupationLedgerTableProps) {
-  const zh = locale === 'zh-CN';
   const scoreColActive = sortBy === 'score_desc' || sortBy === 'score_asc';
   const titleColActive = sortBy === 'title_asc';
   const citeColActive = sortBy === 'citations_desc';
@@ -110,18 +122,18 @@ export function OccupationLedgerTable({
 
   const sortStatusAnnouncement = useMemo(() => {
     const map: Record<NonNullable<OccupationQueryParams['sortBy']>, string> = {
-      score_desc: zh ? '已按替代分从高到低排序' : 'Sorted by AI exposure score, descending',
-      score_asc: zh ? '已按替代分从低到高排序' : 'Sorted by AI exposure score, ascending',
-      citations_desc: zh ? '已按出处数量从多到少排序' : 'Sorted by verified citations, descending',
-      employment_desc: zh ? '已按就业规模从高到低排序' : 'Sorted by workforce size, descending',
-      title_asc: zh ? '已按职业名称 A 到 Z 排序' : 'Sorted by occupation title, ascending'
+      score_desc: messages.workbench.sortStatusScoreDesc,
+      score_asc: messages.workbench.sortStatusScoreAsc,
+      citations_desc: messages.workbench.sortStatusCitationsDesc,
+      employment_desc: messages.workbench.sortStatusEmploymentDesc,
+      title_asc: messages.workbench.sortStatusTitleAsc
     };
-    return `${map[sortBy]}, ${totalMatched.toLocaleString()} ${messages.workbench.occupationsUnit}`;
-  }, [sortBy, totalMatched, zh, messages.workbench.occupationsUnit]);
+    return `${map[sortBy]}, ${totalMatched.toLocaleString(locale)} ${messages.workbench.occupationsUnit}`;
+  }, [sortBy, totalMatched, locale, messages.workbench]);
 
   const pageNumbers = useMemo(() => getPageWindow(page, totalPages), [page, totalPages]);
 
-  if (loading) {
+  if (loading && items.length === 0) {
     return (
       <div className="nw-card divide-y divide-[var(--nw-divider)] overflow-hidden rounded-2xl">
         {Array.from({ length: 10 }).map((_, i) => (
@@ -138,7 +150,7 @@ export function OccupationLedgerTable({
     );
   }
 
-  if (items.length === 0) {
+  if (!loading && items.length === 0) {
     return (
       <div className="nw-card flex flex-col items-center justify-center rounded-2xl px-6 py-20 text-center">
         <p className="nw-display text-xl text-[var(--nw-ink)]">{messages.workbench.emptyTitle}</p>
@@ -184,6 +196,8 @@ export function OccupationLedgerTable({
           const isCompared = compareSlugs.includes(occ.slug);
           const sector = SECTOR_MAP[occ.sectorId];
           const isUnverified = occ.verificationStatus === 'unverified';
+          const displayTitle = getLocalizedTitle(occ, locale, localePack);
+          const subCat = getLocalizedSubCategory(occ, locale, localePack);
 
           return (
             <div
@@ -201,7 +215,9 @@ export function OccupationLedgerTable({
                     disabled={!isCompared && compareSlugs.length >= 4}
                     onClick={(e) => e.stopPropagation()}
                     onChange={() => onToggleCompare(occ)}
-                    aria-label={`Compare ${zh ? occ.titleZh : occ.titleEn}`}
+                    aria-label={formatTemplateString(messages.workbench.compareRoleAria, {
+                      title: displayTitle
+                    })}
                     className="h-4 w-4 rounded accent-[var(--nw-accent-solid)]"
                   />
                   <span className="nw-mono rounded bg-[var(--nw-surface-muted)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--nw-ink-muted)]">
@@ -219,11 +235,10 @@ export function OccupationLedgerTable({
               <div className="mt-2.5 flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="text-[15px] font-semibold leading-snug text-[var(--nw-ink)]">
-                    {getDisplayTitle(occ, locale)}
+                    {displayTitle}
                   </div>
                   <div className="mt-1 truncate text-xs text-[var(--nw-ink-muted)]">
-                    <span className="nw-mono font-medium">{sector.code}</span>{' '}
-                    {zh ? occ.subCategoryZh : occ.subCategoryEn}
+                    <span className="nw-mono font-medium">{sector.code}</span> {subCat}
                   </div>
                 </div>
                 <ChevronRight
@@ -239,6 +254,7 @@ export function OccupationLedgerTable({
                   scoreMax={occ.metrics.scoreMax}
                   tierId={occ.tier}
                   citationCount={occ.citations.length}
+                  messages={messages}
                 />
                 <div className="flex shrink-0 items-center gap-2">
                   <span
@@ -269,16 +285,16 @@ export function OccupationLedgerTable({
         })}
       </div>
 
-      {/* Desktop & tablet semantic sortable data table (>= 640px) */}
+      {/* Desktop & tablet semantic sortable data table (>= 640px) — table-fixed guarantees zero column shift across locales */}
       <div
         role="region"
         aria-labelledby="nextwave-ledger-caption"
         tabIndex={0}
         className="hidden overflow-x-auto sm:block"
       >
-        <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+        <table className="w-full min-w-[720px] table-fixed border-collapse text-left text-sm">
           <caption id="nextwave-ledger-caption" className="sr-only">
-            {zh ? '可验证职业 AI 暴露与不可替代台账' : 'Verifiable occupational AI exposure ledger'}
+            {messages.workbench.tableCaption}
           </caption>
           <thead>
             <tr className="border-b border-[var(--nw-border)] bg-[var(--nw-surface-muted)]/70 text-xs font-semibold text-[var(--nw-ink-muted)]">
@@ -294,15 +310,15 @@ export function OccupationLedgerTable({
               <th
                 scope="col"
                 aria-sort={titleColActive ? 'ascending' : undefined}
-                className={`min-w-[240px] p-0 ${titleColActive ? 'bg-[var(--nw-col-focus)] text-[var(--nw-ink)]' : ''}`}
+                className={`p-0 ${titleColActive ? 'bg-[var(--nw-col-focus)] text-[var(--nw-ink)]' : ''}`}
               >
                 <button
                   type="button"
-                  aria-description="Sortable"
+                  aria-description={messages.workbench.sortableAria}
                   onClick={() => onChangeSort('title_asc')}
                   className="flex min-h-10 w-full items-center gap-1.5 px-3 py-3 text-left transition-colors hover:text-[var(--nw-ink)]"
                 >
-                  <span>{messages.workbench.colOccupation}</span>
+                  <span className="truncate">{messages.workbench.colOccupation}</span>
                   <ArrowDown
                     aria-hidden="true"
                     className="nw-sort-icon h-3.5 w-3.5 shrink-0 transition-transform"
@@ -320,15 +336,15 @@ export function OccupationLedgerTable({
                       ? 'ascending'
                       : undefined
                 }
-                className={`w-[196px] p-0 whitespace-nowrap ${scoreColActive ? 'bg-[var(--nw-col-focus)] text-[var(--nw-ink)]' : ''}`}
+                className={`w-[216px] p-0 whitespace-nowrap ${scoreColActive ? 'bg-[var(--nw-col-focus)] text-[var(--nw-ink)]' : ''}`}
               >
                 <button
                   type="button"
-                  aria-description="Sortable"
+                  aria-description={messages.workbench.sortableAria}
                   onClick={() => onChangeSort(sortBy === 'score_desc' ? 'score_asc' : 'score_desc')}
                   className="flex min-h-10 w-full items-center gap-1.5 px-3 py-3 text-left transition-colors hover:text-[var(--nw-ink)]"
                 >
-                  <span>{messages.workbench.colTierScore}</span>
+                  <span className="truncate">{messages.workbench.colTierScore}</span>
                   <ArrowDown
                     aria-hidden="true"
                     className="nw-sort-icon h-3.5 w-3.5 shrink-0 transition-transform"
@@ -337,26 +353,26 @@ export function OccupationLedgerTable({
                 </button>
               </th>
 
-              <th scope="col" className="hidden w-[164px] px-3 py-3 whitespace-nowrap md:table-cell">
-                {messages.workbench.colConsensus}
+              <th scope="col" className="hidden w-[166px] px-3 py-3 whitespace-nowrap md:table-cell">
+                <span className="block truncate">{messages.workbench.colConsensus}</span>
               </th>
 
-              <th scope="col" className="hidden min-w-[136px] px-3 py-3 whitespace-nowrap xl:table-cell">
-                {messages.workbench.colBarriers}
+              <th scope="col" className="hidden w-[176px] px-3 py-3 whitespace-nowrap xl:table-cell">
+                <span className="block truncate">{messages.workbench.colBarriers}</span>
               </th>
 
               <th
                 scope="col"
                 aria-sort={citeColActive ? 'descending' : undefined}
-                className={`w-24 p-0 text-right whitespace-nowrap ${citeColActive ? 'bg-[var(--nw-col-focus)] text-[var(--nw-ink)]' : ''}`}
+                className={`w-[92px] p-0 text-right whitespace-nowrap ${citeColActive ? 'bg-[var(--nw-col-focus)] text-[var(--nw-ink)]' : ''}`}
               >
                 <button
                   type="button"
-                  aria-description="Sortable"
+                  aria-description={messages.workbench.sortableAria}
                   onClick={() => onChangeSort('citations_desc')}
                   className="flex min-h-10 w-full items-center justify-end gap-1 px-3 py-3 text-right transition-colors hover:text-[var(--nw-ink)]"
                 >
-                  <span>{messages.workbench.colSources}</span>
+                  <span className="truncate">{messages.workbench.colSources}</span>
                   <ArrowDown
                     aria-hidden="true"
                     className="nw-sort-icon h-3.5 w-3.5 shrink-0 transition-transform"
@@ -368,15 +384,15 @@ export function OccupationLedgerTable({
               <th
                 scope="col"
                 aria-sort={empColActive ? 'descending' : undefined}
-                className={`hidden w-28 p-0 text-right whitespace-nowrap lg:table-cell ${empColActive ? 'bg-[var(--nw-col-focus)] text-[var(--nw-ink)]' : ''}`}
+                className={`hidden w-[116px] p-0 text-right whitespace-nowrap lg:table-cell ${empColActive ? 'bg-[var(--nw-col-focus)] text-[var(--nw-ink)]' : ''}`}
               >
                 <button
                   type="button"
-                  aria-description="Sortable"
+                  aria-description={messages.workbench.sortableAria}
                   onClick={() => onChangeSort('employment_desc')}
                   className="flex min-h-10 w-full items-center justify-end gap-1 px-3 py-3 text-right transition-colors hover:text-[var(--nw-ink)]"
                 >
-                  <span>{messages.workbench.colEmployment}</span>
+                  <span className="truncate">{messages.workbench.colEmployment}</span>
                   <ArrowDown
                     aria-hidden="true"
                     className="nw-sort-icon h-3.5 w-3.5 shrink-0 transition-transform"
@@ -386,7 +402,7 @@ export function OccupationLedgerTable({
               </th>
 
               <th scope="col" className="w-9 px-2 py-3">
-                <span className="sr-only">{zh ? '查看详情' : 'Inspect'}</span>
+                <span className="sr-only">{messages.workbench.inspectSr}</span>
               </th>
             </tr>
           </thead>
@@ -396,8 +412,11 @@ export function OccupationLedgerTable({
               const isSelected = selectedSlug === occ.slug;
               const isCompared = compareSlugs.includes(occ.slug);
               const sector = SECTOR_MAP[occ.sectorId];
-              const wf = formatWorkforce(occ, locale);
+              const wf = formatWorkforce(occ, locale, messages);
               const isUnverified = occ.verificationStatus === 'unverified';
+              const displayTitle = getLocalizedTitle(occ, locale, localePack);
+              const secondaryTitle = getLocalizedSecondaryTitle(occ, locale, localePack);
+              const subCat = getLocalizedSubCategory(occ, locale, localePack);
 
               return (
                 <tr
@@ -426,37 +445,44 @@ export function OccupationLedgerTable({
                       checked={isCompared}
                       disabled={!isCompared && compareSlugs.length >= 4}
                       onChange={() => onToggleCompare(occ)}
-                      aria-label={`Compare ${zh ? occ.titleZh : occ.titleEn}`}
+                      aria-label={formatTemplateString(messages.workbench.compareRoleAria, {
+                        title: displayTitle
+                      })}
                       className="h-4 w-4 cursor-pointer rounded accent-[var(--nw-accent-solid)] disabled:cursor-not-allowed disabled:opacity-35"
                     />
                   </td>
 
-                  {/* Occupation Title + Region/Code/Sector Metadata */}
+                  {/* Occupation Title + Region/Code/Sector Metadata — single-line ellipsis keeps row height stable */}
                   <td
                     className={`px-3 py-3.5 align-middle ${titleColActive && !isSelected ? 'bg-[var(--nw-col-focus)]' : ''}`}
                   >
-                    <div className="flex flex-col gap-1">
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-[14.5px] font-semibold text-[var(--nw-ink)] transition-colors group-hover:text-[var(--nw-accent)]">
-                          {getDisplayTitle(occ, locale)}
+                    <div className="flex min-w-0 flex-col gap-1">
+                      <div className="flex min-w-0 items-baseline gap-2">
+                        <span
+                          title={displayTitle}
+                          className="truncate text-[14.5px] font-semibold text-[var(--nw-ink)] transition-colors group-hover:text-[var(--nw-accent)]"
+                        >
+                          {displayTitle}
                         </span>
-                        {getSecondaryTitle(occ, locale) && (
-                          <span className="hidden truncate max-w-[200px] text-xs text-[var(--nw-ink-subtle)] 2xl:inline">
-                            {getSecondaryTitle(occ, locale)}
+                        {secondaryTitle && (
+                          <span
+                            title={secondaryTitle}
+                            className="hidden max-w-[180px] shrink-0 truncate text-xs text-[var(--nw-ink-subtle)] 2xl:inline"
+                          >
+                            {secondaryTitle}
                           </span>
                         )}
                       </div>
-                      <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--nw-ink-muted)]">
-                        <span className="nw-mono rounded bg-[var(--nw-surface-muted)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--nw-ink-secondary)]">
+                      <div className="flex min-w-0 items-center gap-1.5 text-xs text-[var(--nw-ink-muted)]">
+                        <span className="nw-mono shrink-0 rounded bg-[var(--nw-surface-muted)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--nw-ink-secondary)]">
                           {occ.region}
                         </span>
-                        <span className="nw-mono text-[11.5px] text-[var(--nw-ink-subtle)]">
+                        <span className="nw-mono shrink-0 text-[11.5px] text-[var(--nw-ink-subtle)]">
                           {occ.code}
                         </span>
-                        <span aria-hidden="true" className="text-[var(--nw-border-strong)]">·</span>
-                        <span className="truncate max-w-[260px]">
-                          <span className="nw-mono text-[11px]">{sector.code}</span>{' '}
-                          {zh ? occ.subCategoryZh : occ.subCategoryEn}
+                        <span aria-hidden="true" className="shrink-0 text-[var(--nw-border-strong)]">·</span>
+                        <span className="truncate" title={`${sector.code} ${subCat}`}>
+                          <span className="nw-mono text-[11px]">{sector.code}</span> {subCat}
                         </span>
                       </div>
                     </div>
@@ -495,20 +521,30 @@ export function OccupationLedgerTable({
                       scoreMax={occ.metrics.scoreMax}
                       tierId={occ.tier}
                       citationCount={occ.citations.length}
+                      messages={messages}
                     />
                   </td>
 
                   {/* Task Barrier Pills */}
                   <td className="hidden px-3 py-3.5 align-middle xl:table-cell">
-                    <div className="flex flex-wrap gap-1">
-                      {occ.barrierTags.slice(0, 2).map((tagId) => (
+                    <div className="flex flex-nowrap gap-1 overflow-hidden">
+                      {occ.barrierTags.slice(0, 1).map((tagId) => (
                         <span
                           key={tagId}
-                          className="rounded-md border border-[var(--nw-border)] bg-[var(--nw-surface-muted)] px-2 py-0.5 text-[11.5px] text-[var(--nw-ink-secondary)]"
+                          title={occ.barrierTags.map((b) => getBarrierLabel(b, locale)).join(' · ')}
+                          className="truncate rounded-md border border-[var(--nw-border)] bg-[var(--nw-surface-muted)] px-2 py-0.5 text-[11.5px] text-[var(--nw-ink-secondary)]"
                         >
-                          {zh ? BARRIER_MAP[tagId].label.zh : BARRIER_MAP[tagId].label.en}
+                          {getBarrierLabel(tagId, locale)}
                         </span>
                       ))}
+                      {occ.barrierTags.length > 1 && (
+                        <span
+                          title={occ.barrierTags.map((b) => getBarrierLabel(b, locale)).join(' · ')}
+                          className="nw-mono shrink-0 rounded-md border border-[var(--nw-border)] bg-[var(--nw-surface-muted)] px-1.5 py-0.5 text-[11px] text-[var(--nw-ink-subtle)]"
+                        >
+                          +{occ.barrierTags.length - 1}
+                        </span>
+                      )}
                     </div>
                   </td>
 
@@ -534,7 +570,9 @@ export function OccupationLedgerTable({
                     className={`hidden px-3 py-3.5 text-right align-middle whitespace-nowrap lg:table-cell ${empColActive && !isSelected ? 'bg-[var(--nw-col-focus)]' : ''}`}
                   >
                     <div className="nw-mono text-[13px] font-medium text-[var(--nw-ink)]">{wf.primary}</div>
-                    {wf.sub && <div className="text-[11px] text-[var(--nw-ink-subtle)]">{wf.sub}</div>}
+                    {wf.sub && (
+                      <div className="truncate text-[11px] text-[var(--nw-ink-subtle)]">{wf.sub}</div>
+                    )}
                   </td>
 
                   {/* Inspect affordance chevron */}
@@ -555,9 +593,11 @@ export function OccupationLedgerTable({
       {/* Smart Numbered Pagination Footer */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--nw-border)] bg-[var(--nw-surface-muted)]/40 px-4 py-3 text-xs sm:px-5">
         <span className="nw-tabular text-[var(--nw-ink-muted)]">
-          {zh
-            ? `第 ${rangeStart.toLocaleString()}–${rangeEnd.toLocaleString()} 条，共 ${totalMatched.toLocaleString()} 个职业`
-            : `Showing ${rangeStart.toLocaleString()}–${rangeEnd.toLocaleString()} of ${totalMatched.toLocaleString()}`}
+          {formatTemplateString(messages.workbench.showingRange, {
+            start: rangeStart.toLocaleString(locale),
+            end: rangeEnd.toLocaleString(locale),
+            total: totalMatched.toLocaleString(locale)
+          })}
         </span>
 
         <div className="flex items-center gap-1">

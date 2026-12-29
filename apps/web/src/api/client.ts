@@ -14,6 +14,7 @@ import {
   type CommunitySubmissionInput,
   type CommunitySubmissionRecord,
   type DatasetSummary,
+  type OccupationQueryExecutionOptions,
   type OccupationQueryParams,
   type OccupationRecord,
   type PaginatedResponse,
@@ -36,8 +37,14 @@ export interface INextwaveClient {
   getStaticDataBase(): string;
   detectMode(): Promise<ApiRuntimeMode>;
   getSummary(): Promise<{ summary: DatasetSummary; mode: ApiRuntimeMode }>;
-  queryOccupations(params: OccupationQueryParams): Promise<PaginatedResponse<OccupationRecord>>;
-  getAllForMatrix(params: OccupationQueryParams): Promise<OccupationRecord[]>;
+  queryOccupations(
+    params: OccupationQueryParams,
+    options?: OccupationQueryExecutionOptions
+  ): Promise<PaginatedResponse<OccupationRecord>>;
+  getAllForMatrix(
+    params: OccupationQueryParams,
+    options?: OccupationQueryExecutionOptions
+  ): Promise<OccupationRecord[]>;
   getOccupationDetail(
     slug: string
   ): Promise<{ occupation: OccupationRecord; communitySubmissions: CommunitySubmissionRecord[] } | null>;
@@ -137,17 +144,23 @@ class NextwaveClient implements INextwaveClient {
     return { summary: this.cachedSummary, mode };
   }
 
-  async queryOccupations(params: OccupationQueryParams): Promise<PaginatedResponse<OccupationRecord>> {
+  async queryOccupations(
+    params: OccupationQueryParams,
+    options?: OccupationQueryExecutionOptions
+  ): Promise<PaginatedResponse<OccupationRecord>> {
     const mode = await this.detectMode();
-    if (mode === 'worker_d1') {
+    if (mode === 'worker_d1' && !options?.getSearchText) {
       const qs = buildQueryString(params);
       const res = await fetch(`${CONFIGURED_API_BASE}/api/v1/occupations${qs ? `?${qs}` : ''}`);
       if (res.ok) {
         return (await res.json()) as PaginatedResponse<OccupationRecord>;
       }
     }
-    const [all, { summary }] = await Promise.all([this.loadStaticDataset(), this.getSummary()]);
-    const filtered = filterAndSortOccupations(all, params);
+    const [all, { summary }] = await Promise.all([
+      mode === 'worker_d1' ? this.loadLiveSnapshot() : this.loadStaticDataset(),
+      this.getSummary()
+    ]);
+    const filtered = filterAndSortOccupations(all, params, options);
     return {
       data: filtered.items,
       meta: {
@@ -156,15 +169,18 @@ class NextwaveClient implements INextwaveClient {
         limit: filtered.limit,
         totalPages: filtered.totalPages,
         datasetVersion: summary.version,
-        apiMode: 'static_snapshot'
+        apiMode: mode
       }
     };
   }
 
-  async getAllForMatrix(params: OccupationQueryParams): Promise<OccupationRecord[]> {
+  async getAllForMatrix(
+    params: OccupationQueryParams,
+    options?: OccupationQueryExecutionOptions
+  ): Promise<OccupationRecord[]> {
     const mode = await this.detectMode();
     const all = mode === 'worker_d1' ? await this.loadLiveSnapshot() : await this.loadStaticDataset();
-    return filterAllOccupations(all, params);
+    return filterAllOccupations(all, params, options);
   }
 
   async getOccupationDetail(

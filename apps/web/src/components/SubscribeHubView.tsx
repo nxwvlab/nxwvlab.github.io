@@ -1,6 +1,6 @@
 /**
  * SubscribeHubView (SRP: reverse-subscription hub for filtered RSS/Atom/JSON Feeds
- * and HMAC-signed Webhook registrations).
+ * and HMAC-signed Webhook registrations, fully localized across all 8 languages).
  * Depends on: @nextwave/shared, api/client.ts, i18n/messages.ts.
  * Excludes: occupation table state.
  */
@@ -9,6 +9,8 @@ import { useState } from 'react';
 import { BellRing, Check, Copy, ExternalLink, Rss } from 'lucide-react';
 import {
   EXPOSURE_TIERS,
+  getSectorCopy,
+  getTierCopy,
   SECTORS,
   validateWebhookSubscription,
   type ExposureTierId,
@@ -24,6 +26,7 @@ import {
   type LiveWebhookRegistrationResult
 } from '../api/client.js';
 import { useNextwaveClient } from '../api/ClientContext.js';
+import { formatTemplateString } from '../i18n/dataLocalization.js';
 import type { UiMessages } from '../i18n/messages.js';
 
 interface SubscribeHubViewProps {
@@ -133,11 +136,7 @@ export function verifySignature(rawBody, sigHeader, secret) {
     crypto.timingSafeEqual(expected, actual);
 }`;
 
-  const feedsLeadText = isLive
-    ? messages.subscribe.feedsLead
-    : locale === 'zh-CN'
-      ? '当前处于纯静态快照模式：以下地址提供全量归档订阅源；连接 Cloudflare Worker 后将自动按上方筛选条件动态输出子集订阅。'
-      : 'Running in static snapshot mode: URLs below serve the full archive feeds. Connecting a Cloudflare Worker enables per-filter dynamic feeds.';
+  const feedsLeadText = isLive ? messages.subscribe.feedsLead : messages.subscribe.feedsLeadStatic;
 
   return (
     <div className="mx-auto max-w-[1160px] space-y-6 px-4 pt-9 pb-6 sm:px-6 sm:pt-12">
@@ -183,7 +182,7 @@ export function verifySignature(rawBody, sigHeader, secret) {
               <option value="ALL">{messages.rail.allSectors}</option>
               {SECTORS.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.code} {locale === 'zh-CN' ? s.label.zh : s.label.en}
+                  {s.code} {getSectorCopy(s.id, locale).label}
                 </option>
               ))}
             </select>
@@ -200,7 +199,7 @@ export function verifySignature(rawBody, sigHeader, secret) {
               <option value="ALL">{messages.rail.allTiers}</option>
               {EXPOSURE_TIERS.map((t) => (
                 <option key={t.id} value={t.id}>
-                  {t.code} {locale === 'zh-CN' ? t.label.zh : t.label.en}
+                  {t.code} {getTierCopy(t.id, locale).label}
                 </option>
               ))}
             </select>
@@ -243,7 +242,9 @@ export function verifySignature(rawBody, sigHeader, secret) {
                       href={feed.url}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`Open ${feed.label}`}
+                      aria-label={formatTemplateString(messages.subscribe.openFeedAria, {
+                        label: feed.label
+                      })}
                       className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--nw-border)] bg-[var(--nw-surface)] text-[var(--nw-accent)] hover:border-[var(--nw-accent-border)]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -286,7 +287,9 @@ export function verifySignature(rawBody, sigHeader, secret) {
             {createdHook && (
               <div className="space-y-1.5 rounded-xl border border-[var(--nw-t2-border)] bg-[var(--nw-t2-bg)] p-3.5 text-xs text-[var(--nw-ink)]">
                 <div className="font-semibold text-[var(--nw-t2-ink)]">
-                  Webhook #{createdHook.id.slice(0, 8)} active
+                  {formatTemplateString(messages.subscribe.hookActiveTemplate, {
+                    id: createdHook.id.slice(0, 8)
+                  })}
                 </div>
                 <div className="text-[var(--nw-ink-secondary)]">{messages.subscribe.secretNotice}</div>
                 <code className="nw-mono block break-all rounded-lg bg-[var(--nw-surface)] p-2">
@@ -311,11 +314,11 @@ export function verifySignature(rawBody, sigHeader, secret) {
                   onChange={(e) => setChannel(e.target.value as WebhookChannel)}
                   className={SELECT_CLS}
                 >
-                  <option value="generic_hmac">Generic JSON (HMAC-SHA256)</option>
-                  <option value="feishu">Feishu / 飞书机器人</option>
-                  <option value="wecom">WeCom / 企业微信机器人</option>
-                  <option value="slack">Slack Incoming Webhook</option>
-                  <option value="discord">Discord Webhook</option>
+                  <option value="generic_hmac">{messages.subscribe.channelGeneric}</option>
+                  <option value="feishu">{messages.subscribe.channelFeishu}</option>
+                  <option value="wecom">{messages.subscribe.channelWecom}</option>
+                  <option value="slack">{messages.subscribe.channelSlack}</option>
+                  <option value="discord">{messages.subscribe.channelDiscord}</option>
                 </select>
               </label>
 
@@ -327,7 +330,7 @@ export function verifySignature(rawBody, sigHeader, secret) {
                   type="text"
                   value={label}
                   onChange={(e) => setLabel(e.target.value)}
-                  placeholder="e.g. Weekly AI sector digest"
+                  placeholder={messages.subscribe.labelPlaceholder}
                   className={INPUT_CLS}
                 />
               </label>

@@ -4,7 +4,98 @@
  * Excludes: HTTP framework types, SQL row bindings, and UI view state.
  */
 
-export type Locale = 'zh-CN' | 'en';
+export const SUPPORTED_LOCALES = [
+  'en',
+  'zh-CN',
+  'zh-TW',
+  'ja',
+  'ko',
+  'es',
+  'fr',
+  'de'
+] as const;
+
+export type Locale = (typeof SUPPORTED_LOCALES)[number];
+
+export interface LocaleMeta {
+  code: Locale;
+  nativeName: string;
+  englishName: string;
+  shortCode: string;
+  htmlLang: string;
+  dir: 'ltr';
+}
+
+export const LOCALE_REGISTRY: readonly LocaleMeta[] = [
+  { code: 'en', nativeName: 'English', englishName: 'English', shortCode: 'EN', htmlLang: 'en', dir: 'ltr' },
+  { code: 'zh-CN', nativeName: '简体中文', englishName: 'Simplified Chinese', shortCode: '简中', htmlLang: 'zh-CN', dir: 'ltr' },
+  { code: 'zh-TW', nativeName: '繁體中文', englishName: 'Traditional Chinese', shortCode: '繁中', htmlLang: 'zh-TW', dir: 'ltr' },
+  { code: 'ja', nativeName: '日本語', englishName: 'Japanese', shortCode: '日本語', htmlLang: 'ja', dir: 'ltr' },
+  { code: 'ko', nativeName: '한국어', englishName: 'Korean', shortCode: '한국어', htmlLang: 'ko', dir: 'ltr' },
+  { code: 'es', nativeName: 'Español', englishName: 'Spanish', shortCode: 'ES', htmlLang: 'es', dir: 'ltr' },
+  { code: 'fr', nativeName: 'Français', englishName: 'French', shortCode: 'FR', htmlLang: 'fr', dir: 'ltr' },
+  { code: 'de', nativeName: 'Deutsch', englishName: 'German', shortCode: 'DE', htmlLang: 'de', dir: 'ltr' }
+] as const;
+
+export const LOCALE_META_MAP: Record<Locale, LocaleMeta> = Object.fromEntries(
+  LOCALE_REGISTRY.map((meta) => [meta.code, meta])
+) as Record<Locale, LocaleMeta>;
+
+export function isSupportedLocale(value: unknown): value is Locale {
+  return typeof value === 'string' && (SUPPORTED_LOCALES as readonly string[]).includes(value);
+}
+
+/**
+ * Per-locale compact static data pack loaded on demand by the web client so every
+ * occupation title, subcategory, summary, citation, education level, and upstream source
+ * renders genuinely in all 8 languages without bloating the core API payload.
+ */
+export interface LocaleDataPack {
+  locale: Locale;
+  /** occupation slug -> translated occupation title (all 2,555 occupations) */
+  titles: Record<string, string>;
+  /** occupation slug -> translated summary/rationale (US BLS rationales + Global emerging roles) */
+  summariesBySlug: Record<string, string>;
+  /** China GB-2022 major/middle/minor category Chinese name -> localized name */
+  cnParts: Record<string, string>;
+  /** China GB-2022 5 rubric strings -> localized rubric */
+  cnRubrics: Record<string, string>;
+  /** US BLS/O*NET canonical subCategoryEn -> localized subcategory */
+  usSubCategories: Record<string, string>;
+  /** Global emerging role slug -> localized subcategory */
+  globalSubCategories: Record<string, string>;
+  /** US BLS entryEducation string -> localized education label */
+  entryEducation: Record<string, string>;
+  /** Citation sourceId -> localized source display name */
+  citationSources: Record<string, string>;
+  /** Canonical citation metricName -> localized metric name */
+  citationMetrics: Record<string, string>;
+  /** Canonical citation rawScale -> localized raw scale */
+  citationRawScales: Record<string, string>;
+  /** Canonical citation normalizationNote -> localized note */
+  citationNormNotes: Record<string, string>;
+  /** Reusable localized formatting templates */
+  templates: {
+    cnSummaryJoin: string;
+    cnSummaryNoRubric: string;
+    cnSubCategoryJoin: string;
+    cnGroupEstimate: string;
+    msExcerpt: string;
+    oaExcerpt: string;
+    changelogSyncTitle: string;
+    changelogSyncSummary: string;
+  };
+  /** Upstream sourceId -> localized source metadata */
+  sources: Record<
+    string,
+    {
+      organization: string;
+      methodology: string;
+      scaleDescription: string;
+      license: string;
+    }
+  >;
+}
 
 export type ExposureTierId =
   | 'core-displaced'

@@ -1,11 +1,13 @@
 /**
  * TierBadge & ConsensusWhisker (SRP: accessible non-color-only risk tier indicator and calibrated 0–10 multi-source spread bar).
- * Uses dual-theme CSS variables (--nw-t5..t0-*) for WCAG AA contrast in both light and dark modes.
- * Depends on: @nextwave/shared taxonomy definitions.
+ * Uses dual-theme CSS variables (--nw-t5..t0-*) and 8-locale taxonomy labels.
+ * Depends on: @nextwave/shared taxonomy definitions, i18n/messages.ts.
  * Excludes: API calls or filter mutations.
  */
 
-import { TIER_MAP, type ExposureTierId, type Locale } from '@nextwave/shared';
+import { getTierCopy, TIER_MAP, type ExposureTierId, type Locale } from '@nextwave/shared';
+import { formatTemplateString } from '../i18n/dataLocalization.js';
+import type { UiMessages } from '../i18n/messages.js';
 
 export interface TierThemeTokens {
   ink: string;
@@ -43,7 +45,7 @@ interface TierBadgeProps {
 export function TierBadge({ tierId, score, locale, compact = false }: TierBadgeProps) {
   const tier = TIER_MAP[tierId];
   const tokens = getTierCssVars(tierId);
-  const label = locale === 'zh-CN' ? tier.label.zh : tier.label.en;
+  const copy = getTierCopy(tierId, locale);
   const isUnverified = tierId === 'unverified';
 
   return (
@@ -54,7 +56,7 @@ export function TierBadge({ tierId, score, locale, compact = false }: TierBadgeP
         color: tokens.ink,
         border: `1px ${isUnverified ? 'dashed' : 'solid'} ${tokens.border}`
       }}
-      title={`${tier.code} · ${label} (${tier.scoreRangeLabel})`}
+      title={`${tier.code} · ${copy.label} (${tier.scoreRangeLabel})`}
     >
       <span
         aria-hidden="true"
@@ -62,7 +64,7 @@ export function TierBadge({ tierId, score, locale, compact = false }: TierBadgeP
         style={{ backgroundColor: tokens.bar }}
       />
       <span className="nw-mono font-semibold">{tier.code}</span>
-      {!compact && <span>{label}</span>}
+      {!compact && <span className="max-w-[116px] truncate">{copy.compactLabel}</span>}
       <span className="nw-mono font-semibold">
         {score !== null ? score.toFixed(1) : '—'}
       </span>
@@ -76,6 +78,7 @@ interface ConsensusWhiskerProps {
   scoreMax: number | null;
   tierId: ExposureTierId;
   citationCount: number;
+  messages: UiMessages;
 }
 
 export function ConsensusWhisker({
@@ -83,7 +86,8 @@ export function ConsensusWhisker({
   scoreMin,
   scoreMax,
   tierId,
-  citationCount
+  citationCount,
+  messages
 }: ConsensusWhiskerProps) {
   const tokens = getTierCssVars(tierId);
 
@@ -91,7 +95,9 @@ export function ConsensusWhisker({
     return (
       <div className="flex items-center gap-2.5">
         <div className="h-2 w-24 rounded-full border border-dashed border-[var(--nw-border-strong)] bg-[var(--nw-surface-muted)]" />
-        <span className="nw-mono text-xs text-[var(--nw-ink-subtle)]">N/A</span>
+        <span className="nw-mono text-xs text-[var(--nw-ink-subtle)]">
+          {messages.workbench.notAvailable}
+        </span>
       </div>
     );
   }
@@ -102,12 +108,19 @@ export function ConsensusWhisker({
   const hasSpread =
     citationCount >= 2 && scoreMin !== null && scoreMax !== null && scoreMax > scoreMin;
 
+  const ariaText = hasSpread
+    ? formatTemplateString(messages.workbench.scoreAriaRange, {
+        score: consensusScore.toFixed(1),
+        min: scoreMin!.toFixed(1),
+        max: scoreMax!.toFixed(1)
+      })
+    : formatTemplateString(messages.workbench.scoreAriaSingle, {
+        score: consensusScore.toFixed(1)
+      });
+
   return (
     <div className="flex items-center gap-2.5">
-      <div
-        className="relative h-4 w-24 shrink-0"
-        aria-label={`Score ${consensusScore.toFixed(1)} out of 10${hasSpread ? `, range ${scoreMin!.toFixed(1)} to ${scoreMax!.toFixed(1)}` : ''}`}
-      >
+      <div className="relative h-4 w-24 shrink-0" aria-label={ariaText}>
         {/* Calibrated 0..10 ruler track */}
         <div className="absolute top-1/2 right-0 left-0 h-[3px] -translate-y-1/2 rounded-full bg-[var(--nw-surface-muted)]" />
         <div className="absolute top-1 bottom-1 left-0 w-px bg-[var(--nw-border-strong)]" />

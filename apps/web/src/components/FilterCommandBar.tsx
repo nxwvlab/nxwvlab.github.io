@@ -1,7 +1,6 @@
 /**
- * FilterCommandBar (SRP: full-width modern horizontal filter bar replacing the legacy sidebar —
- * region segmented tabs, sector & barrier selectors, provenance quick pills, view switcher,
- * sort selector, active filter chips, and URL-synced API/RSS/Webhook quick actions).
+ * FilterCommandBar (SRP: full-width modern horizontal filter bar with locked control widths
+ * to prevent row-wrap reflow when switching among all 8 languages).
  * Depends on: @nextwave/shared, api/client.ts, lucide-react, i18n/messages.ts.
  * Excludes: table rendering and network execution.
  */
@@ -20,18 +19,19 @@ import {
   X
 } from 'lucide-react';
 import {
-  BARRIER_MAP,
   BARRIER_TAGS,
   DEFAULT_API_URL,
-  SECTOR_MAP,
+  getBarrierLabel,
+  getSectorCopy,
+  getTierCopy,
   SECTORS,
   TIER_MAP,
+  type BarrierTagId,
   type DatasetSummary,
   type Locale,
   type OccupationQueryParams,
   type RegionScope,
-  type SectorId,
-  type BarrierTagId
+  type SectorId
 } from '@nextwave/shared';
 import { buildQueryString, type ApiRuntimeMode } from '../api/client.js';
 import { useNextwaveClient } from '../api/ClientContext.js';
@@ -67,13 +67,12 @@ export function FilterCommandBar({
 }: FilterCommandBarProps) {
   const client = useNextwaveClient();
   const [copiedKey, setCopiedKey] = useState<'api' | 'rss' | null>(null);
-  const zh = locale === 'zh-CN';
 
   const regions: Array<{ id: RegionScope | 'ALL'; label: string; count?: number }> = [
     { id: 'ALL', label: messages.rail.allRegions, count: summary?.totalOccupations },
-    { id: 'CN', label: zh ? '中国' : 'CN', count: summary?.regionCounts.CN },
-    { id: 'US', label: zh ? '美国' : 'US', count: summary?.regionCounts.US },
-    { id: 'GLOBAL', label: zh ? '2026 新兴' : '2026', count: summary?.regionCounts.GLOBAL }
+    { id: 'CN', label: messages.rail.regionShortCn, count: summary?.regionCounts.CN },
+    { id: 'US', label: messages.rail.regionShortUs, count: summary?.regionCounts.US },
+    { id: 'GLOBAL', label: messages.rail.regionShortGlobal, count: summary?.regionCounts.GLOBAL }
   ];
 
   const qs = buildQueryString({ ...query, page: 1, limit: 50 });
@@ -101,14 +100,19 @@ export function FilterCommandBar({
   if (query.q?.trim()) {
     activeChips.push({
       id: 'q',
-      label: `${zh ? '搜索' : 'Search'}: “${query.q.trim()}”`,
+      label: `${messages.rail.chipSearch}: “${query.q.trim()}”`,
       clear: () => onPatchQuery({ q: '' })
     });
   }
   if (query.region && query.region !== 'ALL') {
+    const regionMap: Record<RegionScope, string> = {
+      CN: messages.rail.regionCn,
+      US: messages.rail.regionUs,
+      GLOBAL: messages.rail.regionGlobal
+    };
     activeChips.push({
       id: 'region',
-      label: `${zh ? '范围' : 'Scope'}: ${query.region}`,
+      label: `${messages.rail.chipScope}: ${regionMap[query.region]}`,
       clear: () => onPatchQuery({ region: 'ALL' })
     });
   }
@@ -116,23 +120,22 @@ export function FilterCommandBar({
     const t = TIER_MAP[query.tier];
     activeChips.push({
       id: 'tier',
-      label: `${t.code} ${zh ? t.label.zh : t.label.en}`,
+      label: `${t.code} ${getTierCopy(query.tier, locale).label}`,
       clear: () => onPatchQuery({ tier: 'ALL' })
     });
   }
   if (query.sector && query.sector !== 'ALL') {
-    const s = SECTOR_MAP[query.sector];
+    const sec = SECTORS.find((s) => s.id === query.sector);
     activeChips.push({
       id: 'sector',
-      label: `${s.code} ${zh ? s.shortLabel.zh : s.shortLabel.en}`,
+      label: `${sec?.code ?? ''} ${getSectorCopy(query.sector, locale).shortLabel}`,
       clear: () => onPatchQuery({ sector: 'ALL' })
     });
   }
   if (query.barrier && query.barrier !== 'ALL') {
-    const b = BARRIER_MAP[query.barrier];
     activeChips.push({
       id: 'barrier',
-      label: zh ? b.label.zh : b.label.en,
+      label: getBarrierLabel(query.barrier, locale),
       clear: () => onPatchQuery({ barrier: 'ALL' })
     });
   }
@@ -153,8 +156,8 @@ export function FilterCommandBar({
 
   return (
     <div className="space-y-3">
-      {/* Main Horizontal Command Bar */}
-      <div className="nw-card flex flex-wrap items-center justify-between gap-2.5 rounded-2xl p-2.5 sm:p-3">
+      {/* Main Horizontal Command Bar — locked select widths prevent single/multi-row flips on language change */}
+      <div className="nw-card flex flex-wrap items-center justify-between gap-2 rounded-2xl p-2.5 sm:p-3">
         {/* Left filter controls */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Region segmented control */}
@@ -171,7 +174,7 @@ export function FilterCommandBar({
                   type="button"
                   onClick={() => onPatchQuery({ region: item.id })}
                   aria-pressed={active}
-                  className={`inline-flex items-center gap-1 rounded-[10px] px-2.5 py-1.5 text-xs font-medium transition-all ${
+                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-[10px] px-2.5 py-1.5 text-xs font-medium transition-colors ${
                     active
                       ? 'bg-[var(--nw-surface)] text-[var(--nw-ink)] shadow-[var(--nw-pill-shadow)]'
                       : 'text-[var(--nw-ink-muted)] hover:text-[var(--nw-ink)]'
@@ -179,8 +182,8 @@ export function FilterCommandBar({
                 >
                   <span>{item.label}</span>
                   {item.count !== undefined && (
-                    <span className="nw-tabular hidden text-[11px] text-[var(--nw-ink-subtle)] sm:inline">
-                      {item.count.toLocaleString()}
+                    <span className="nw-tabular hidden text-[11px] text-[var(--nw-ink-subtle)] xl:inline">
+                      {item.count.toLocaleString(locale)}
                     </span>
                   )}
                 </button>
@@ -188,36 +191,36 @@ export function FilterCommandBar({
             })}
           </div>
 
-          {/* Sector selector */}
+          {/* Sector selector (fixed desktop width) */}
           <select
             aria-label={messages.rail.sectorsHeading}
             value={query.sector ?? 'ALL'}
             onChange={(e) => onPatchQuery({ sector: e.target.value as SectorId | 'ALL' })}
-            className="nw-select h-9 max-w-[230px] rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] pl-3 text-xs font-medium text-[var(--nw-ink)] transition-colors hover:border-[var(--nw-border-strong)] focus:border-[var(--nw-accent)] focus:outline-none"
+            className="nw-select h-9 w-[176px] rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] pl-3 text-xs font-medium text-[var(--nw-ink)] transition-colors hover:border-[var(--nw-border-strong)] focus:border-[var(--nw-accent)] focus:outline-none sm:w-[190px]"
           >
             <option value="ALL">{messages.rail.allSectors}</option>
             {SECTORS.map((sec) => {
               const count = summary?.sectorCounts[sec.id];
               return (
                 <option key={sec.id} value={sec.id}>
-                  {sec.code} {zh ? sec.label.zh : sec.label.en}
+                  {sec.code} {getSectorCopy(sec.id, locale).label}
                   {count !== undefined ? ` (${count})` : ''}
                 </option>
               );
             })}
           </select>
 
-          {/* Barrier selector */}
+          {/* Barrier selector (fixed desktop width) */}
           <select
             aria-label={messages.rail.barriersHeading}
             value={query.barrier ?? 'ALL'}
             onChange={(e) => onPatchQuery({ barrier: e.target.value as BarrierTagId | 'ALL' })}
-            className="nw-select h-9 rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] pl-3 text-xs font-medium text-[var(--nw-ink)] transition-colors hover:border-[var(--nw-border-strong)] focus:border-[var(--nw-accent)] focus:outline-none"
+            className="nw-select h-9 w-[144px] rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] pl-3 text-xs font-medium text-[var(--nw-ink)] transition-colors hover:border-[var(--nw-border-strong)] focus:border-[var(--nw-accent)] focus:outline-none sm:w-[156px]"
           >
-            <option value="ALL">{zh ? '全部壁垒特征' : 'All barriers'}</option>
+            <option value="ALL">{messages.rail.allBarriers}</option>
             {BARRIER_TAGS.map((tag) => (
               <option key={tag.id} value={tag.id}>
-                {zh ? tag.label.zh : tag.label.en}
+                {getBarrierLabel(tag.id, locale)}
               </option>
             ))}
           </select>
@@ -227,14 +230,14 @@ export function FilterCommandBar({
             type="button"
             onClick={() => onPatchQuery({ onlyMultiSource: !query.onlyMultiSource })}
             aria-pressed={Boolean(query.onlyMultiSource)}
-            className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
+            className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 text-xs font-medium transition-colors ${
               query.onlyMultiSource
                 ? 'border-[var(--nw-accent-border)] bg-[var(--nw-accent-soft)] text-[var(--nw-accent)]'
                 : 'border-[var(--nw-border)] bg-[var(--nw-surface)] text-[var(--nw-ink-secondary)] hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]'
             }`}
           >
-            <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.8} />
-            <span>{zh ? '多源核验' : 'Cross-checked'}</span>
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
+            <span>{messages.rail.onlyMultiSourceShort}</span>
             {summary && (
               <span className="nw-tabular text-[11px] opacity-75">
                 {summary.multiSourceCount}
@@ -246,14 +249,14 @@ export function FilterCommandBar({
             type="button"
             onClick={() => onPatchQuery({ onlyUnverified: !query.onlyUnverified })}
             aria-pressed={Boolean(query.onlyUnverified)}
-            className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
+            className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 text-xs font-medium transition-colors ${
               query.onlyUnverified
                 ? 'border-dashed border-[var(--nw-t0-border)] bg-[var(--nw-t0-bg)] text-[var(--nw-t0-ink)]'
                 : 'border-[var(--nw-border)] bg-[var(--nw-surface)] text-[var(--nw-ink-secondary)] hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]'
             }`}
           >
-            <Sparkles className="h-3.5 w-3.5" strokeWidth={1.8} />
-            <span>{zh ? '待提交空白' : 'Unverified'}</span>
+            <Sparkles className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
+            <span>{messages.rail.onlyUnverifiedShort}</span>
             {summary && (
               <span className="nw-tabular text-[11px] opacity-75">
                 {summary.unverifiedCount}
@@ -273,7 +276,7 @@ export function FilterCommandBar({
                   sortBy: e.target.value as NonNullable<OccupationQueryParams['sortBy']>
                 })
               }
-              className="nw-select h-9 rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] pl-3 text-xs font-medium text-[var(--nw-ink)] transition-colors hover:border-[var(--nw-border-strong)] focus:border-[var(--nw-accent)] focus:outline-none"
+              className="nw-select h-9 w-[176px] rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] pl-3 text-xs font-medium text-[var(--nw-ink)] transition-colors hover:border-[var(--nw-border-strong)] focus:border-[var(--nw-accent)] focus:outline-none"
             >
               <option value="score_desc">{messages.workbench.sortScoreDesc}</option>
               <option value="score_asc">{messages.workbench.sortScoreAsc}</option>
@@ -286,33 +289,33 @@ export function FilterCommandBar({
           {/* Ledger vs Sector Bento view switcher */}
           <div
             role="group"
-            aria-label={zh ? '视图模式' : 'Display mode'}
+            aria-label={messages.rail.displayModeAria}
             className="inline-flex items-center rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface-muted)] p-0.5"
           >
             <button
               type="button"
               onClick={() => onChangeDisplayMode('ledger')}
               aria-pressed={displayMode === 'ledger'}
-              className={`inline-flex items-center gap-1.5 rounded-[10px] px-2.5 py-1.5 text-xs font-medium transition-all ${
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[10px] px-2.5 py-1.5 text-xs font-medium transition-colors ${
                 displayMode === 'ledger'
                   ? 'bg-[var(--nw-surface)] text-[var(--nw-ink)] shadow-[var(--nw-pill-shadow)]'
                   : 'text-[var(--nw-ink-muted)] hover:text-[var(--nw-ink)]'
               }`}
             >
-              <List className="h-3.5 w-3.5" strokeWidth={1.8} />
+              <List className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
               <span>{messages.workbench.ledgerView}</span>
             </button>
             <button
               type="button"
               onClick={() => onChangeDisplayMode('matrix')}
               aria-pressed={displayMode === 'matrix'}
-              className={`inline-flex items-center gap-1.5 rounded-[10px] px-2.5 py-1.5 text-xs font-medium transition-all ${
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[10px] px-2.5 py-1.5 text-xs font-medium transition-colors ${
                 displayMode === 'matrix'
                   ? 'bg-[var(--nw-surface)] text-[var(--nw-ink)] shadow-[var(--nw-pill-shadow)]'
                   : 'text-[var(--nw-ink-muted)] hover:text-[var(--nw-ink)]'
               }`}
             >
-              <Grid2x2 className="h-3.5 w-3.5" strokeWidth={1.8} />
+              <Grid2x2 className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
               <span>{messages.workbench.matrixView}</span>
             </button>
           </div>
@@ -325,10 +328,10 @@ export function FilterCommandBar({
           <span className="nw-tabular text-[var(--nw-ink-muted)]">
             {messages.workbench.showingPrefix}{' '}
             <strong className="font-semibold text-[var(--nw-ink)]">
-              {totalMatched.toLocaleString()}
+              {totalMatched.toLocaleString(locale)}
             </strong>{' '}
             {messages.workbench.ofWord}{' '}
-            {(summary?.totalOccupations ?? totalMatched).toLocaleString()}{' '}
+            {(summary?.totalOccupations ?? totalMatched).toLocaleString(locale)}{' '}
             {messages.workbench.occupationsUnit}
           </span>
 
@@ -361,7 +364,7 @@ export function FilterCommandBar({
           <button
             type="button"
             onClick={() => handleCopy('api', apiCopyUrl)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--nw-border)] bg-[var(--nw-surface)] px-2.5 py-1 font-medium text-[var(--nw-ink-secondary)] transition-colors hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--nw-border)] bg-[var(--nw-surface)] px-2.5 py-1 font-medium text-[var(--nw-ink-secondary)] transition-colors hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]"
             title={apiCopyUrl}
           >
             {copiedKey === 'api' ? (
@@ -370,18 +373,14 @@ export function FilterCommandBar({
               <Code2 className="h-3.5 w-3.5 text-[var(--nw-ink-muted)]" strokeWidth={1.75} />
             )}
             <span>
-              {copiedKey === 'api'
-                ? messages.workbench.copied
-                : zh
-                  ? '复制 API'
-                  : 'Copy API'}
+              {copiedKey === 'api' ? messages.workbench.copied : messages.rail.copyApi}
             </span>
           </button>
 
           <button
             type="button"
             onClick={() => handleCopy('rss', rssUrl)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--nw-border)] bg-[var(--nw-surface)] px-2.5 py-1 font-medium text-[var(--nw-ink-secondary)] transition-colors hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--nw-border)] bg-[var(--nw-surface)] px-2.5 py-1 font-medium text-[var(--nw-ink-secondary)] transition-colors hover:border-[var(--nw-border-strong)] hover:text-[var(--nw-ink)]"
             title={rssUrl}
           >
             {copiedKey === 'rss' ? (
@@ -389,17 +388,13 @@ export function FilterCommandBar({
             ) : (
               <Rss className="h-3.5 w-3.5 text-[var(--nw-t4-ink)]" strokeWidth={1.75} />
             )}
-            <span>
-              {copiedKey === 'rss'
-                ? messages.workbench.copied
-                : 'RSS'}
-            </span>
+            <span>{copiedKey === 'rss' ? messages.workbench.copied : 'RSS'}</span>
           </button>
 
           <button
             type="button"
             onClick={onJumpSubscribe}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--nw-border)] bg-[var(--nw-surface)] px-2.5 py-1 font-medium text-[var(--nw-accent)] transition-colors hover:border-[var(--nw-accent-border)] hover:bg-[var(--nw-accent-soft)]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--nw-border)] bg-[var(--nw-surface)] px-2.5 py-1 font-medium text-[var(--nw-accent)] transition-colors hover:border-[var(--nw-accent-border)] hover:bg-[var(--nw-accent-soft)]"
           >
             <BellRing className="h-3.5 w-3.5" strokeWidth={1.75} />
             <span>{messages.workbench.subscribeSlice}</span>

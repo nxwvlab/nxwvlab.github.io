@@ -91,9 +91,19 @@ export function serializeOccupationQueryParams(
   return sp;
 }
 
+export interface OccupationQueryExecutionOptions {
+  /** Optional locale code for title collation (defaults to zh-Hans-CN for legacy callers). */
+  locale?: string;
+  /** Optional custom search text extractor (e.g. including active locale translations). */
+  getSearchText?: (rec: OccupationRecord) => string;
+  /** Optional custom display title extractor for title_asc sorting. */
+  getSortTitle?: (rec: OccupationRecord) => string;
+}
+
 export function filterAllOccupations(
   records: readonly OccupationRecord[],
-  params: OccupationQueryParams
+  params: OccupationQueryParams,
+  options?: OccupationQueryExecutionOptions
 ): OccupationRecord[] {
   const q = (params.q ?? '').trim().toLowerCase();
   const region = params.region && params.region !== 'ALL' ? params.region : null;
@@ -111,6 +121,7 @@ export function filterAllOccupations(
     if (params.onlyMultiSource && rec.citations.length < 2) return false;
     if (params.onlyUnverified && rec.verificationStatus !== 'unverified') return false;
     if (q) {
+      const extra = options?.getSearchText ? options.getSearchText(rec) : '';
       const hay = [
         rec.titleZh,
         rec.titleEn,
@@ -119,7 +130,8 @@ export function filterAllOccupations(
         rec.subCategoryZh,
         rec.subCategoryEn,
         rec.summaryZh ?? '',
-        rec.summaryEn ?? ''
+        rec.summaryEn ?? '',
+        extra
       ]
         .join(' ')
         .toLowerCase();
@@ -129,14 +141,15 @@ export function filterAllOccupations(
   });
 
   const sortBy = params.sortBy ?? 'score_desc';
-  return [...filtered].sort((a, b) => compareOccupations(a, b, sortBy));
+  return [...filtered].sort((a, b) => compareOccupations(a, b, sortBy, options));
 }
 
 export function filterAndSortOccupations(
   records: readonly OccupationRecord[],
-  params: OccupationQueryParams
+  params: OccupationQueryParams,
+  options?: OccupationQueryExecutionOptions
 ): { items: OccupationRecord[]; total: number; page: number; limit: number; totalPages: number } {
-  const sorted = filterAllOccupations(records, params);
+  const sorted = filterAllOccupations(records, params, options);
 
   const limit = parsePositiveInt(params.limit, 50, 1, 200);
   const total = sorted.length;
@@ -156,7 +169,8 @@ export function filterAndSortOccupations(
 function compareOccupations(
   a: OccupationRecord,
   b: OccupationRecord,
-  sortBy: NonNullable<OccupationQueryParams['sortBy']>
+  sortBy: NonNullable<OccupationQueryParams['sortBy']>,
+  options?: OccupationQueryExecutionOptions
 ): number {
   const scoreA = a.metrics.consensusScore;
   const scoreB = b.metrics.consensusScore;
@@ -187,7 +201,10 @@ function compareOccupations(
       if (empB !== empA) return empB - empA;
       return (scoreB ?? -1) - (scoreA ?? -1);
     }
-    case 'title_asc':
-      return a.titleZh.localeCompare(b.titleZh, 'zh-Hans-CN');
+    case 'title_asc': {
+      const titleA = options?.getSortTitle ? options.getSortTitle(a) : a.titleZh;
+      const titleB = options?.getSortTitle ? options.getSortTitle(b) : b.titleZh;
+      return titleA.localeCompare(titleB, options?.locale ?? 'zh-Hans-CN');
+    }
   }
 }

@@ -1,20 +1,22 @@
 /**
  * ApiPortalView (SRP: interactive Open API playground, copyable client snippets,
- * and zero-egress R2 / static bulk dataset exports).
+ * and zero-egress R2 / static bulk dataset exports, fully localized across all 8 languages).
  * Depends on: api/client.ts, api/ClientContext.tsx, lucide-react, i18n/messages.ts.
  * Excludes: table pagination state.
  */
 
 import { useState } from 'react';
 import { Check, Copy, Download, FileCode2, Play } from 'lucide-react';
-import { DEFAULT_API_URL, type DatasetSummary } from '@nextwave/shared';
+import { DEFAULT_API_URL, type DatasetSummary, type Locale } from '@nextwave/shared';
 import type { ApiRuntimeMode } from '../api/client.js';
 import { useNextwaveClient } from '../api/ClientContext.js';
+import { formatTemplateString } from '../i18n/dataLocalization.js';
 import type { UiMessages } from '../i18n/messages.js';
 
 interface ApiPortalViewProps {
   runtimeMode: ApiRuntimeMode;
   summary: DatasetSummary | null;
+  locale: Locale;
   messages: UiMessages;
 }
 
@@ -28,7 +30,7 @@ const PRESET_ENDPOINTS = [
   '/api/v1/openapi.json'
 ];
 
-export function ApiPortalView({ runtimeMode, summary, messages }: ApiPortalViewProps) {
+export function ApiPortalView({ runtimeMode, summary, locale, messages }: ApiPortalViewProps) {
   const client = useNextwaveClient();
   const [endpoint, setEndpoint] = useState(PRESET_ENDPOINTS[0]!);
   const [running, setRunning] = useState(false);
@@ -77,31 +79,33 @@ res = requests.get(
 ).json()
 for role in res["data"]:
     score = role["metrics"]["consensusScore"]
-    print(role["code"], role["titleZh"], score)`;
+    print(role["code"], role["titleEn"], score)`;
 
   const exportsList = [
     {
       name: 'occupations.json',
-      desc: `Full normalized JSON snapshot (${(summary?.totalOccupations ?? 0).toLocaleString()} occupations + citations)`,
+      desc: formatTemplateString(messages.api.exportOccJsonDesc, {
+        count: (summary?.totalOccupations ?? 0).toLocaleString(locale)
+      }),
       href: isLive
         ? `${apiOrigin}/api/v1/snapshots/latest?format=json`
         : `${staticBase}/occupations.json`
     },
     {
       name: 'occupations.csv',
-      desc: 'Flat RFC-4180 CSV ready for Pandas / Excel / DuckDB',
+      desc: messages.api.exportOccCsvDesc,
       href: isLive
         ? `${apiOrigin}/api/v1/snapshots/latest?format=csv`
         : `${staticBase}/occupations.csv`
     },
     {
       name: 'openapi.json',
-      desc: 'OpenAPI 3.1.0 machine-readable REST contract',
+      desc: messages.api.exportOpenApiDesc,
       href: isLive ? `${apiOrigin}/api/v1/openapi.json` : `${staticBase}/openapi.json`
     },
     {
       name: 'llms.txt',
-      desc: 'Concise AI agent / LLM discovery manifest',
+      desc: messages.api.exportLlmsDesc,
       href: isLive ? `${apiOrigin}/api/v1/llms.txt` : `${staticBase}/llms.txt`
     }
   ];
@@ -119,7 +123,7 @@ for role in res["data"]:
         </div>
         <div className="rounded-xl border border-[var(--nw-border)] bg-[var(--nw-surface)] px-3.5 py-2 text-xs">
           <span className="text-[var(--nw-ink-muted)]">
-            {isLive ? messages.api.baseUrlLabel : 'Archive Base'}:{' '}
+            {isLive ? messages.api.baseUrlLabel : messages.api.archiveBaseLabel}:{' '}
           </span>
           <code className="nw-mono font-semibold text-[var(--nw-ink)]">
             {isLive ? `${apiOrigin}/api/v1` : `${staticBase}/`}
@@ -152,7 +156,7 @@ for role in res["data"]:
             type="text"
             value={endpoint}
             onChange={(e) => setEndpoint(e.target.value)}
-            aria-label="API path"
+            aria-label={messages.api.apiPathAria}
             className="nw-mono h-11 min-w-[240px] flex-1 rounded-xl border border-[var(--nw-border-strong)] bg-[var(--nw-surface-muted)] px-3.5 text-xs text-[var(--nw-ink)] focus:border-[var(--nw-accent)] focus:ring-3 focus:ring-[var(--nw-accent-soft)] focus:outline-none"
           />
           <button
@@ -207,7 +211,7 @@ for role in res["data"]:
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--nw-border-strong)] bg-[var(--nw-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--nw-ink)] transition-colors hover:bg-[var(--nw-ink)] hover:text-[var(--nw-bg)]"
                 >
                   <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
-                  <span>GET</span>
+                  <span>{messages.api.downloadAction}</span>
                 </a>
               </div>
             ))}
